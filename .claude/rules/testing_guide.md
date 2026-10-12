@@ -1,0 +1,48 @@
+---
+description: 테스트 작성 규칙 (단위·E2E)
+paths:
+  - 'src/**/*.test.ts'
+  - 'src/**/*.test.tsx'
+  - 'src/**/__tests__/**'
+  - 'e2e/**'
+  - 'vite.config.ts'
+  - 'vitest.setup.ts'
+  - 'playwright.config.*'
+---
+
+# Testing Guide
+
+## 스택
+
+- **Vitest** — 단위 테스트. 설정은 `vite.config.ts`의 `test` 블록, 공통 setup은 루트 `vitest.setup.ts`.
+  - `globals: true`라 `describe` / `it` / `expect` / `vi`는 import 없이 쓴다.
+  - 환경은 `jsdom`. 실행은 `pnpm test`.
+- **Testing Library** (`@testing-library/react`, `user-event`, `jest-dom`) — 컴포넌트·widget 렌더 테스트.
+- **MSW** — API 모킹 전용. axios / fetch를 직접 mock 하지 말 것. 핸들러는 `src/mocks/`.
+- **Playwright** — E2E 전용. Vitest로 E2E 작성 금지. 실행은 `pnpm e2e`, UI 모드는 `pnpm e2e --ui`.
+- Storybook은 쓰지 않는다.
+
+## 작성 규칙
+
+- **위치**: 대상 파일과 같은 폴더의 `__tests__/`에 co-location (plan_spec §11).
+  `vite.config.ts`의 include 패턴이 `src/**/__tests__/**/*.test.{ts,tsx}`라 **그 밖의 경로에 둔 테스트는 실행조차 되지 않는다.**
+  - 예: `src/utils/__tests__/cn.test.ts`, `src/widgets/login/__tests__/LoginForm.test.tsx`
+- **대상**: `hooks` / `utils` / `components` / `widgets`.
+- **파일명**: 대상 파일명 + `.test.ts(x)` (예: `useLoginMutation.test.ts`).
+- 구현 세부사항(내부 state, 훅 호출 순서)이 아니라 **실제 동작과 결과**를 검증한다.
+- `describe` / `it` 설명 문구는 **한국어**로 작성한다.
+- 아이콘 렌더 여부 단정은 `container.querySelector('svg')` — SVGR 인라인 SVG라 `img`가 아니다.
+- E2E 스펙은 루트 `e2e/{기능}.spec.ts` (예: `e2e/login.spec.ts`). 기능 흐름이 완성된 뒤에 추가한다.
+
+## 금지
+
+- 실제 백엔드 호출 금지 — MSW로 모킹한다.
+- `Date` / `Math.random` 직접 사용 금지 — `vi.useFakeTimers()` 또는 시드 고정.
+- 테스트 안에 `console.log` 잔존 금지 (커밋 훅이 차단한다).
+- `__tests__/` 밖에 테스트 파일 생성 금지 (include 패턴에서 누락된다).
+
+## 참고
+
+- 기술 스택(테스트 도구 포함) → [CLAUDE.md](../../CLAUDE.md)의 「기술 스택」 표
+- 테스트 대상의 도메인·사양 → [docs/plan_spec.md](../../docs/plan_spec.md) (§11에 네이밍·co-location 규칙)
+- 테스트 미작성 항목 → Notion BranchLog (브랜치별 작업 기록)

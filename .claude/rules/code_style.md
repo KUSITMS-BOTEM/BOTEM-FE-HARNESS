@@ -1,0 +1,81 @@
+---
+description: 코드 스타일 규칙 (src 하위 TS/TSX 작성 시)
+paths:
+  - 'src/**/*.ts'
+  - 'src/**/*.tsx'
+---
+
+# Code Style
+
+## 타입 선언
+
+- 객체 타입 선언 키워드는 `interface`가 아닌 `type`을 사용한다.
+  - 예: `type Props = { ... }`
+
+## 네이밍
+
+- **컴포넌트 파일·식별자**: PascalCase
+  - 예: `LoginForm.tsx`, `SeedBlock.tsx`
+- **그 외 식별자·일반 파일**: camelCase (API service는 `+Service`)
+  - 예: `formatDate.ts`, `loginService.ts`, `useLoginMutation`
+- **`.md` 파일명**: snake_case
+  - 예: `plan_spec.md`, `feat-1-login-ui.md` (kebab-case는 작업 브랜치 식별자 등 외부 출처 그대로 유지)
+
+## 주석
+
+- 주석은 **한국어**로 작성.
+- 기본은 주석 없음. WHY가 비자명할 때만 한 줄 — 숨은 제약, 미묘한 invariant, 특정 버그 워크어라운드.
+- WHAT을 설명하는 주석 금지(잘 지은 식별자가 이미 설명).
+
+## 함수 길이
+
+- **40줄 초과** 시 분리 검토 (JSX 포함 시 60줄까지 허용).
+- 분리 기준은 "한 함수 = 한 책임". 단순히 줄 수를 줄이려고 의미 없는 헬퍼를 만들지 말 것.
+- 페이지·라우트 단위 컴포넌트는 본문이 길어지면 도메인 로직을 같은 폴더 내 `helpers.ts`로 추출.
+
+## 파일·폴더 구조
+
+계층 분리와 의존성 방향(`routes → widgets → hooks → api → Backend`)은 [plan_spec.md §9](../../docs/plan_spec.md)을 따른다.
+
+- **`routes/`**: TanStack Router file-based routing. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지
+- **`widgets/`**: 페이지를 구성하는 큰 단위 UI. 도메인은 `home` / `seed-pool` / `login` / `insight` / `playground`(컴포넌트 시각 테스트용 개발 도구, 제품 도메인 아님). 페이지 UI 상태와 데이터 조회·변경 로직은 가질 수 있으나 HTTP 요청은 반드시 `hooks`를 통한다
+- **`components/`**: 여러 페이지에서 재사용하는 공통 UI. 비즈니스 로직과 독립적으로 유지
+  - **컴포넌트 분리**: 한 파일 안에 컴포넌트가 2개 이상이면 별도 파일로 분리
+  - 원자 컴포넌트도 하위 폴더 없이 `src/components/` 바로 아래 둔다 (예: `src/components/Button.tsx`)
+  - 예외: 텍스트·모션 등 애니메이션 효과 컴포넌트(React Bits 계열)는 `src/components/effects/`에 모은다 (예: `src/components/effects/FoldText.tsx`)
+- **`hooks/queries/`** (조회, `useQuery`) / **`hooks/mutations/`** (변경, `useMutation`): HTTP 요청 구현을 직접 작성하지 않고 반드시 `api` service를 통한다
+- **`hooks/` 직속**: 서버와 무관한 React 훅(pan/zoom, 포커스 트랩 등). 지금은 도메인색 여부와 무관하게 전부 여기 평면 배치. `widgets`·`components` import 금지(DOM은 ref·인자로 받는다). 공통/도메인 분리 규칙은 [ui_hooks_location.md](../../docs/decisions/ui_hooks_location.md) 「미확정」
+- **`api/`**: 서버와의 HTTP 통신. 도메인별 service 파일로 배치, 신규 작성 전 기존 파일 확인
+  - 예: `src/api/loginService.ts`, `src/api/seedPoolService.ts`
+- **`utils/`**: 도메인에 종속되지 않는 공통 순수 함수. React 상태·UI 로직 포함 금지
+- **`lib/`**: 특정 도메인에 속하지 않는 앱 전역 설정. 예: `src/lib/queryClient.ts`, `src/lib/router.ts`
+- **`constants/`**: 여러 파일에서 재사용하는 상수 값 테이블(색상 매핑, 카테고리 목록 등). 새로 작성하기 전 기존 파일에 이미 있는지 먼저 확인한다
+- **타입 관리**: 도메인 타입은 `src/types/{domain}/`에서 도메인별로 관리한다. 여러 도메인에서 공통으로 사용하는 타입은 `src/types/` 바로 아래에 정의한다. 컴포넌트·hooks·api 등 개별 파일 내부에서만 사용하는 타입은 해당 파일에 직접 정의할 수 있다. API 요청/응답을 그대로 표현하는 타입은 프론트 도메인명이 아니라 백엔드 리소스명을 따른다(`src/types/{백엔드 리소스}/`) — 근거는 [decisions/api_type_naming_backend_domain.md](../../docs/decisions/api_type_naming_backend_domain.md)
+
+의존성 금지: `api → widgets/components/hooks`, `hooks → widgets/components`, `components → api`, `components`·`widgets`에서 axios 직접 호출, `utils`에 React 기반 UI 로직. 자세한 허용/금지 목록은 plan_spec.md §9 참고.
+
+## TanStack Query
+
+- `queryFn`/`mutationFn`은 `api` service 함수를 직접 참조한다 (예: `mutationFn: authService.postLogin`). 훅 내부에서 axios를 직접 호출하지 않는다.
+- 훅은 API(엔드포인트) 단위로 1파일 1훅. `src/hooks/queries/{도메인}/use{Name}.ts`, `src/hooks/mutations/{도메인}/use{Name}.ts`에 위치한다.
+- `QueryClient`는 `src/lib/queryClient.ts`에서 생성한다. 전역 에러 처리는 `QueryCache`/`MutationCache`의 `onError`에서 처리하고, 화면별 예외가 필요하면 `meta: { skipGlobalError: true }` + 훅 자체 `onError`로 우회한다.
+
+## 컴포넌트 재사용
+
+- 동일한 디자인이 필요하면 새 컴포넌트를 복사해 만들지 말 것
+- 기존 컴포넌트에 props(onClick / variant / className 등)를 추가해 재사용할 수 있는지 먼저 검토한다
+- props 개수 자체를 분리 기준으로 삼지 않는다. 컴포넌트의 책임이 불명확해지거나 서로 다른 역할이 섞이는 경우 별도 컴포넌트 분리를 검토한다
+- 공유 Button, Badge 등 원자 컴포넌트는 `src/components/`에 위치
+- 상수 재사용: 새 상수 작성 전 `src/constants/` 기존 파일 확인
+
+## 아이콘
+
+- 단색 아이콘: `import Icon from '@/assets/icons/X.svg?react'` (vite-plugin-svgr) → `<Icon className="text-* size-*" />`.
+  SVGO가 fill/stroke를 currentColor로 치환하므로 부모 `text-*` 색을 상속한다. `<img src>` 금지(색 상속 불가).
+- 다색 아이콘: `@/assets/icons/multicolor/` 에 두고 소스에 currentColor(변수부)·고정색을 직접 명시.
+  vite.config.ts의 별도 svgr 인스턴스가 일괄 currentColor 치환에서 제외한다.
+
+## 일반
+
+- 들여쓰기·세미콜론·따옴표는 ESLint / Prettier 설정을 따른다 (수동 결정 금지).
+- 사용하지 않는 import / 변수는 본인 변경이 만든 것만 제거. 인접 dead code는 손대지 말 것.
