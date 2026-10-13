@@ -1,8 +1,6 @@
-# Trend Scout
+# 보탬
 
-트렌드 스카우팅 기반 AX 신사업 Seed 발굴 — 신규 가전·서비스 컨셉 아이디어 풀 구축
-
-> 레포지토리 이름 `PALGAM`은 프로젝트 팀 이름이며, 프로젝트 이름은 위의 Trend Scout이다.
+퍼스널 크라우드 펀딩 서비스 — 선물하고 싶은 대상을 위해 여러 명이 함께 돈을 모아, 가격 부담 없이 그 사람이 정말 원하는 선물을 줄 수 있게 한다.
 
 ## Engineering Guidelines
 
@@ -26,21 +24,20 @@
 | -------------------------- | ----------------------------------------- |
 | React                      | 컴포넌트 기반의 효율적인 UI 개발          |
 | TypeScript                 | 안정적인 타입 기반 개발                   |
-| Vite                       | 빠른 개발 및 빌드 환경                    |
+| Next.js                    | App Router 기반 파일 라우팅 + 서버 컴포넌트/SSR 지원 |
 | pnpm                       | 효율적인 패키지 및 의존성 관리            |
 | Tailwind CSS + `cn()` 조합 | 빠르고 일관된 UI 스타일링                 |
-| TanStack Router            | 파일 기반 라우팅으로 URL·페이지 구조 관리 |
 | TanStack Query             | 서버 상태 및 API 데이터 관리              |
 | Zustand                    | 간결한 전역 상태 관리                     |
-| Axios                      | 일관된 API 통신 관리                      |
+| ky                         | 가볍고 간결한 API 통신 관리               |
 | Vercel                     | 간편한 배포 및 CI/CD 환경 구성            |
 | ESLint                     | 코드 품질 및 오류 관리                    |
 | Prettier                   | 일관된 코드 포맷 유지                     |
 | Husky                      | Git Hook을 통한 코드 품질 자동화          |
-| Zod                        | 데이터 검증                               |
 | MSW                        | API 목킹으로 기다리지 않고 병렬 개발      |
 | Vitest                     | 단위 테스트                               |
 | Playwright                 | E2E 테스트                                |
+| Storybook                  | 컴포넌트 단위 개발·시각 테스트            |
 
 ## 읽기 규칙
 
@@ -68,11 +65,11 @@
 
 ## 산출물 / 검증
 
-- 빌드: `pnpm build`, 결과 `dist/`
-- 단위 테스트: `pnpm test` (Vitest) — 대상 파일과 같은 폴더의 `__tests__/`에 co-location. 설정은 `vite.config.ts`의 `test` 블록 + `vitest.setup.ts`
-- E2E: `pnpm e2e` (Playwright), UI 모드는 `pnpm e2e --ui` — 스펙은 `e2e/`
+- 빌드: `pnpm build`, 결과 `.next/`
+- 단위 테스트: `pnpm test` (Vitest) — 대상 파일과 같은 폴더의 `__tests__/`에 co-location. 설정은 `vitest.config.ts`의 `unit` 프로젝트 + `vitest.setup.ts` (환경 `jsdom`). 같은 설정 파일의 `storybook` 프로젝트는 Storybook 스토리를 검증하는 별도 프로젝트다
+- E2E: `pnpm e2e` (Playwright), UI 모드는 `pnpm e2e --ui` — 스펙은 `e2e/`. 기능 흐름이 완성된 뒤 첫 스펙을 추가한다(현재 비어 있음)
 - Lint: `pnpm lint`
-- 장시간 명령(`pnpm build` / `pnpm test` / `pnpm lint`)은 `run_in_background: true`로 실행
+- 장시간 명령(`pnpm build` / `pnpm test` / `pnpm e2e` / `pnpm lint`)은 `run_in_background: true`로 실행
 
 ## 자동 리뷰 게이트
 
@@ -88,5 +85,5 @@
 - `git add -A` / `git add .` (민감 파일 우회 위험)
 - `--no-verify`, `--amend`, `--no-gpg-sign`
 - `.env.example` 제외 `.env.*` 직접 수정
-- API key에 `VITE_` 접두사 (클라이언트 번들에 노출됨)
+- 민감한 값(API 키 등)에 `NEXT_PUBLIC_` 접두사 (클라이언트 번들에 노출됨)
 - OMC `ralph` / `ralplan` 스킬 추천 · 실행 (토큰 비용)

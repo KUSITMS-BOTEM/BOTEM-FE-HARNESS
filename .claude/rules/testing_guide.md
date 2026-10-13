@@ -5,7 +5,7 @@ paths:
   - 'src/**/*.test.tsx'
   - 'src/**/__tests__/**'
   - 'e2e/**'
-  - 'vite.config.ts'
+  - 'vitest.config.ts'
   - 'vitest.setup.ts'
   - 'playwright.config.*'
 ---
@@ -14,18 +14,18 @@ paths:
 
 ## 스택
 
-- **Vitest** — 단위 테스트. 설정은 `vite.config.ts`의 `test` 블록, 공통 setup은 루트 `vitest.setup.ts`.
+- **Vitest** — 단위 테스트. 설정은 `vitest.config.ts`의 `unit` 프로젝트, 공통 setup은 루트 `vitest.setup.ts`.
   - `globals: true`라 `describe` / `it` / `expect` / `vi`는 import 없이 쓴다.
   - 환경은 `jsdom`. 실행은 `pnpm test`.
 - **Testing Library** (`@testing-library/react`, `user-event`, `jest-dom`) — 컴포넌트·widget 렌더 테스트.
-- **MSW** — API 모킹 전용. axios / fetch를 직접 mock 하지 말 것. 핸들러는 `src/mocks/`.
+- **MSW** — API 모킹 전용. ky / fetch를 직접 mock 하지 말 것. 핸들러는 `src/mocks/`.
 - **Playwright** — E2E 전용. Vitest로 E2E 작성 금지. 실행은 `pnpm e2e`, UI 모드는 `pnpm e2e --ui`.
-- Storybook은 쓰지 않는다.
+- **Storybook** — 컴포넌트 시각 개발·테스트용. `vitest.config.ts`의 별도 `storybook` 프로젝트가 스토리를 검증한다. `unit` 프로젝트(위 Vitest 항목)와는 별개이니 혼동하지 말 것.
 
 ## 작성 규칙
 
 - **위치**: 대상 파일과 같은 폴더의 `__tests__/`에 co-location (plan_spec §11).
-  `vite.config.ts`의 include 패턴이 `src/**/__tests__/**/*.test.{ts,tsx}`라 **그 밖의 경로에 둔 테스트는 실행조차 되지 않는다.**
+  `vitest.config.ts`의 `unit` 프로젝트 include 패턴이 `src/**/__tests__/**/*.test.{ts,tsx}`라 **그 밖의 경로에 둔 테스트는 실행조차 되지 않는다.**
   - 예: `src/utils/__tests__/cn.test.ts`, `src/widgets/login/__tests__/LoginForm.test.tsx`
 - **대상**: `hooks` / `utils` / `components` / `widgets`.
 - **파일명**: 대상 파일명 + `.test.ts(x)` (예: `useLoginMutation.test.ts`).
