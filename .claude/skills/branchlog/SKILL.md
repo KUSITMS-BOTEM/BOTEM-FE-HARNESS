@@ -12,7 +12,7 @@ description: 현재 브랜치의 작업 내용을 work-log 형식으로 정리�
 - base 브랜치 결정 규칙: `<branch>` == `dev` 이면 base=`main`, 그 외 작업 브랜치(`feat/*`, `fix/*`, `chore/*`, `docs/*` 등)는 base=`dev` (`/pr` 스킬과 동일 로직)
 - 기존 work-log 참고 위치: 없음 — 이 레포는 work-log를 파일로 남기지 않고 Notion에만 기록한다
 - Notion DB 이름: `BranchLog`
-- Notion DB가 없을 때 안내할 상위 페이지: `Trend Scout` 페이지
+- Notion BranchLog 페이지: `보탬 Botem` 워크스페이스, 페이지 ID `3f8be512adb88050a770e3c161fa017f` — 이 페이지 안에 BranchLog DB가 인라인 형식으로 존재
 - Notion DB 속성: Branch(title) / Date / Tags(multi_select) / Status / PR Link
 - Tags 후보값: feat / fix / chore / refactor / docs / style / test
 
@@ -77,14 +77,13 @@ description: 현재 브랜치의 작업 내용을 work-log 형식으로 정리�
 - **Date**: 오늘 날짜 (ISO). 기존 페이지가 있어도 이 실행 시점으로 갱신.
 - **PR Link**: 비워둠 (사용자가 PR 생성 후 직접 작성).
 
-### 5. Notion BranchLog DB 탐색
+### 5. Notion BranchLog DB 조회
 
-`mcp__claude_ai_Notion__notion-search`로 위 "Notion DB 이름"을 검색 → 검색된 데이터베이스를 `mcp__claude_ai_Notion__notion-fetch`로 조회해 data source URL(`collection://<id>`)을 확보 → `<dataSourceUrl>` / `<dataSourceId>`.
+`mcp__claude_ai_Notion__notion-fetch`로 위 "Notion BranchLog 페이지" ID를 직접 조회해 페이지 내 인라인 BranchLog DB의 data source URL(`collection://<id>`)을 확보 → `<dataSourceUrl>` / `<dataSourceId>`.
 
-- 찾지 못하면:
+- 조회 실패(권한 없음 등) 시:
   ```
-  ⚠️ Notion에 "<Notion DB 이름>" DB가 없습니다.
-  ✈️ <Notion DB가 없을 때 안내할 상위 페이지> 하위에 위 "Notion DB 속성" 그대로 먼저 생성해 주세요.
+  ⚠️ Notion BranchLog 페이지(ID: 3f8be512adb88050a770e3c161fa017f) 조회에 실패했습니다. 접근 권한을 확인해 주세요.
   ```
   종료.
 
@@ -147,7 +146,7 @@ description: 현재 브랜치의 작업 내용을 work-log 형식으로 정리�
 ## 금지
 
 - `.env*` 파일 접근 금지.
-- Notion DB ID / Page ID 추측 금지 — 검색으로 찾을 것.
+- 위에 명시된 Notion BranchLog 페이지 ID 외의 ID 추측 금지.
 - `git commit`, `git push`, PR 생성 금지.
 - 빌드/테스트/lint 등 부수 작업 금지.
 - 추측으로 작성하지 말 것 — `git diff`/`git log`로 확인된 내용만 기록.

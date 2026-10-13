@@ -12,12 +12,12 @@ description: 세션 로그(JSONL)를 읽어 Notion "SessionLog" DB에 기록
 - 최근 로그 파일 찾기 명령: `find .dev/session-logs -name "*.jsonl" -exec ls -t {} + | head -5`
 - Anomaly 비교 기준 브랜치: `dev`
 - Notion DB 이름: `SessionLog`
-- Notion DB가 없을 때 안내할 상위 페이지: `Trend Scout` 페이지
+- Notion SessionLog 페이지: `보탬 Botem` 워크스페이스, 페이지 ID `3f8be512adb880f6af56dc1696f53f1d` — 이 페이지 안에 SessionLog DB가 인라인 형식으로 존재
 - Notion DB 속성: Title / Branch / Date / Tags(다중 선택: feat/fix/refactor/debug/chore) / Status(진행중/완료) / PR Link / Has Anomalies(체크박스)
 
 ## 금지
 
-- Notion DB ID / Page ID를 추측하지 말 것 — 검색으로 찾아야 함
+- 위에 명시된 Notion SessionLog 페이지 ID 외의 ID 추측 금지
 - JSONL에 없는 내용을 추가하거나 추측하지 말 것
 - 세션 로그 파일을 수정하지 말 것
 
@@ -77,14 +77,13 @@ Files Modified 중 이 목록에 없는 파일 = **Anomaly 후보** (이번 세�
 3. PR 링크 — (없으면 공란)
 ```
 
-### 5. Notion 세션 로그 DB 탐색
+### 5. Notion SessionLog DB 조회
 
-`mcp__claude_ai_Notion__notion-search`로 위 "Notion DB 이름"을 검색한다.
+`mcp__claude_ai_Notion__notion-fetch`로 위 "Notion SessionLog 페이지" ID를 직접 조회해 페이지 내 인라인 SessionLog DB의 data source URL(`collection://<id>`)을 확보한다.
 
-- DB가 없으면 사용자에게 안내:
+- 조회 실패(권한 없음 등) 시 사용자에게 안내:
   ```
-  ⚠️ Notion에 "<Notion DB 이름>" 데이터베이스가 없습니다.
-  ✈️ <Notion DB가 없을 때 안내할 상위 페이지> 하위에 위 "Notion DB 속성" 그대로 DB를 먼저 만들어 주세요.
+  ⚠️ Notion SessionLog 페이지(ID: 3f8be512adb880f6af56dc1696f53f1d) 조회에 실패했습니다. 접근 권한을 확인해 주세요.
   ```
 
 ### 6. Notion 페이지 생성
