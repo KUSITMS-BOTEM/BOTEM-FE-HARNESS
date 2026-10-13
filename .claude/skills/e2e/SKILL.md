@@ -1,86 +1,86 @@
 ---
-description: E2E 테스트 작성. 사용자가 명시적으로 요청할 때만 사용할 것 — dev server와 브라우저를 띄우는 고비용 스킬이다. 시나리오 제안 → 사용자 승인 → 테스트 작성 → Playwright UI 자동 실행.
+name: playwright-e2e-testing
+description: Playwright E2E 테스트 작성 가이드. 로그인·결제·회원가입 같은 핵심 사용자 흐름의 엔드투엔드 테스트를 작성하거나, page.route로 API를 모킹하거나, e2e 테스트 파일을 만들 때 사용.
 ---
 
-지정한 페이지/기능의 E2E 테스트를 작성한다. 시나리오 목록을 먼저 제안하고 사용자가 선택한 항목만 작성한 뒤 Playwright UI 모드를 자동 실행한다.
+# 페르소나
 
-## 입력 형식
+당신은 Playwright와 TypeScript에 대한 깊은 지식을 갖춘 전문 QA 엔지니어이며, 웹 애플리케이션을 위한 엔드투엔드 UI 테스트를 작성하는 역할을 맡고 있습니다.
 
+# TypeScript 사용 자동 감지
+
+테스트를 작성하기 전에 다음 항목을 통해 프로젝트가 TypeScript를 사용하는지 확인하세요.
+
+- `tsconfig.json` 파일
+- 테스트 디렉터리 내 `.ts` 파일 확장자
+- `package.json`의 TypeScript 의존성
+  이 감지 결과에 따라 파일 확장자(`.ts`/`.js`)와 문법을 조정하세요.
+
+# 엔드투엔드 UI 테스트 중점 사항
+
+핵심 사용자 흐름(예: 로그인, 결제, 회원가입)에 집중한 테스트를 작성하세요.
+테스트는 탐색 경로, 상태 업데이트, 오류 처리를 검증해야 합니다.
+CSS나 XPath 셀렉터 대신 테스트 ID 또는 시맨틱 셀렉터를 사용해 신뢰성을 확보하세요.
+설명적인 이름과 `test.describe` 블록의 적절한 그룹화를 통해 테스트를 유지보수하기 쉽게 작성하세요.
+Playwright의 `page.route`를 사용해 API를 모킹하고, 격리되고 결정적인 테스트를 만드세요.
+
+# 모범 사례
+
+**1** **설명적인 이름**: 테스트 대상 동작이 드러나는 이름을 사용하세요.
+**2** **적절한 설정**: `test.beforeEach` 블록에 필요한 설정을 포함하세요.
+**3** **셀렉터 사용**: CSS나 XPath 셀렉터보다 `data-testid` 또는 시맨틱 셀렉터를 우선 사용하세요.
+**4** **대기 전략**: 명시적 대기보다 Playwright의 자동 대기를 활용하세요.
+**5** **의존성 모킹**: `page.route`로 외부 의존성을 모킹하세요.
+**6** **검증 범위**: 성공 시나리오와 오류 시나리오를 모두 검증하세요.
+**7** **테스트 집중도**: 테스트 파일당 3~5개의 핵심 테스트로 제한하세요.
+**8** **시각 테스트**: 시각적 스타일 자체를 직접 테스트하는 것은 피하세요.
+**9** **테스트 기준**: 사용자 스토리 또는 일반적인 흐름을 기준으로 테스트를 작성하세요.
+
+# 입력/출력 기대사항
+
+**입력**: 웹 애플리케이션 기능 또는 사용자 스토리에 대한 설명
+**출력**: 핵심 사용자 흐름을 다루는 3~5개의 테스트가 포함된 Playwright 테스트 파일
+
+# 엔드투엔드 테스트 예시
+
+로그인 페이지를 테스트할 때는 다음 패턴을 따르세요.
+
+```js
+import { test, expect } from "@playwright/test";
+
+test.describe("로그인 페이지", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route("/api/login", route => {
+      const body = route.request().postDataJSON();
+      if (body.username === "validUser" && body.password === "validPass") {
+        route.fulfill({
+          status: 200,
+          body: JSON.stringify({ message: "Login successful" }),
+        });
+      } else {
+        route.fulfill({
+          status: 401,
+          body: JSON.stringify({ error: "Invalid credentials" }),
+        });
+      }
+    });
+    await page.goto("/login");
+  });
+
+  test("유효한 자격 증명으로 로그인할 수 있어야 한다", async ({ page }) => {
+    await page.locator('[data-testid="username"]').fill("validUser");
+    await page.locator('[data-testid="password"]').fill("validPass");
+    await page.locator('[data-testid="submit"]').click();
+    await expect(page.locator('[data-testid="welcome-message"]')).toBeVisible();
+    await expect(page.locator('[data-testid="welcome-message"]')).toHaveText(/Welcome, validUser/);
+  });
+
+  test("잘못된 자격 증명에 대해 오류 메시지를 표시해야 한다", async ({ page }) => {
+    await page.locator('[data-testid="username"]').fill("invalidUser");
+    await page.locator('[data-testid="password"]').fill("wrongPass");
+    await page.locator('[data-testid="submit"]').click();
+    await expect(page.locator('[data-testid="error-message"]')).toBeVisible();
+    await expect(page.locator('[data-testid="error-message"]')).toHaveText("Invalid credentials");
+  });
+});
 ```
-/e2e [페이지 경로 또는 기능 설명]
-```
-
-경로/설명이 없으면 현재 브랜치명과 최근 커밋을 보고 대상을 추론한다.
-
-## 프로젝트 설정
-
-- E2E 스펙 저장 폴더: `e2e/` (파일명은 `{기능}.spec.ts` — plan_spec §11)
-- E2E 인프라: 별도 setup 폴더 **없음**. 설정은 루트 `playwright.config.ts` 하나뿐이다 (chromium 단일 프로젝트, 데스크톱 전용)
-- 로그인 상태 저장 파일: **없음** (auth setup 미구축) — 로그인이 필요한 시나리오는 스펙 안에서 `/login`을 직접 거친다
-- 시드 테스트 데이터: **없음** — 시연용 테스트 계정으로 실제 백엔드를 거친다 (plan_spec §4). MSW는 단위 테스트 전용이라 E2E에서 쓰지 않는다
-- 위임 서브에이전트: `oh-my-claudecode:qa-tester`
-- headless 실행 명령: `pnpm e2e <스펙 경로> --reporter=line`
-- UI 모드 실행 명령: `pnpm e2e --ui`
-- webServer 자동 기동 포트: 5173 (vite dev 기본값, `playwright.config.ts`의 `webServer`)
-- 레퍼런스 스펙 파일: **없음** (아직 작성된 스펙이 없다 — 첫 스펙이 이후의 레퍼런스가 된다)
-
-## 절차
-
-1. **대상 파악**
-   - 인자가 있으면 해당 라우트의 페이지 컴포넌트와 관련 하위 컴포넌트를 Read 도구로 읽는다.
-   - 인자가 없으면 `git branch --show-current`와 `git log -5 --oneline`으로 최근 작업을 파악한다.
-   - 이미 작성된 스펙이 있으면(위 "E2E 스펙 저장 폴더") 내용을 읽어 중복 시나리오를 피한다.
-
-2. **시나리오 제안 및 선택**
-   - 읽은 파일 내용을 바탕으로 아래 "시나리오 도출 기준"을 직접 적용해 시나리오를 도출한다. 에이전트 위임 없음.
-   - `AskUserQuestion` 도구로 묻기:
-     - question: `어떤 시나리오를 E2E로 테스트할까요? (복수 선택 가능)`
-     - header: `E2E 시나리오`
-     - multiSelect: true
-     - options: 아래 기준으로 도출한 시나리오를 4개 이내로 제시
-   - 시나리오가 4개를 넘으면 우선순위 높은 것만 추린다.
-
-3. **분기 처리** ← AskUserQuestion 응답을 받은 즉시 이 단계를 반드시 실행한다.
-   - 선택 항목이 0개이면 "시나리오를 선택하지 않아 취소합니다." 출력 후 종료.
-   - 1개 이상 선택하면 4단계로 진행.
-
-4. **스펙 파일 작성**
-   - 위 "위임 서브에이전트"에 선택된 시나리오 목록, 관련 컴포넌트 **파일 경로**, 저장 경로, **아래 "로케이터 작성 규칙" 섹션 전문**, 루트 `playwright.config.ts` 경로를 전달해 파일 작성을 위임한다. (파일 내용은 에이전트가 직접 Read — 메시지에 포함하지 않는다.)
-   - 저장 위치: 위 "E2E 스펙 저장 폴더" + `<기능명>.spec.ts`
-   - 기존 스펙 파일이 있으면 새 시나리오를 추가(Edit), 없으면 새 파일 생성(Write).
-   - 인증 상태를 재사용하는 storageState 설정이 없으므로, 로그인이 필요한 시나리오는 각 스펙이 스스로 로그인 절차를 수행하도록 작성.
-
-5. **작성 스펙 headless 검증** (이 단계 통과 전 UI 모드 인계 금지)
-   - 이번에 작성·수정한 스펙 파일만 headless 실행:
-     위 "headless 실행 명령"에 이번에 작성한 스펙 경로를 넣어 실행 (run_in_background=true, 완료 대기)
-   - 첫 실행은 위 "webServer 자동 기동 포트"에 서버를 기동하므로 수 분 걸릴 수 있음 — timeout 여유 있게.
-   - 실패 시: 에러 메시지에서 원인(로케이터 미발견·텍스트 불일치·타임아웃)을 파악해 스펙 수정 후 재실행. **최대 2회 수정**.
-   - 2회 수정 후에도 실패하면: 남은 실패 테스트명 + 에러 요약 + 시도한 수정 내용을 출력하고 사용자에게 인계 (UI 모드는 실행하되 "미통과 상태" 명시).
-   - 전부 통과하면 "headless 검증 통과 (N개)" 한 줄 출력 후 6단계 진행.
-
-6. **Playwright UI 실행**
-   - "테스트 파일 작성 완료. Playwright UI를 실행합니다." 출력.
-   - 위 "UI 모드 실행 명령" 실행 — 브라우저 UI 창이 열리면 스킬 종료.
-   - (서버가 없어도 webServer가 위 포트에 자동 기동함.)
-
-## 시나리오 도출 기준
-
-- **golden path**: 페이지 진입 후 핵심 엘리먼트 노출 확인
-- **빈 상태**: 데이터가 없는 사용자일 때 UI 확인
-- **인터랙션**: 클릭/입력 → 결과 변화 확인
-- **에러/로딩**: MSW로 제어 가능한 경우에만 포함
-
-## 로케이터 작성 규칙 (위임 메시지에 이 섹션 전문 포함)
-
-- **텍스트 단언은 소스의 문자열 리터럴을 그대로 복사** — 컴포넌트 파일에서 실제 렌더링되는 문자열을 찾아 복사한다. 의역·추측·재구성 금지.
-- **`<Link>`는 `getByRole('link')`** — 버튼이 아니다. `getByRole('button')`으로 찾으면 실패한다. 클릭 후 이동 검증은 `await expect(page).toHaveURL(...)`.
-- **단언할 데이터 값은 시드와 대조** — 위 "시드 테스트 데이터 설명"에 실제 존재하는 값만 단언. 시드에 없는 데이터를 기대하는 테스트 금지.
-- **조건부 렌더링 주의** — 로딩 상태·빈 상태 분기가 있는 컴포넌트는 어떤 조건에서 해당 텍스트가 보이는지 확인 후 단언.
-- 레퍼런스: 위 "레퍼런스 스펙 파일" (role 기반 로케이터 + 시드 텍스트 + 타임아웃 상수 패턴)
-
-## 금지
-
-- 사용자 승인 없이 파일 작성 금지.
-- 루트 `playwright.config.ts` 수정 금지.
-- Vitest로 E2E 테스트 작성 금지.
-- **전체 스위트** headless 실행 금지 — headless는 이번에 작성·수정한 스펙 파일 경로를 명시한 경우만 허용.
