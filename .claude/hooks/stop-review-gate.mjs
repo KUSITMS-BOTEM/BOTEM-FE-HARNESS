@@ -13,7 +13,8 @@ import { dirname, join, basename } from 'node:path';
 import { readSession, markGate } from './session-state.mjs';
 
 // ── 프로젝트 설정 (새 프로젝트에서 아래 두 패턴을 프로젝트 구조에 맞게 수정) ──
-// (React/Vite 기준. Next.js라면 src/app/api, _components 등으로 교체)
+// 이 프로젝트(Next.js)는 src/api/를 백엔드 호출용 서비스 레이어로 쓴다(Next.js Route Handler인
+// src/app/api/가 아님) — 루트 CLAUDE.md 「자동 리뷰 게이트」와 동일한 범위.
 const SECURITY_PATTERN = /([\\/]src[\\/]api[\\/]|auth|\.env)/i;
 const TEST_TARGET_PATTERN =
   /[\\/]src[\\/](components|widgets|hooks|utils)[\\/].*\.tsx?$/;

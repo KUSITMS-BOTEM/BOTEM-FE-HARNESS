@@ -31,7 +31,6 @@ paths:
 - **파일명**: 대상 파일명 + `.test.ts(x)` (예: `useLoginMutation.test.ts`).
 - 구현 세부사항(내부 state, 훅 호출 순서)이 아니라 **실제 동작과 결과**를 검증한다.
 - `describe` / `it` 설명 문구는 **한국어**로 작성한다.
-- 아이콘 렌더 여부 단정은 `container.querySelector('svg')` — SVGR 인라인 SVG라 `img`가 아니다.
 - E2E 스펙은 루트 `e2e/{기능}.spec.ts` (예: `e2e/login.spec.ts`). 기능 흐름이 완성된 뒤에 추가한다.
 
 ## 금지

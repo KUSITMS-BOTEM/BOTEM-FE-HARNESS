@@ -18,7 +18,7 @@ description: 단위 테스트 작성. src/components/ · src/widgets/ · src/hoo
 - 테스트 대상 계층: `src/components/` · `src/widgets/` · `src/hooks/` · `src/utils/` (plan_spec §11)
 - 컴포넌트·widget 테스트 경로 규칙: `<대상 파일 폴더>/__tests__/<파일명>.test.tsx`
 - hook·util 테스트 경로 규칙: `<대상 파일 폴더>/__tests__/<파일명>.test.ts`
-  - `vite.config.ts`의 include 패턴이 `src/**/__tests__/**/*.test.{ts,tsx}`다. 이 밖의 경로에 쓰면 실행되지 않는다
+  - `vitest.config.ts`의 include 패턴이 `src/**/__tests__/**/*.test.{ts,tsx}`다. 이 밖의 경로에 쓰면 실행되지 않는다
 - 위임 서브에이전트: `oh-my-claudecode:test-engineer`
 
 ## 절차

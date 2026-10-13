@@ -72,12 +72,12 @@ const rules = [
   ],
 
   // ── 시스템 · 프로세스 조작 ─────────────────────────────────────────────────
-  // 개발 서버(node/vite) 종료는 허용, 그 외 시스템 프로세스 종료는 차단.
+  // 개발 서버(node/next) 종료는 허용, 그 외 시스템 프로세스 종료는 차단.
   // `kill` 앞의 `\b`는 필수 — 없으면 "skill"(스킬 경로·이름) 안의 kill에 걸려 오탐이 난다.
   // `p?`/`(all)?`로 pkill·killall까지 함께 잡는다.
   [
-    '시스템 프로세스 종료 (node/vite 제외)',
-    '(taskkill|Stop-Process|spps|\\bp?kill(all)?)\\s+(?!.*(node|vite))',
+    '시스템 프로세스 종료 (node/next 제외)',
+    '(taskkill|Stop-Process|spps|\\bp?kill(all)?)\\s+(?!.*(node|next))',
   ],
   // 레지스트리 수정 · 전역 패키지 설치 — 프로젝트 밖 환경에 영향을 남김
   [

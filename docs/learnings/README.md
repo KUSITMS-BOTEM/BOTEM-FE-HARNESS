@@ -10,16 +10,17 @@
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                             | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                |
 | 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                  | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당 |
-| `tsc --noEmit -p .`가 항상 exit 0로 통과처럼 보이지만 실제로는 검사가 하나도 안 됨 | [tsc_root_tsconfig_solution_file_noop.md](tsc_root_tsconfig_solution_file_noop.md)                    |
+| 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                     | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀  |
 
 ## 패턴 — 구현·설계 시 참고
 
-| 주제                                                                         | 기록                                                                     |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조              | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)     |
-| `.svg?react` + SVGO로 currentColor 아이콘 파이프라인 구축 / 다색 아이콘 분리 | [svgr_currentcolor_icon_pipeline.md](svgr_currentcolor_icon_pipeline.md) |
+| 주제                                                             | 기록                                                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조    | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)     |
+| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기 | [modal_slot_catchall_route.md](modal_slot_catchall_route.md) |
+| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋 | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)  |
 
-## 보관 — 현 환경(macOS · React/Vite)에서 해당 없음
+## 보관 — 이 프로젝트에 해당 없음
 
 이력 보존용. 디버깅 중에는 읽지 않는다.
 
@@ -29,9 +30,8 @@
 | vitest_emfile_phosphor_icons.md          | 원문에서 이미 Windows 로컬 한정으로 판정 + phosphor-icons 스택 교체                                             |
 | powershell_heredoc_git_commit.md         | POSIX 셸에서 PowerShell here-string을 쓸 일이 없어 재현 불가. 올바른 heredoc 패턴은 `/commit` 스킬 7단계에 있음 |
 | powershell_hook_stdin_utf8_corruption.md | 훅이 전부 Node `.mjs`로 교체됨 (`readFileSync(0, "utf8")`로 이미 UTF-8 명시)                                    |
-| places_proxy_ratelimit_pattern.md        | Next.js Route Handler 전용                                                                                      |
-| modal_slot_catchall_route.md             | Next.js parallel routes(`@modal` 슬롯) 전용                                                                     |
-| backnav_spinner_dev_hydration.md         | Next 16 개발 모드 전용 회귀                                                                                     |
+| tsc_root_tsconfig_solution_file_noop.md  | Vite React-TS 템플릿의 `tsconfig.app.json`/`tsconfig.node.json` 분리 구조 전용 — 이 프로젝트는 단일 `tsconfig.json`(Next.js 기본)이라 재현 안 됨 |
+| svgr_currentcolor_icon_pipeline.md       | `vite-plugin-svgr` 전용 — 현재 Next.js 프로젝트엔 아이콘 파이프라인 미도입                                      |
 
 ## 새 기록 추가
 

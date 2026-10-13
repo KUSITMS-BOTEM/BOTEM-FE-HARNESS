@@ -17,11 +17,11 @@ description: OWASP 기준 보안 감사. src/api/·인증 로직·.env 관련 �
 
 - 비교 기준 브랜치: `dev`
 - 위임 서브에이전트: `oh-my-claudecode:security-reviewer`
-- 프로젝트 설명: Trend Scout (React 19, TypeScript, Vite, TanStack Router/Query, Zustand, Axios) — **서버 계층이 없는 순수 SPA**. 레포 안에 키를 숨길 수 있는 실행 환경이 없다
+- 프로젝트 설명: 보탬 (React, TypeScript, Next.js, TanStack Query, Zustand, ky) — Next.js Route Handler/Server Component로 서버 계층을 가짐. 비밀 정보는 서버 전용 코드에 숨길 수 있다
 - 스택 특화 검사 예시:
-  - 인증/세션 → localStorage에 보관하는 JWT의 취급(로그아웃 시 제거, 토큰이 로그·URL에 노출), 미인증 라우트 가드(`/login` 외 접근) 우회
-  - 비밀 정보 → 시크릿 값에 `VITE_` 접두사를 붙여 번들에 노출, `.env*` 커밋
-  - API → axios 인터셉터가 토큰을 외부 도메인 요청에까지 붙이는지, 에러 응답을 그대로 화면·콘솔에 노출하는지
+  - 인증/세션 → 인증 토큰 보관·전달 방식 전반(저장 위치, 로그아웃 시 제거, 로그·URL 노출 여부), 미인증 라우트 가드(`/login` 외 접근) 우회
+  - 비밀 정보 → 시크릿 값에 `NEXT_PUBLIC_` 접두사를 붙여 클라이언트 번들에 노출, `.env*` 커밋, 서버 전용 값이 클라이언트 컴포넌트(`'use client'`)로 흘러드는지
+  - API → ky 훅(인터셉터)이 토큰을 외부 도메인 요청에까지 붙이는지, 에러 응답을 그대로 화면·콘솔에 노출하는지
   - 렌더링 → `dangerouslySetInnerHTML`로 백엔드 문자열을 그대로 삽입(XSS)
 - confidence 하한선: 8
 
