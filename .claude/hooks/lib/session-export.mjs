@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { branchKey, logRoot, projectDir } from './log-path.mjs';
 import { mask } from './mask.mjs';
 
-export const REPO = 'KUSITMS-BOTEM/BOTEM-PLAN';
+export const CONFIG_FILE = '.session-export.json';
 export const MANIFEST = '.export-state.json';
 export const ENDED_DIR = '.ended';
 export const IDLE_MS = 30 * 60 * 1000;
@@ -29,6 +29,26 @@ export const BACKOFF_MS = [1000, 2000, 4000, 8000];
 const FRAGMENT_RE = /^\d{4}-\d{2}-\d{2}_([^_]+)\.jsonl$/;
 
 export const isDisabled = () => process.env.BOTEM_SESSION_EXPORT === '0';
+
+// 업로드 대상은 프로젝트별 opt-in — 하네스는 여러 레포가 공유하므로 설정 파일이 있는 프로젝트만 올린다.
+// <projectDir>/.session-export.json = { "repo": "owner/name", "pathPrefix": "FE/session-log" }
+// (.claude는 하네스로 가는 심볼릭 링크라 프로젝트 루트에 둔다.) 없거나 형식이 틀리면 null
+export function loadConfig(dir = projectDir()) {
+  let cfg;
+  try {
+    cfg = JSON.parse(readFileSync(join(dir, CONFIG_FILE), 'utf8'));
+  } catch {
+    return null;
+  }
+  const { repo, pathPrefix } = cfg ?? {};
+  if (typeof repo !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return null;
+  if (repo.split('/').some((seg) => seg === '.' || seg === '..')) return null;
+  if (typeof pathPrefix !== 'string') return null;
+  const prefix = pathPrefix.replace(/\/+$/, '');
+  if (!prefix || prefix.startsWith('/') || prefix.includes('\\')) return null;
+  if (prefix.split('/').some((seg) => seg === '' || seg === '.' || seg === '..')) return null;
+  return { repo, pathPrefix: prefix };
+}
 
 // ── 조각 수집 ─────────────────────────────────────────────
 
@@ -107,12 +127,28 @@ export function buildChapters(entries) {
   return chapters;
 }
 
+// Obsidian에서 DataviewJS가 켜져 있으면 ```dataviewjs 블록과 인라인 `$= 가 실행된다 → 무력화.
+// 펜스(``` / ~~~, 인용 `> ` 안 포함)의 info string을 text로 바꾸고, 인라인 `$= 앞에 ZWSP를 넣는다.
+export function defang(text) {
+  return text
+    .replace(/^([ \t>]*)(`{3,}|~{3,})[ \t]*dataviewjs\b/gim, '$1$2text')
+    .replace(/(`+)(\s*)\$=/g, '$1\u200b$2$=');
+}
+
+const clean = (v) => defang(mask(String(v ?? '')));
+
+// 내용 속 가장 긴 백틱 연속보다 1개 긴 펜스 (최소 3)
+export function fenceFor(text) {
+  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((r) => r.length));
+  return '`'.repeat(Math.max(3, longest + 1));
+}
+
 function renderAction(e) {
-  if (e.type === 'file') return `- 📝 ${e.action}: ${mask(String(e.path ?? ''))}`;
-  if (e.type === 'skill') return `- 🧩 skill: ${mask(String(e.skill ?? ''))}`;
-  const cmd = mask(String(e.cmd ?? ''));
+  if (e.type === 'file') return `- 📝 ${e.action}: ${clean(e.path)}`;
+  if (e.type === 'skill') return `- 🧩 skill: ${clean(e.skill)}`;
+  const cmd = clean(e.cmd);
   if (!cmd.includes('\n')) return `- ⚡ cmd: ${cmd}`;
-  const fence = cmd.includes('```') ? '````' : '```';
+  const fence = fenceFor(cmd);
   const body = cmd
     .split('\n')
     .map((l) => `  ${l}`)
@@ -125,7 +161,7 @@ function renderChapter(ch, n) {
   if (ch.prompt === null) {
     lines.push(`### ${n}. (프롬프트 이전 액션)`);
   } else {
-    const prompt = mask(ch.prompt);
+    const prompt = clean(ch.prompt);
     const firstLine = prompt.split('\n').find((l) => l.trim()) ?? '';
     const title = firstLine.length > 80 ? `${firstLine.slice(0, 80)}…` : firstLine;
     lines.push(`### ${n}. ${title}`);
@@ -140,24 +176,25 @@ function renderChapter(ch, n) {
   return lines.join('\n');
 }
 
-export function renderSession(sid, entries) {
+export function renderSession(sid, entries, pathPrefix = 'FE/session-log') {
   const first = entries[0];
   const { date, time } = kst(first.ts);
   const key = branchKey(first.branch);
+  const branch = clean(first.branch);
   const keys = [...new Set(entries.map((e) => branchKey(e.branch)))];
   const q = (s) => JSON.stringify(s);
   const md = [
     '---',
     'type: session-log',
     `date: ${date}`,
-    `branch: ${q(first.branch)}`,
+    `branch: ${q(branch)}`,
     `branch_key: ${q(key)}`,
     `branch_keys: [${keys.map(q).join(', ')}]`,
     `session: ${q(sid)}`,
     'tags: [fe, session-log]',
     '---',
     '',
-    `# ${first.branch || key} · ${date} ${time}`,
+    `# ${branch || key} · ${date} ${time}`,
     '',
     '## Session Flow',
     '',
@@ -166,7 +203,7 @@ export function renderSession(sid, entries) {
       .join('\n\n'),
     '',
   ].join('\n');
-  return { md, mdPath: `FE/session-log/${key}/${date}_${sid}.md` };
+  return { md, mdPath: `${pathPrefix}/${key}/${date}_${sid}.md` };
 }
 
 // ── 매니페스트 (.export-state.json) ─────────────────────────
@@ -243,8 +280,8 @@ function httpStatus(r) {
   return m ? Number(m[1]) : 0;
 }
 
-export async function putFile(mdPath, md, message, { gh = defaultGh, sleep = defaultSleep } = {}) {
-  const url = `repos/${REPO}/contents/${mdPath.split('/').map(encodeURIComponent).join('/')}`;
+export async function putFile(repo, mdPath, md, message, { gh = defaultGh, sleep = defaultSleep } = {}) {
+  const url = `repos/${repo}/contents/${mdPath.split('/').map(encodeURIComponent).join('/')}`;
   const content = Buffer.from(md, 'utf8').toString('base64');
   for (let attempt = 0; ; attempt++) {
     const get = gh(['api', url]);
@@ -283,15 +320,17 @@ export async function putFile(mdPath, md, message, { gh = defaultGh, sleep = def
 
 export async function exportSession(sid, { dir = projectDir(), gh = defaultGh, sleep } = {}) {
   if (isDisabled()) return { status: 'disabled' };
+  const config = loadConfig(dir);
+  if (!config) return { status: 'not-configured' };
   const root = logRoot(dir);
   const { fragments, entries } = readSessionEntries(root, sid);
   if (!sid || entries.length === 0) return { status: 'empty' };
   if (gh(['auth', 'status']).code !== 0) return { status: 'no-gh' };
 
-  const rendered = renderSession(sid, entries);
+  const rendered = renderSession(sid, entries, config.pathPrefix);
   // 최초 export 경로를 고정 — 오래된 조각이 정리된 뒤 resume해도 같은 md를 갱신
   const mdPath = readManifest(root)[sid]?.mdPath ?? rendered.mdPath;
-  const res = await putFile(mdPath, rendered.md, `[DOCS] session-log ${mdPath}`, { gh, sleep });
+  const res = await putFile(config.repo, mdPath, rendered.md, `[DOCS] session-log ${mdPath}`, { gh, sleep });
   if (!res.ok) return { status: 'failed', reason: res.reason, mdPath };
 
   writeManifestEntry(root, sid, {
@@ -300,7 +339,7 @@ export async function exportSession(sid, { dir = projectDir(), gh = defaultGh, s
     uploadedAt: new Date().toISOString(),
   });
   rmSync(join(root, ENDED_DIR, sid), { force: true });
-  return { status: 'uploaded', mdPath, unchanged: !!res.unchanged };
+  return { status: 'uploaded', repo: config.repo, mdPath, unchanged: !!res.unchanged };
 }
 
 function isMain() {
@@ -315,13 +354,13 @@ if (isMain()) {
   let failed = false;
   for (const sid of process.argv.slice(2)) {
     const r = await exportSession(sid);
-    if (r.status === 'disabled') break;
+    if (r.status === 'disabled' || r.status === 'not-configured') break;
     if (r.status === 'no-gh') {
       process.stderr.write('[session-export] gh 미설치/미인증 — 업로드 건너뜀\n');
       break;
     }
     if (r.status === 'uploaded') {
-      process.stdout.write(`[session-export] ${sid} → ${REPO}/${r.mdPath}\n`);
+      process.stdout.write(`[session-export] ${sid} → ${r.repo}/${r.mdPath}\n`);
     } else if (r.status === 'empty') {
       process.stderr.write(`[session-export] ${sid}: 세션 로그 없음\n`);
     } else {

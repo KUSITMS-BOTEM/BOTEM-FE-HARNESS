@@ -15,6 +15,7 @@ import {
   ENDED_DIR,
   isDisabled,
   isFragmentUploaded,
+  loadConfig,
   listFragments,
   readManifest,
   retryCandidates,
@@ -71,7 +72,7 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 }
 
 // ── 재시도 (정리 후 남은 조각만): 대상 sid 전부를 detached 자식 1개에 넘기고 기다리지 않음 ──
-if (!isDisabled()) {
+if (!isDisabled() && loadConfig()) {
   const targets = retryCandidates(root, { exclude: currentSid });
   if (targets.length > 0) {
     const exportScript = fileURLToPath(new URL('./lib/session-export.mjs', import.meta.url));

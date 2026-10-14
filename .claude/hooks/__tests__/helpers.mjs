@@ -6,10 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 export const HOOKS = fileURLToPath(new URL('..', import.meta.url));
 
+export const TEST_CONFIG = { repo: 'KUSITMS-BOTEM/BOTEM-PLAN', pathPrefix: 'FE/session-log' };
+
 // 지정 브랜치로 체크아웃된 임시 git 프로젝트 (커밋 없이도 branch --show-current가 동작)
-export function makeProject(branch = 'feat/12-login') {
+// config: 프로젝트 루트 .session-export.json 내용 (null이면 파일 없음 = 업로드 미설정)
+export function makeProject(branch = 'feat/12-login', { config = TEST_CONFIG } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'botem-hooks-'));
   execFileSync('git', ['init', '-q', '-b', branch], { cwd: dir });
+  if (config !== null) writeFileSync(join(dir, '.session-export.json'), JSON.stringify(config), 'utf8');
   return dir;
 }
 

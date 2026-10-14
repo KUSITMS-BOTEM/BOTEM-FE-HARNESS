@@ -9,7 +9,14 @@ description: 세션 로그 md를 BOTEM-PLAN에 수동 재업로드 (자동 업�
 ## 자동 기록 동작 (참고)
 
 - 훅이 `.dev/session-logs/{branch_key}/{날짜}_{sid8}.jsonl`에 prompt/file/cmd/skill 항목을 쌓는다. 경로 규칙은 `.claude/hooks/lib/log-path.mjs` 한 곳에만 있다.
-- 세션 종료(`/clear` 포함) 시 `session-end.mjs`가 detached 자식으로 `.claude/hooks/lib/session-export.mjs`를 실행 → 조각 전체를 md로 렌더(민감정보 마스킹) → `gh api`로 `KUSITMS-BOTEM/BOTEM-PLAN`의 `FE/session-log/{branch_key}/{날짜}_{sid8}.md`에 업로드.
+- 세션 종료(`/clear` 포함) 시 `session-end.mjs`가 detached 자식으로 `.claude/hooks/lib/session-export.mjs`를 실행 → 조각 전체를 md로 렌더(민감정보 마스킹, DataviewJS 무력화) → `gh api`로 설정된 레포의 `{pathPrefix}/{branch_key}/{날짜}_{sid8}.md`에 업로드.
+- **프로젝트별 opt-in**: 하네스는 여러 레포가 공유하므로 프로젝트 루트(`.claude/` 아래가 아님 — `.claude`는 하네스로 가는 심볼릭 링크)에 `.session-export.json`이 있어야만 업로드한다. 파일이 없거나 형식이 틀리면 조용히 아무것도 하지 않는다.
+
+  ```json
+  { "repo": "KUSITMS-BOTEM/BOTEM-PLAN", "pathPrefix": "FE/session-log" }
+  ```
+
+  `repo`는 `owner/name`, `pathPrefix`는 `..`·선행 `/`·역슬래시 금지.
 - 실패하면 다음 세션 시작 시 `cleanup-session-logs.mjs`가 재시도한다 (`.ended` 마커가 있거나 30분 이상 비활성인 세션만).
 - 업로드 기록: `.dev/session-logs/.export-state.json`. jsonl은 이동·삭제하지 않는다 (14일 + 업로드 완료 시 삭제, 미업로드는 30일 초과 시 경고 후 삭제).
 - 전제: `gh auth login` + BOTEM-PLAN 쓰기 권한. 미설치/미인증이면 조용히 건너뛴다.
@@ -38,7 +45,8 @@ find .dev/session-logs -name "*.jsonl" -exec ls -t {} + | head -5
 node .claude/hooks/lib/session-export.mjs <sid8>
 ```
 
-- 성공: `[session-export] <sid8> → KUSITMS-BOTEM/BOTEM-PLAN/<경로>` (exit 0)
+- 성공: `[session-export] <sid8> → <repo>/<경로>` (exit 0)
+- 아무 출력 없이 exit 0: `.session-export.json` 미설정 또는 `BOTEM_SESSION_EXPORT=0`
 - 실패: stderr에 사유 1줄 (exit 1). `gh auth status`와 BOTEM-PLAN 쓰기 권한을 확인하도록 안내한다.
 
 ### 3. 완료 보고

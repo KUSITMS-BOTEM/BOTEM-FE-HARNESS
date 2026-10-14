@@ -12,13 +12,16 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { HOOKS, checkout, fakeGh, makeProject, runHook, writeJsonl } from './helpers.mjs';
+import { HOOKS, TEST_CONFIG, checkout, fakeGh, makeProject, runHook, writeJsonl } from './helpers.mjs';
 import { branchKey, logRoot, sessionLogPath } from '../lib/log-path.mjs';
 import { mask } from '../lib/mask.mjs';
 import {
   ENDED_DIR,
   MANIFEST,
+  defang,
   exportSession,
+  fenceFor,
+  loadConfig,
   putFile,
   readManifest,
   readSessionEntries,
@@ -31,6 +34,7 @@ import { markGate, readSession } from '../session-state.mjs';
 const SID = 'abcd1234-0000-0000-0000-000000000000';
 const SID8 = 'abcd1234';
 const noSleep = async () => {};
+const R = 'KUSITMS-BOTEM/BOTEM-PLAN';
 
 describe('log-path: 쓰기 훅과 session-state가 같은 경로를 쓴다', () => {
   let dir;
@@ -304,15 +308,15 @@ describe('재시도 대상 (AC4, AC6)', () => {
 describe('Contents API 업로드 (404/409/422 재시도)', () => {
   test('404 → sha 없이 신규 PUT, 기존 파일이면 sha 포함, 동일 내용이면 PUT 생략', async () => {
     const fake = fakeGh();
-    assert.deepEqual(await putFile('FE/a.md', '# 한글', 'm', { gh: fake.gh, sleep: noSleep }), { ok: true });
+    assert.deepEqual(await putFile(R, 'FE/a.md', '# 한글', 'm', { gh: fake.gh, sleep: noSleep }), { ok: true });
     assert.equal(JSON.parse(fake.calls[1].input).sha, undefined);
     assert.equal(fake.read('FE/a.md'), '# 한글');
 
-    await putFile('FE/a.md', '# 수정', 'm', { gh: fake.gh, sleep: noSleep });
+    await putFile(R, 'FE/a.md', '# 수정', 'm', { gh: fake.gh, sleep: noSleep });
     assert.equal(JSON.parse(fake.calls[3].input).sha, 'sha1');
 
     const n = fake.calls.length;
-    const r = await putFile('FE/a.md', '# 수정', 'm', { gh: fake.gh, sleep: noSleep });
+    const r = await putFile(R, 'FE/a.md', '# 수정', 'm', { gh: fake.gh, sleep: noSleep });
     assert.deepEqual(r, { ok: true, unchanged: true });
     assert.equal(fake.calls.length, n + 1, 'GET만 호출');
   });
@@ -320,7 +324,7 @@ describe('Contents API 업로드 (404/409/422 재시도)', () => {
   test('409/422 → sha 재조회 + 1s,2s 백오프 후 성공', async () => {
     const fake = fakeGh({ putFailures: [409, 422] });
     const sleeps = [];
-    const r = await putFile('FE/b.md', 'x', 'm', { gh: fake.gh, sleep: async (ms) => sleeps.push(ms) });
+    const r = await putFile(R, 'FE/b.md', 'x', 'm', { gh: fake.gh, sleep: async (ms) => sleeps.push(ms) });
     assert.equal(r.ok, true);
     assert.deepEqual(sleeps, [1000, 2000]);
     assert.equal(fake.calls.filter((c) => !c.args.includes('PUT')).length, 3, '매 시도 GET 재조회');
@@ -342,7 +346,7 @@ describe('Contents API 업로드 (404/409/422 재시도)', () => {
 
   test('500 등 그 외 오류는 재시도 없이 실패', async () => {
     const fake = fakeGh({ putFailures: [500] });
-    const r = await putFile('FE/c.md', 'x', 'm', { gh: fake.gh, sleep: noSleep });
+    const r = await putFile(R, 'FE/c.md', 'x', 'm', { gh: fake.gh, sleep: noSleep });
     assert.deepEqual(r, { ok: false, reason: 'PUT 500' });
   });
 });
@@ -446,5 +450,179 @@ describe('브랜치 전환 실제 훅 경로 (AC5)', () => {
     const { fragments, entries } = readSessionEntries(logRoot(dir), SID8);
     assert.equal(fragments.length, 2);
     assert.match(renderSession(SID8, entries).md, /branch_keys: \["feat-1-a", "fix-2-b"\]/);
+  });
+});
+
+describe('마스킹 확장 (M1)', () => {
+  const positives = {
+    gho: 'gho_' + 'a'.repeat(36),
+    ghs: 'ghs_' + 'b'.repeat(36),
+    ghu: 'ghu_' + 'c'.repeat(36),
+    ghr: 'ghr_' + 'd'.repeat(36),
+    akia: 'AKIA' + 'ABCDEFGHIJKLMNOP',
+    asia: 'ASIA' + 'QRSTUVWXYZ234567',
+    jwt: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl',
+    slack: 'xoxb-1234567890-abcdefghij',
+    google: 'AIza' + 'S'.repeat(35),
+    skAnt: 'sk-ant-api03-' + 'x'.repeat(30),
+    skProj: 'sk-proj-' + 'y'.repeat(30),
+    ghp: 'ghp_' + 'z'.repeat(36),
+    pat: 'github_pat_' + 'Q'.repeat(30),
+    gsk: 'gsk_' + 'g'.repeat(30),
+  };
+  for (const [name, secret] of Object.entries(positives)) {
+    test(`토큰 형태: ${name}`, () => {
+      const out = mask(`value ${secret} end`);
+      assert.ok(!out.includes(secret), out);
+    });
+  }
+
+  const contextual = [
+    ['PEM 블록', '-----BEGIN RSA PRIVATE KEY-----\nMIIEsecretbody\n-----END RSA PRIVATE KEY-----', ['MIIEsecretbody']],
+    ['PEM END 잘림', '-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXk', ['b3BlbnNzaC1rZXk']],
+    ['JSON 따옴표 키', '{"password": "hunter2", "a": 1}', ['hunter2']],
+    ['따옴표 값 공백 포함', 'API_KEY="a b c" SECRET=\'d e f\'', ['a b c', 'd e f', ' b ', ' e ']],
+    ['PASSWD/PASS/PWD/CREDENTIALS', 'DB_PASSWD=p1 PASS=p2 MY_PWD=p3 credentials: p4 CREDENTIAL=p5', ['p1', 'p2', 'p3', 'p4', 'p5']],
+    ['mysql -p', 'mysql -u root -pS3cr3t db', ['S3cr3t']],
+    ['mysqldump -p', 'mysqldump -h h -pXyZ123 db > a.sql', ['XyZ123']],
+    ['curl -u', 'curl -u alice:wonderland https://api.x.com', ['wonderland']],
+    ['curl --user', 'curl --user "bob:b0bpw" https://api.x.com', ['b0bpw']],
+    ['URL @ 포함 비밀번호', 'psql postgres://user:p@ss@db.host:5432/app', ['p@ss', 'user:p']],
+    ['Bearer', 'Authorization: Bearer abc.def.ghi', ['abc.def.ghi']],
+    ['aws_secret_access_key', 'aws_secret_access_key=wJalrXUtnFEMI', ['wJalrXUtnFEMI']],
+    ['X-Api-Key 헤더', 'curl -H "X-Api-Key: k3y-v4lue" x', ['k3y-v4lue']],
+  ];
+  for (const [name, input, secrets] of contextual) {
+    test(`문맥 패턴: ${name}`, () => {
+      const out = mask(input);
+      for (const s of secrets) assert.ok(!out.includes(s), `${s} 노출: ${out}`);
+    });
+  }
+
+  test('URL 마스킹 후 host는 남음', () => {
+    assert.equal(mask('postgres://user:p@ss@db.host:5432/app'), 'postgres://***@db.host:5432/app');
+  });
+
+  test('오탐 방지: 일반 명령·URL은 그대로', () => {
+    for (const ok of [
+      'mkdir -p src/a',
+      'git log -p',
+      'git log -p -- src/a.ts',
+      'cp -p a b && mkdir -p dir',
+      'https://github.com/KUSITMS-BOTEM/BOTEM-FE/pull/3',
+      'http://localhost:3000/login?next=/a',
+      'git clone git@github.com:KUSITMS-BOTEM/x.git',
+      'pnpm test -- --run',
+      'git add -u',
+    ]) {
+      assert.equal(mask(ok), ok);
+    }
+  });
+
+  test('frontmatter branch 값도 마스킹', () => {
+    const b = 'feat/ghp_' + 'A'.repeat(36);
+    const { md } = renderSession(SID8, [{ ts: '2026-10-13T01:00:00.000Z', type: 'prompt', content: 'x', branch: b }]);
+    const fm = md.split('\n').filter((l) => l.startsWith('branch: ') || l.startsWith('# '));
+    assert.equal(fm.length, 2);
+    for (const l of fm) assert.ok(!l.includes('A'.repeat(36)), l);
+    assert.match(md, /^branch: "feat\/\*\*\*"$/m);
+  });
+});
+
+describe('DataviewJS 무력화 (M2)', () => {
+  test('```dataviewjs / ~~~dataviewjs / 인용 안 펜스 → text, 인라인 `$= 이스케이프', () => {
+    const src = [
+      '```dataviewjs',
+      'app.vault.delete()',
+      '```',
+      '~~~ DataviewJS',
+      '> ```dataviewjs',
+      'run `$= dv.current()` and ``  $=x``',
+    ].join('\n');
+    const out = defang(src);
+    assert.doesNotMatch(out, /dataviewjs/i);
+    assert.match(out, /^```text$/m);
+    assert.match(out, /^~~~text$/m);
+    assert.match(out, /^> ```text$/m);
+    assert.doesNotMatch(out, /`\s*\$=/);
+  });
+
+  test('렌더된 md의 prompt·cmd에 실행 가능한 dataviewjs가 남지 않음', () => {
+    const payload = '```dataviewjs\ndv.paragraph(1)\n```\n`$= 1+1`';
+    const { md } = renderSession(SID8, [
+      { ts: '2026-10-13T01:00:00.000Z', type: 'prompt', content: payload, branch: 'main' },
+      { ts: '2026-10-13T01:00:01.000Z', type: 'cmd', cmd: payload, branch: 'main' },
+    ]);
+    assert.doesNotMatch(md, /dataviewjs/i);
+    assert.doesNotMatch(md, /`\s*\$=/);
+  });
+});
+
+describe('cmd 코드 펜스 길이 (L6)', () => {
+  test('가장 긴 백틱 연속 + 1 (최소 3)', () => {
+    assert.equal(fenceFor('echo a'), '```');
+    assert.equal(fenceFor('a ``` b'), '````');
+    assert.equal(fenceFor('x `````` y'), '```````');
+  });
+
+  test('백틱 6개가 든 여러 줄 cmd가 펜스를 탈출하지 못함', () => {
+    const cmd = 'cat <<EOF\n``````\n# 탈출?\nEOF';
+    const { md } = renderSession(SID8, [{ ts: '2026-10-13T01:00:00.000Z', type: 'cmd', cmd, branch: 'main' }]);
+    assert.match(md, /\n {2}```````\n {2}cat <<EOF\n {2}``````\n {2}# 탈출\?\n {2}EOF\n {2}```````/);
+  });
+});
+
+describe('프로젝트별 opt-in 설정 (L5)', () => {
+  const seed = (dir) =>
+    writeJsonl(join(logRoot(dir), 'main', `2026-10-13_${SID8}.jsonl`), [
+      { ts: '2026-10-13T01:00:00.000Z', type: 'prompt', content: 'a', branch: 'main' },
+    ]);
+
+  test('설정 파일 없음 → not-configured, gh 호출·매니페스트·마커 없음, 훅 exit 0', async () => {
+    const dir = makeProject('main', { config: null });
+    seed(dir);
+    const fake = fakeGh();
+    assert.equal((await exportSession(SID8, { dir, gh: fake.gh })).status, 'not-configured');
+    assert.equal(fake.calls.length, 0);
+    assert.equal(existsSync(join(logRoot(dir), MANIFEST)), false);
+    const end = runHook('session-end.mjs', { session_id: SID }, { dir, env: { PATH: '' } });
+    assert.equal(end.status, 0);
+    assert.equal(existsSync(join(logRoot(dir), ENDED_DIR)), false);
+  });
+
+  test('형식 검증: repo 패턴, pathPrefix의 .. / 선행 / / 역슬래시 거부', () => {
+    const cases = [
+      [{ repo: 'a/b', pathPrefix: 'FE/session-log' }, { repo: 'a/b', pathPrefix: 'FE/session-log' }],
+      [{ repo: 'a/b', pathPrefix: 'logs/' }, { repo: 'a/b', pathPrefix: 'logs' }],
+      [{ repo: 'a/b/c', pathPrefix: 'x' }, null],
+      [{ repo: 'a b/c', pathPrefix: 'x' }, null],
+      [{ repo: '../x', pathPrefix: 'x' }, null],
+      [{ repo: 'a/b', pathPrefix: '../x' }, null],
+      [{ repo: 'a/b', pathPrefix: 'x/../../y' }, null],
+      [{ repo: 'a/b', pathPrefix: '/abs' }, null],
+      [{ repo: 'a/b', pathPrefix: 'a\\b' }, null],
+      [{ repo: 'a/b' }, null],
+    ];
+    for (const [cfg, expected] of cases) {
+      const dir = makeProject('main', { config: cfg });
+      assert.deepEqual(loadConfig(dir), expected, JSON.stringify(cfg));
+    }
+    const broken = makeProject('main', { config: null });
+    writeFileSync(join(broken, '.session-export.json'), '{not json', 'utf8');
+    assert.equal(loadConfig(broken), null);
+  });
+
+  test('설정의 repo·pathPrefix로 업로드', async () => {
+    const dir = makeProject('main', { config: { repo: 'org/notes', pathPrefix: 'BE/logs' } });
+    seed(dir);
+    const fake = fakeGh();
+    const r = await exportSession(SID8, { dir, gh: fake.gh, sleep: noSleep });
+    assert.equal(r.status, 'uploaded');
+    assert.equal(r.mdPath, `BE/logs/main/2026-10-13_${SID8}.md`);
+    assert.ok(fake.calls.some((c) => c.args.includes(`repos/org/notes/contents/BE/logs/main/2026-10-13_${SID8}.md`)));
+  });
+
+  test('기본 테스트 설정과 동일 스키마', () => {
+    assert.deepEqual(loadConfig(makeProject('main')), TEST_CONFIG);
   });
 });
