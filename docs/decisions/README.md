@@ -38,6 +38,7 @@ plan_spec은 _현재 상태_(도메인 모델·데이터 모델·페이지 사�
 | 자동 로그인 미체크 시 토큰을 localStorage 대신 sessionStorage에 두면 안 되나                           | [auth_token_storage_dual.md](auth_token_storage_dual.md)                               |
 | vercel.json CSP connect-src를 지금 백엔드 origin으로 좁히면 안 되나                                    | [vercel_csp_connect_src_deferred.md](vercel_csp_connect_src_deferred.md)               |
 | 하네스를 submodule+symlink 말고 더 단순한 방식(복사 스크립트 등)으로 공유하면 안 되나                  | [harness_submodule_symlink.md](harness_submodule_symlink.md)                           |
+| 디자인 토큰을 Tailwind v3 config(sd-tailwindcss-transformer) 방식으로 바꾸면 안 되나                    | [design_token_sync_pipeline.md](design_token_sync_pipeline.md)                         |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
