@@ -12,7 +12,7 @@ description: 현재 브랜치 커밋으로 PR 양식 초안 생성 (제목+본�
 - 섹션 헤더 원본: `.github/PULL_REQUEST_TEMPLATE.md` (`###` + 이모지, 한국어 4섹션)
 - 커밋 태그 규칙: 대괄호 대문자 태그 — `[FEAT]` / `[FIX]` / `[CHORE]` / `[DOCS]` 등, 전체 표는 `.claude/skills/commit/template.md`
 - 기타 공유 사항에 별도 언급할 스택 메이저 버전 예시: React 19 / Tailwind 4 / TanStack Router v1
-- work-log 제안 커맨드: (없음 — 브랜치 로그는 PR 머지 시 BOTEM-PLAN에 자동 기록)
+- work-log 제안 커맨드: `/branchlog`
 
 ## 절차
 
