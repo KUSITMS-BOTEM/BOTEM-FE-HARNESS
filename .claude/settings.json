@@ -5,10 +5,6 @@
       "Bash(*)",
       "WebFetch(*)",
       "WebSearch(*)",
-      "mcp__claude_ai_Notion__notion-search",
-      "mcp__claude_ai_Notion__notion-fetch",
-      "mcp__claude_ai_Notion__notion-create-pages",
-      "mcp__claude_ai_Notion__notion-update-data-source",
       "mcp__context7__resolve-library-id"
     ],
     "additionalDirectories": []
@@ -19,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/log-prompt.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-prompt.mjs\""
           }
         ]
       }
@@ -30,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/check-cli-security.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-cli-security.mjs\""
           }
         ]
       },
@@ -39,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/pre-pr-gate.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-pr-gate.mjs\""
           }
         ]
       }
@@ -50,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/log-tool.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-tool.mjs\""
           }
         ]
       }
@@ -60,7 +56,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/stop-review-gate.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-review-gate.mjs\""
           }
         ]
       }
@@ -70,7 +66,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/cleanup-session-logs.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cleanup-session-logs.mjs\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-end.mjs\""
           }
         ]
       }
