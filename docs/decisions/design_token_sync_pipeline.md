@@ -25,4 +25,5 @@ Style Dictionary의 `css/variables` 포맷에 `options.selector: '@theme'`을 �
 
 - 앞으로 `src/styles/tokens.css`는 `pnpm build:tokens`가 생성하는 빌드 산출물이다. 직접 수정하지 않는다 (`src/styles/tokens.json`을 고치고 다시 빌드).
 - 토큰 세트가 여러 개로 늘어나 세트별 분리(`$themes.json` 기반 다중 플랫폼 빌드)가 필요해지면, 이 결정을 깨지 않고 `build-tokens.mjs`의 `source`/`platforms`만 확장하면 된다.
-- 관련 파일: [src/styles/build-tokens.mjs](../../src/styles/build-tokens.mjs), [src/app/globals.css](../../src/app/globals.css)
+- `design-token` 브랜치에 `tokens.json`이 push되면 GitHub Actions(`.github/workflows/sync-design-tokens.yml`)가 `pnpm build:tokens`를 돌려 `tokens.css`를 같은 브랜치에 커밋하고, `dev`로의 PR을 자동 생성한다. 머지는 사람이 직접 한다 — 리뷰 없이 자동 반영되면 잘못된 토큰 값이 바로 dev에 들어갈 수 있어서다.
+- 관련 파일: [src/styles/build-tokens.mjs](../../src/styles/build-tokens.mjs), [src/app/globals.css](../../src/app/globals.css), [.github/workflows/sync-design-tokens.yml](../../.github/workflows/sync-design-tokens.yml)
