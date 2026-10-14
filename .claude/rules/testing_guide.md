@@ -44,4 +44,4 @@ paths:
 
 - 기술 스택(테스트 도구 포함) → [CLAUDE.md](../../CLAUDE.md)의 「기술 스택」 표
 - 테스트 대상의 도메인·사양 → [docs/plan_spec.md](../../docs/plan_spec.md) (§11에 네이밍·co-location 규칙)
-- 테스트 미작성 항목 → Notion BranchLog (브랜치별 작업 기록)
+- 테스트 미작성 항목 → BOTEM-PLAN `FE/branch-log/` (`/branchlog`, 브랜치별 작업 기록)
