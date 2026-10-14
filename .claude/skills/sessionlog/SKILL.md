@@ -1,164 +1,51 @@
 ---
-description: 세션 로그(JSONL)를 읽어 Notion "SessionLog" DB에 기록
+description: 세션 로그 md를 BOTEM-PLAN에 수동 재업로드 (자동 업로드가 실패했거나 특정 세션을 다시 올릴 때만)
 ---
 
 # /sessionlog
 
-`.dev/session-logs/`에 훅이 쌓은 세션 로그를 Notion에 푸시한다.
+세션 로그는 **자동으로** 기록된다. 이 스킬은 자동 업로드가 실패한 세션을 손으로 다시 올릴 때만 쓴다.
 
-## 프로젝트 설정
+## 자동 기록 동작 (참고)
 
-- 세션 로그 폴더: `.dev/session-logs/{브랜치}/{날짜}_{session_id}.jsonl`
-- 최근 로그 파일 찾기 명령: `find .dev/session-logs -name "*.jsonl" -exec ls -t {} + | head -5`
-- Anomaly 비교 기준 브랜치: `dev`
-- Notion DB 이름: `SessionLog`
-- Notion SessionLog 페이지: `보탬 Botem` 워크스페이스, 페이지 ID `3f8be512adb880f6af56dc1696f53f1d` — 이 페이지 안에 SessionLog DB가 인라인 형식으로 존재
-- Notion DB 속성: Title / Branch / Date / Tags(다중 선택: feat/fix/refactor/debug/chore) / Status(진행중/완료) / PR Link / Has Anomalies(체크박스)
+- 훅이 `.dev/session-logs/{branch_key}/{날짜}_{sid8}.jsonl`에 prompt/file/cmd/skill 항목을 쌓는다. 경로 규칙은 `.claude/hooks/lib/log-path.mjs` 한 곳에만 있다.
+- 세션 종료(`/clear` 포함) 시 `session-end.mjs`가 detached 자식으로 `.claude/hooks/lib/session-export.mjs`를 실행 → 조각 전체를 md로 렌더(민감정보 마스킹) → `gh api`로 `KUSITMS-BOTEM/BOTEM-PLAN`의 `FE/session-log/{branch_key}/{날짜}_{sid8}.md`에 업로드.
+- 실패하면 다음 세션 시작 시 `cleanup-session-logs.mjs`가 재시도한다 (`.ended` 마커가 있거나 30분 이상 비활성인 세션만).
+- 업로드 기록: `.dev/session-logs/.export-state.json`. jsonl은 이동·삭제하지 않는다 (14일 + 업로드 완료 시 삭제, 미업로드는 30일 초과 시 경고 후 삭제).
+- 전제: `gh auth login` + BOTEM-PLAN 쓰기 권한. 미설치/미인증이면 조용히 건너뛴다.
+- 끄기: 환경변수 `BOTEM_SESSION_EXPORT=0`.
 
 ## 금지
 
-- 위에 명시된 Notion SessionLog 페이지 ID 외의 ID 추측 금지
-- JSONL에 없는 내용을 추가하거나 추측하지 말 것
-- 세션 로그 파일을 수정하지 말 것
-
----
+- jsonl 파일을 수정·이동·삭제하지 말 것 (리뷰 게이트가 같은 파일을 읽는다)
+- md를 직접 작성하거나 jsonl에 없는 내용을 추가하지 말 것 — 항상 export 스크립트로 렌더
 
 ## 절차
 
-### 1. 세션 로그 파일 선택
+### 1. 대상 세션 선택
 
-위 "최근 로그 파일 찾기 명령"을 실행한다.
-
-파일은 위 "세션 로그 폴더" 형태로 브랜치별 폴더에 있다.
-
-- 파일이 1개면 자동 선택
-- 2개 이상이면 목록을 출력하고 사용자에게 어느 파일을 푸시할지 확인
-
-### 2. JSONL 파싱 — 챕터 묶기
-
-선택한 파일을 읽어 `ts` 순으로 정렬한 뒤, 각 `prompt` 항목을 챕터 기준점으로 삼아 후속 액션을 묶는다:
-
-```
-chapters = []
-current = null
-
-for entry in ts_sorted_entries:
-    if entry.type == 'prompt':
-        if current: chapters.append(current)
-        current = { prompt: entry.content, ts: entry.ts, actions: [] }
-    elif entry.type in ['file', 'cmd']:
-        if current:
-            current.actions.append(entry)
-        else:
-            # 첫 프롬프트 이전 액션
-            current = { prompt: '(프롬프트 이전 액션)', ts: entry.ts, actions: [entry] }
-
-if current: chapters.append(current)
-```
-
-각 챕터는 **프롬프트 원문 전체** + 해당 프롬프트 이후 다음 프롬프트 전까지의 `file`/`cmd` 액션 목록으로 구성된다.
-
-### 3. Anomaly 감지
+인자로 sid(앞 8자리)가 주어지면 그대로 사용. 없으면 최근 로그를 보여주고 사용자에게 고르게 한다:
 
 ```bash
-git diff <Anomaly 비교 기준 브랜치>..HEAD --name-only
+find .dev/session-logs -name "*.jsonl" -exec ls -t {} + | head -5
 ```
 
-결과(브랜치에서 이미 수정된 파일 목록)를 구한다.
-Files Modified 중 이 목록에 없는 파일 = **Anomaly 후보** (이번 세션에서 처음 건드린 파일).
+파일명 `{날짜}_{sid8}.jsonl`의 `sid8`이 대상이다.
 
-### 4. 사용자 보완 입력 수집
+### 2. 업로드
 
-아래 3가지만 묻는다. 없으면 `(해당 없음)`.
-
-```
-1. 이 세션의 한 줄 목표 — 무엇을 하려 했나요?
-2. 태그 — feat / fix / refactor / debug / chore
-3. PR 링크 — (없으면 공란)
+```bash
+node .claude/hooks/lib/session-export.mjs <sid8>
 ```
 
-### 5. Notion SessionLog DB 조회
+- 성공: `[session-export] <sid8> → KUSITMS-BOTEM/BOTEM-PLAN/<경로>` (exit 0)
+- 실패: stderr에 사유 1줄 (exit 1). `gh auth status`와 BOTEM-PLAN 쓰기 권한을 확인하도록 안내한다.
 
-`mcp__claude_ai_Notion__notion-fetch`로 위 "Notion SessionLog 페이지" ID를 직접 조회해 페이지 내 인라인 SessionLog DB의 data source URL(`collection://<id>`)을 확보한다.
+### 3. 완료 보고
 
-- 조회 실패(권한 없음 등) 시 사용자에게 안내:
-  ```
-  ⚠️ Notion SessionLog 페이지(ID: 3f8be512adb880f6af56dc1696f53f1d) 조회에 실패했습니다. 접근 권한을 확인해 주세요.
-  ```
+스크립트 출력 한 줄을 그대로 전달한다.
 
-### 6. Notion 페이지 생성
+## 배포 노트
 
-`mcp__claude_ai_Notion__notion-create-pages`로 위 "Notion DB 이름" DB에 신규 페이지 생성.
-
-**Properties:**
-
-| 필드          | 값                                                        |
-| ------------- | --------------------------------------------------------- |
-| Title         | `{브랜치명} · {YYYY-MM-DD HH:MM}` (JSONL 첫 항목 ts 기준) |
-| Branch        | `git branch --show-current`                               |
-| Date          | JSONL 첫 항목 날짜                                        |
-| Tags          | 사용자 입력                                               |
-| Status        | 사용자 입력 (진행중/완료)                                 |
-| PR Link       | 사용자 입력                                               |
-| Has Anomalies | Anomaly 후보 존재 여부 (true/false)                       |
-
-**본문:**
-
-`## Session Flow` heading_2 블록 이후, 챕터마다 toggle 블록 1개:
-
-```json
-{
-  "type": "toggle",
-  "toggle": {
-    "rich_text": [
-      { "type": "text", "text": { "content": "1. {prompt 원문}" } }
-    ],
-    "children": [
-      {
-        "type": "bulleted_list_item",
-        "bulleted_list_item": {
-          "rich_text": [
-            {
-              "type": "text",
-              "text": { "content": "📝 edit: src/app/page.tsx" }
-            }
-          ]
-        }
-      },
-      {
-        "type": "bulleted_list_item",
-        "bulleted_list_item": {
-          "rich_text": [
-            { "type": "text", "text": { "content": "⚡ cmd: git status" } }
-          ]
-        }
-      }
-    ]
-  }
-}
-```
-
-- 파일 액션: `📝 {action}: {path}` (action = write / edit)
-- 커맨드 액션: `⚡ {tool}: {cmd}`
-- 액션이 없는 챕터: children에 `paragraph` 블록으로 `(액션 없음)` 표시
-- 프롬프트가 2000자 초과 시: `rich_text` 배열에 2000자 단위로 분할해 이어붙임
-
-Anomaly가 있으면 마지막에 `## Anomalies` heading_2 + bulleted_list_item으로 목록 추가:
-
-```
-⚠️ {path} — 브랜치 히스토리에 없는 파일이 이 세션에서 수정됨
-```
-
-### 7. 원본 로그 삭제
-
-Notion 페이지 생성이 성공했을 때만, 처리한 jsonl 파일을 삭제한다. 실패 시 삭제하지 않는다.
-
-### 8. 완료 보고
-
-```
-✅ Notion 기록 완료
-- 페이지: {Notion 페이지 URL}
-- 챕터: N개 / 총 액션: M건
-- Anomalies: {건수 또는 "없음"}
-- 원본 로그 삭제: {파일 경로}
-```
+- **Windows 폴백**: `settings.json`의 훅 command는 `node "$CLAUDE_PROJECT_DIR/.claude/hooks/..."` 형태다. Windows 훅 실행 셸에서 `$CLAUDE_PROJECT_DIR`가 확장되지 않아 훅이 실패하면, command만 기존 상대경로(`node .claude/hooks/...`)로 되돌린다. 스크립트 내부 경로 계산은 `process.env.CLAUDE_PROJECT_DIR ?? process.cwd()`라 그대로 동작한다.
+- **detached HEAD 경로 변경**: 브랜치가 없는 상태의 로그는 이제 `.dev/session-logs/_detached/`에 쌓인다 (이전에는 루트 직속). 전환 직후 진행 중이던 세션 1회는 게이트가 이전 경로를 못 읽을 수 있다 (영향 미미). 루트 직속 구 로그도 export는 계속 수집한다.

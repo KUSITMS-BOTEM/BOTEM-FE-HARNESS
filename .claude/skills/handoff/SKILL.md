@@ -82,8 +82,7 @@ git diff --stat HEAD
 ```
 HANDOFF.md 저장 완료.
 
-이번 브랜치 작업을 Notion에도 기록하려면 /sessionlog 를 실행하세요.
-의사결정 맥락, 프롬프트 패턴, 파일 맵을 Notion에 남길 수 있습니다.
+이번 세션 로그는 세션 종료(/clear 포함) 시 BOTEM-PLAN에 자동 업로드됩니다.
 
 이번 세션에서 새로 발견한 패턴·버그·주의점이 있다면 /learnings 도 실행하세요.
 
