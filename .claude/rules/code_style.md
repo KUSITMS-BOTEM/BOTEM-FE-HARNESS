@@ -11,6 +11,7 @@ paths:
 
 - 객체 타입 선언 키워드는 `interface`가 아닌 `type`을 사용한다.
   - 예: `type Props = { ... }`
+- 타입 이름은 역할을 명확히 알 수 있게 짓는다. `enum`은 사용하지 않는다.
 
 ## 네이밍
 
@@ -19,7 +20,7 @@ paths:
 - **그 외 식별자·일반 파일**: camelCase (API service는 `+Service`)
   - 예: `formatDate.ts`, `loginService.ts`, `useLoginMutation`
 - **`.md` 파일명**: snake_case
-  - 예: `plan_spec.md`, `feat-1-login-ui.md` (kebab-case는 작업 브랜치 식별자 등 외부 출처 그대로 유지)
+  - 예: `design_token_sync_pipeline.md`, `feat-1-login-ui.md` (kebab-case는 작업 브랜치 식별자 등 외부 출처 그대로 유지)
 
 ## 주석
 
@@ -35,10 +36,10 @@ paths:
 
 ## 파일·폴더 구조
 
-계층 분리와 의존성 방향(`app → widgets → hooks → api → Backend`)은 [plan_spec.md §9](../../docs/plan_spec.md)을 따른다.
+계층 분리와 의존성 방향은 (`app → widgets → hooks → api → Backend`)이다.
 
 - **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지
-- **`widgets/`**: 페이지를 구성하는 큰 단위 UI. 도메인은 기능 단위로 구성 — 실제 목록은 plan_spec.md 확정 후 채운다. 페이지 UI 상태와 데이터 조회·변경 로직은 가질 수 있으나 HTTP 요청은 반드시 `hooks`를 통한다
+- **`widgets/`**: 페이지 UI 상태와 데이터 조회·변경 로직은 가질 수 있으나 HTTP 요청은 반드시 `hooks`를 통한다
 - **`components/`**: 여러 페이지에서 재사용하는 공통 UI. 비즈니스 로직과 독립적으로 유지
   - **컴포넌트 분리**: 한 파일 안에 컴포넌트가 2개 이상이면 별도 파일로 분리
   - 원자 컴포넌트도 하위 폴더 없이 `src/components/` 바로 아래 둔다 (예: `src/components/Button.tsx`)
@@ -52,7 +53,7 @@ paths:
 - **`constants/`**: 여러 파일에서 재사용하는 상수 값 테이블(색상 매핑, 카테고리 목록 등). 새로 작성하기 전 기존 파일에 이미 있는지 먼저 확인한다
 - **타입 관리**: 도메인 타입은 `src/types/{domain}/`에서 도메인별로 관리한다. 여러 도메인에서 공통으로 사용하는 타입은 `src/types/` 바로 아래에 정의한다. 컴포넌트·hooks·api 등 개별 파일 내부에서만 사용하는 타입은 해당 파일에 직접 정의할 수 있다. API 요청/응답을 그대로 표현하는 타입은 프론트 도메인명이 아니라 백엔드 리소스명을 따른다(`src/types/{백엔드 리소스}/`) — 근거는 [decisions/api_type_naming_backend_domain.md](../../docs/decisions/api_type_naming_backend_domain.md)
 
-의존성 금지: `api → widgets/components/hooks`, `hooks → widgets/components`, `components → api`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직. 자세한 허용/금지 목록은 plan_spec.md §9 참고.
+의존성 금지: `api → widgets/components/hooks`, `hooks → widgets/components`, `components → api`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직.
 
 ## TanStack Query
 

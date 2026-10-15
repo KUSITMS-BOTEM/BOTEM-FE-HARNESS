@@ -24,7 +24,7 @@ paths:
 
 ## 작성 규칙
 
-- **위치**: 대상 파일과 같은 폴더의 `__tests__/`에 co-location (plan_spec §11).
+- **위치**: 대상 파일과 같은 폴더의 `__tests__/`에 co-location.
   `vitest.config.ts`의 `unit` 프로젝트 include 패턴이 `src/**/__tests__/**/*.test.{ts,tsx}`라 **그 밖의 경로에 둔 테스트는 실행조차 되지 않는다.**
   - 예: `src/utils/__tests__/cn.test.ts`, `src/widgets/login/__tests__/LoginForm.test.tsx`
 - **대상**: `hooks` / `utils` / `components` / `widgets`.
@@ -43,5 +43,5 @@ paths:
 ## 참고
 
 - 기술 스택(테스트 도구 포함) → [CLAUDE.md](../../CLAUDE.md)의 「기술 스택」 표
-- 테스트 대상의 도메인·사양 → [docs/plan_spec.md](../../docs/plan_spec.md) (§11에 네이밍·co-location 규칙)
+- 파일·식별자 네이밍 규칙 → [code_style.md](code_style.md) 「네이밍」
 - 테스트 미작성 항목 → BOTEM-PLAN `FE/branch-log/` (`/branchlog`, 브랜치별 작업 기록)

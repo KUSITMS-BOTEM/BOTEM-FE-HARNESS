@@ -41,15 +41,15 @@
 
 ## 읽기 규칙
 
-- 단순 질문 · 설명 요청 → 아래 **상황별 확인** 목록의 파일을 읽지 말 것. 단, 이 프로젝트의 도메인·사양에 대한 질문이면 [docs/plan_spec.md](docs/plan_spec.md)만 읽는다.
+- 단순 질문 · 설명 요청 → 아래 **상황별 확인** 목록의 파일을 읽지 말 것. 단, 이 프로젝트의 도메인·사양에 대한 질문이면 BOTEM-PLAN 레포의 `PL/docs`를 확인한다 (탐색 규칙: 환경변수 `BOTEM_PLAN_DIR` → 없으면 `../BOTEM-PLAN`(이 레포 루트 기준) → `git -C <dir> remote get-url origin`이 `KUSITMS-BOTEM/BOTEM-PLAN`을 가리킬 때만 유효. 둘 다 못 찾으면 로컬 클론이 필요하다고 안내 후 중단).
 - 코드 작성 · 수정 작업 → 해당하는 항목만 Read로 읽고 시작.
 - `.claude/rules/`의 룰은 매칭 파일을 **읽을 때** 자동 주입된다. 따라서 **새 파일을 처음 만들 때는** 주입이 늦으므로 [code_style.md](.claude/rules/code_style.md)를 먼저 직접 Read할 것.
 
 ## 상황별 확인
 
-- 새 기능 설계 · 도메인 판단 시 → [docs/plan_spec.md](docs/plan_spec.md) 해당 섹션
+- 새 기능 설계 · 도메인 판단 시 → BOTEM-PLAN의 `PL/docs` 해당 문서 (탐색 규칙은 위 「읽기 규칙」 참고)
 - 기술 선택·구조 결정의 근거가 필요할 때 → [docs/decisions/README.md](docs/decisions/README.md)의 「결정」 표를 훑고, 걸리는 항목의 파일만 읽을 것
-- 페이지 작업 시 → [docs/plan_spec.md](docs/plan_spec.md) 해당 페이지 사양
+- 페이지 작업 시 → BOTEM-PLAN의 `PL/docs` 해당 페이지 사양 (탐색 규칙은 위 「읽기 규칙」 참고)
 - 새 컴포넌트/UI 작성 시 → [docs/design.md](docs/design.md)
 - 새로운/불확실한 라이브러리 API 사용 시 → context7 MCP
 - 디버깅·이상 증상 발견 시 → [docs/learnings/README.md](docs/learnings/README.md)의 「증상」 표를 먼저 훑고, 걸리는 항목의 파일만 읽을 것

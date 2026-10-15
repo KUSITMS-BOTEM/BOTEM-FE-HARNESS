@@ -25,4 +25,3 @@ paths:
 ## 참고
 
 - 빌드·테스트·lint 명령 → [CLAUDE.md](../../CLAUDE.md)의 「산출물 / 검증」
-- 환경변수 방침 → [docs/plan_spec.md](../../docs/plan_spec.md) §4, [security.md](security.md)
