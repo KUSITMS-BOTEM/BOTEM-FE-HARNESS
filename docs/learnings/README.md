@@ -11,6 +11,7 @@
 | 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                             | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                |
 | 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                  | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당 |
 | 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                     | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀  |
+| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐      | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                |
 
 ## 패턴 — 구현·설계 시 참고
 
