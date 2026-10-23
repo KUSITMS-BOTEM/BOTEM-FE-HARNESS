@@ -18,9 +18,10 @@ description: .harness 서브모듈에 커밋 안 된 변경이 있으면 하네�
    - `.claude/skills/commit/template.md`를 Read로 읽어 양식 확인 — 하네스 변경은 표에 따라 `[DOCS]` 태그 사용.
    - 위 양식대로 한국어 메시지 작성. 본문 불릿은 2~5개 권장, "왜" 위주.
 
-4. **사용자 확인 (객관식)**
-   - `AskUserQuestion` 도구로 묻기:
-     - question: `.harness에 다음 커밋 메시지로 커밋+push할까?\n\n<생성한 메시지 전문>`
+4. **사용자 확인 (텍스트 + 객관식)**
+   - 생성한 커밋 메시지 전문을 코드블록으로 먼저 채팅에 출력한다 (한글 인코딩 깨짐 방지 — `AskUserQuestion`의 `question` 필드에는 메시지 전문을 넣지 않는다).
+   - 이어서 `AskUserQuestion` 도구로 묻기:
+     - question: `위 메시지로 .harness에 커밋+push할까?`
      - header: `HarnessSync`
      - options:
        - `Yes` — 이 메시지로 `.harness`에 커밋 후 push
