@@ -1,2 +1,3 @@
 .omc/
 .dev/
+.claude/scheduled_tasks.lock
