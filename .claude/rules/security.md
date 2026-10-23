@@ -25,10 +25,11 @@ paths:
 
 ## 인증 토큰
 
-- JWT는 자동 로그인 여부에 따라 저장소를 나눈다: 자동 로그인 체크 시 **localStorage**(브라우저 재시작에도 유지), 미체크 시 **sessionStorage**(새로고침엔 유지, 탭 종료 시 소멸). 둘 다 XSS에 노출되는 위치지만 **시연용 테스트 계정 전제** 위에서 감수한 선택이다.
-- sessionStorage도 브라우저의 세션 복원·탭 복제 기능으로 인해 "탭 종료 시 완전 소멸"을 100% 보장하지는 못한다. 실계정·실데이터를 다루게 되면 서버 측 refreshToken 무효화부터 우선 도입할 것 — 클라이언트 저장소 전략만으로는 근본 해결이 안 된다.
-- 실계정·실데이터를 다루게 되면 이 결정부터 다시 검토할 것 — 새 저장 방식을 임의로 도입하지 말 것.
-- 미인증 상태에서는 `/login`만 접근 가능하다. 라우트 가드를 우회하는 예외 경로를 만들지 말 것.
+- accessToken/refreshToken은 **쿠키**에 저장한다(`src/utils/authCookie.ts`). `src/proxy.ts`가 서버에서 돌아 `localStorage`/`sessionStorage`를 읽을 수 없기 때문이다.
+- 쿠키는 클라이언트에서 `document.cookie`로 직접 쓰는 **non-httpOnly, 평문**이다. XSS에 노출되는 선택이며, 이유와 버린 대안은 [auth_token_storage_dual.md](../../docs/decisions/auth_token_storage_dual.md) 참고.
+- `proxy.ts`는 accessToken 쿠키 **존재 여부만** 확인하고 서명/만료는 검증하지 않는다 — 만료는 백엔드 401 응답 + reissue 흐름이 처리한다.
+- 비로그인 상태에서는 랜딩(`/`)과 `/auth/*`(로그인 진행 중 페이지)만 접근 가능하고, `(afterLogin)/main` 등은 가드된다. `/auth/*`는 토큰 유무와 무관하게 항상 접근 가능해야 하므로 `proxy.ts`의 matcher에 넣지 않는다 — 라우트 가드를 우회하는 예외 경로를 임의로 늘리지 말 것.
+- XSS 우려가 커지면 Route Handler 경유 httpOnly 쿠키로 교체할 것 — 그 전까지 이 저장 방식을 임의로 바꾸지 말 것.
 
 ## 참고
 
