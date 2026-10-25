@@ -25,6 +25,7 @@ Figma 디자인 또는 스크린샷을 분석해 이 프로젝트의 UI 규칙�
 ### 1단계 디자인 분석
 
 - figma 링크가 주어지면 `figma-design-to-code` 스킬을 먼저 로드하고 `get_design_context`로 실제 노드 데이터를 가져온다. 링크가 없으면 스크린샷/설명을 기반으로 수동 분석한다.
+- `get_design_context`가 특정 노드에서 "unexpected error"로 반복 실패하면(variant가 많은 거대 컴포넌트 시트에서 흔함) 재시도하지 말고 `get_metadata`(레이어 구조) + `get_variable_defs`(바인딩된 토큰 값) + `get_screenshot`(시각 확인·필요시 픽셀 역산)로 대체한다. 상세 원인·재현 조건은 [docs/learnings/figma_get_design_context_variant_sheet_failure.md](../../../docs/learnings/figma_get_design_context_variant_sheet_failure.md) 참고.
 - 아래 항목을 정리한다.
   - 레이아웃 방식: flex, grid, table, form, modal
   - 반응형 기준: desktop only, mobile 대응, breakpoint
