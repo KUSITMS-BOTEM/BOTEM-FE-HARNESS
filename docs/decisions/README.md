@@ -39,6 +39,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | vercel.json CSP connect-src를 지금 백엔드 origin으로 좁히면 안 되나                                    | [vercel_csp_connect_src_deferred.md](vercel_csp_connect_src_deferred.md)               |
 | 하네스를 submodule+symlink 말고 더 단순한 방식(복사 스크립트 등)으로 공유하면 안 되나                  | [harness_submodule_symlink.md](harness_submodule_symlink.md)                           |
 | 디자인 토큰을 Tailwind v3 config(sd-tailwindcss-transformer) 방식으로 바꾸면 안 되나                    | [design_token_sync_pipeline.md](design_token_sync_pipeline.md)                         |
+| Storybook 디자인 리뷰 공유를 Notion 수동 업데이트나 PR 알림으로, URL을 branch-name 오버라이드로 완전히 고정하면 안 되나 | [design_review_discord_notify.md](design_review_discord_notify.md)                     |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
