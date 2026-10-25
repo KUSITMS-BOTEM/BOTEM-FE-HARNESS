@@ -30,6 +30,7 @@ Figma 디자인 또는 스크린샷을 분석해 이 프로젝트의 UI 규칙�
   - 반응형 기준: desktop only, mobile 대응, breakpoint
   - 상태: default, hover, disabled, loading, empty, error
   - 데이터 의존성: 정적 UI, API 연결 UI, form submit UI
+  - 버튼류는 Figma 노드에 Touch Area(시각 크기보다 넓은 히트 영역) 레이어, hover·pressed 상태의 반투명 오버레이 레이어가 있는지 확인한다. 있으면 무시하지 말고 그 구조대로 반영한다(상세 규칙은 [docs/design.md](../../../docs/design.md)의 「Button 등 상호작용 컴포넌트 구현 규칙」 참고).
 - 매핑표를 작성한다.
 
   | Figma 속성 | 값       | 프로젝트 매핑                                                                                             |

@@ -22,6 +22,13 @@ Figma의 `Placeholder` 컴포넌트(`filled: true/false` × `size: m/s` variant)
 | filled=false, size=s | `placeholder:text-foreground-tetiary` | `text-body-4` (14px) |
 | filled=true, size=s  | `text-foreground-normal`              | `text-body-4` (14px) |
 
+## Button 등 상호작용 컴포넌트 구현 규칙
+
+디자인 측 결정사항. Button류 컴포넌트를 구현할 때 아래 두 가지를 반영한다.
+
+- **Touch Area**: 작은 버튼은 시각적 크기만으로 클릭 영역을 잡으면 탭하기 어렵다. Figma 컴포넌트에 Touch Area(시각 크기보다 넓은 히트 영역) 레이어가 있으면 그대로 반영해, 실제 클릭/탭 가능 영역을 시각적 크기보다 넓힌다. 시각적 크기는 그대로 유지하고 히트 영역만 넓힌다.
+- **hover/pressed 표현**: hover·pressed 색상을 variant별 개별 토큰으로 만들지 않는다. 기존 배경색 위에 반투명 색상 레이어를 겹쳐서 hover/pressed를 표현한다(Figma의 반투명 오버레이 레이어 구조와 동일). 토큰 개수가 기하급수적으로 늘어나는 걸 피하기 위한 결정이다.
+
 ## 확정 필요
 
 팀에서 정해지는 대로 이 문서를 채운다. 정해지기 전까지는 구현에서 임의로 결정하지 않는다.
