@@ -1,7 +1,0 @@
-{"ts":"2026-10-12T13:58:59.588Z","type":"prompt","content":"docs/decisions 폴더 안에서 README.md 제외하고 다 삭제해줘"}
-{"ts":"2026-10-12T13:59:03.378Z","type":"cmd","tool":"Bash","cmd":"ls -la docs/decisions/"}
-{"ts":"2026-10-12T13:59:40.044Z","type":"prompt","content":"잠깐 README.md 말고도 template.md도 남겨줘"}
-{"ts":"2026-10-12T14:00:54.679Z","type":"cmd","tool":"Bash","cmd":"cd /Users/kimsanho/Projects/BOTEM-FE-HARNESS && git status"}
-{"ts":"2026-10-12T14:01:00.477Z","type":"cmd","tool":"Bash","cmd":"cat .gitignore && echo \"---REMOTE---\" && git remote -v"}
-{"ts":"2026-10-12T14:01:07.486Z","type":"cmd","tool":"Bash","cmd":"find .dev -type f && echo \"---\" && git log --oneline -5 2>&1; echo \"---branch---\"; git branch -a"}
-{"ts":"2026-10-12T14:01:50.871Z","type":"cmd","tool":"Bash","cmd":"git ls-remote origin 2>&1"}
