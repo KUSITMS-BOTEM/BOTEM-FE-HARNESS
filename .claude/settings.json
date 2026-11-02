@@ -1,12 +1,7 @@
 {
   "permissions": {
     "defaultMode": "plan",
-    "allow": [
-      "Bash(*)",
-      "WebFetch(*)",
-      "WebSearch(*)",
-      "mcp__context7__resolve-library-id"
-    ],
+    "allow": ["Bash(*)", "WebFetch(*)", "WebSearch(*)", "mcp__context7__resolve-library-id"],
     "additionalDirectories": []
   },
   "hooks": {

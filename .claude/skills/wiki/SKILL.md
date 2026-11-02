@@ -1,7 +1,7 @@
 ---
 name: wiki
 description: LLM Wiki — persistent markdown knowledge base that compounds across sessions (Karpathy model)
-triggers: ['wiki', 'wiki this', 'wiki add', 'wiki lint', 'wiki query']
+triggers: ["wiki", "wiki this", "wiki add", "wiki lint", "wiki query"]
 ---
 
 # Wiki

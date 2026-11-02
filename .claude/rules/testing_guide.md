@@ -1,13 +1,13 @@
 ---
 description: 테스트 작성 규칙 (단위·E2E)
 paths:
-  - 'src/**/*.test.ts'
-  - 'src/**/*.test.tsx'
-  - 'src/**/__tests__/**'
-  - 'e2e/**'
-  - 'vitest.config.ts'
-  - 'vitest.setup.ts'
-  - 'playwright.config.*'
+  - "src/**/*.test.ts"
+  - "src/**/*.test.tsx"
+  - "src/**/__tests__/**"
+  - "e2e/**"
+  - "vitest.config.ts"
+  - "vitest.setup.ts"
+  - "playwright.config.*"
 ---
 
 # Testing Guide
