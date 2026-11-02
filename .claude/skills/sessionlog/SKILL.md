@@ -17,6 +17,7 @@ description: 세션 로그 md를 BOTEM-PLAN에 수동 재업로드 (자동 업�
   ```
 
   `repo`는 `owner/name`, `pathPrefix`는 `..`·선행 `/`·역슬래시 금지.
+
 - 실패하면 다음 세션 시작 시 `cleanup-session-logs.mjs`가 재시도한다 (`.ended` 마커가 있거나 30분 이상 비활성인 세션만).
 - 업로드 기록: `.dev/session-logs/.export-state.json`. jsonl은 이동·삭제하지 않는다 (14일 + 업로드 완료 시 삭제, 미업로드는 30일 초과 시 경고 후 삭제).
 - 전제: `gh auth login` + BOTEM-PLAN 쓰기 권한. 미설치/미인증이면 조용히 건너뛴다.

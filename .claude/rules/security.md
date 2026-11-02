@@ -1,8 +1,8 @@
 ---
 description: 보안 규칙 (API 통신·환경변수 취급 시)
 paths:
-  - 'src/apis/**'
-  - '.env*'
+  - "src/apis/**"
+  - ".env*"
 ---
 
 # Security

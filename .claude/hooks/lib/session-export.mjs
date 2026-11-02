@@ -4,7 +4,7 @@
 //
 // 원칙: jsonl은 절대 이동·삭제하지 않는다 (게이트가 같은 파일을 읽음).
 // 매번 조각 전체를 다시 렌더해 덮어쓰므로 resume·재시도로 여러 번 올려도 결과가 같다 (멱등).
-import { spawnSync } from 'node:child_process';
+import { spawnSync } from "node:child_process";
 import {
   existsSync,
   readdirSync,
@@ -14,21 +14,21 @@ import {
   rmSync,
   statSync,
   writeFileSync,
-} from 'node:fs';
-import { join, relative, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { branchKey, logRoot, projectDir } from './log-path.mjs';
-import { mask } from './mask.mjs';
+} from "node:fs";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { branchKey, logRoot, projectDir } from "./log-path.mjs";
+import { mask } from "./mask.mjs";
 
-export const CONFIG_FILE = '.session-export.json';
-export const MANIFEST = '.export-state.json';
-export const ENDED_DIR = '.ended';
+export const CONFIG_FILE = ".session-export.json";
+export const MANIFEST = ".export-state.json";
+export const ENDED_DIR = ".ended";
 export const IDLE_MS = 30 * 60 * 1000;
 export const BACKOFF_MS = [1000, 2000, 4000, 8000];
 
 const FRAGMENT_RE = /^\d{4}-\d{2}-\d{2}_([^_]+)\.jsonl$/;
 
-export const isDisabled = () => process.env.BOTEM_SESSION_EXPORT === '0';
+export const isDisabled = () => process.env.BOTEM_SESSION_EXPORT === "0";
 
 // 업로드 대상은 프로젝트별 opt-in — 하네스는 여러 레포가 공유하므로 설정 파일이 있는 프로젝트만 올린다.
 // <projectDir>/.session-export.json = { "repo": "owner/name", "pathPrefix": "FE/session-log" }
@@ -36,17 +36,17 @@ export const isDisabled = () => process.env.BOTEM_SESSION_EXPORT === '0';
 export function loadConfig(dir = projectDir()) {
   let cfg;
   try {
-    cfg = JSON.parse(readFileSync(join(dir, CONFIG_FILE), 'utf8'));
+    cfg = JSON.parse(readFileSync(join(dir, CONFIG_FILE), "utf8"));
   } catch {
     return null;
   }
   const { repo, pathPrefix } = cfg ?? {};
-  if (typeof repo !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return null;
-  if (repo.split('/').some((seg) => seg === '.' || seg === '..')) return null;
-  if (typeof pathPrefix !== 'string') return null;
-  const prefix = pathPrefix.replace(/\/+$/, '');
-  if (!prefix || prefix.startsWith('/') || prefix.includes('\\')) return null;
-  if (prefix.split('/').some((seg) => seg === '' || seg === '.' || seg === '..')) return null;
+  if (typeof repo !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return null;
+  if (repo.split("/").some(seg => seg === "." || seg === "..")) return null;
+  if (typeof pathPrefix !== "string") return null;
+  const prefix = pathPrefix.replace(/\/+$/, "");
+  if (!prefix || prefix.startsWith("/") || prefix.includes("\\")) return null;
+  if (prefix.split("/").some(seg => seg === "" || seg === "." || seg === "..")) return null;
   return { repo, pathPrefix: prefix };
 }
 
@@ -58,20 +58,20 @@ export function listFragments(root) {
   if (!existsSync(root)) return out;
   (function walk(dir) {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
-      if (e.name.startsWith('.')) continue; // .ended, .export-state.json
+      if (e.name.startsWith(".")) continue; // .ended, .export-state.json
       const full = join(dir, e.name);
       if (e.isDirectory()) walk(full);
       else if (e.isFile()) {
         const m = FRAGMENT_RE.exec(e.name);
         if (!m) continue;
-        const rel = relative(root, full).split(sep).join('/');
-        const cut = rel.lastIndexOf('/');
+        const rel = relative(root, full).split(sep).join("/");
+        const cut = rel.lastIndexOf("/");
         const st = statSync(full);
         out.push({
           abs: full,
           rel,
           sid8: m[1],
-          dirName: cut < 0 ? '' : rel.slice(0, cut),
+          dirName: cut < 0 ? "" : rel.slice(0, cut),
           size: st.size,
           mtimeMs: st.mtimeMs,
         });
@@ -85,10 +85,10 @@ export function listFragments(root) {
 export function readSessionEntries(root, sid) {
   const fragments = [];
   const entries = [];
-  for (const f of listFragments(root).filter((x) => x.sid8 === sid)) {
+  for (const f of listFragments(root).filter(x => x.sid8 === sid)) {
     const buf = readFileSync(f.abs);
     fragments.push({ ...f, size: buf.length });
-    for (const line of buf.toString('utf8').split('\n')) {
+    for (const line of buf.toString("utf8").split("\n")) {
       if (!line.trim()) continue;
       try {
         const e = JSON.parse(line);
@@ -114,10 +114,10 @@ export function buildChapters(entries) {
   const chapters = [];
   let current = null;
   for (const e of entries) {
-    if (e.type === 'prompt') {
+    if (e.type === "prompt") {
       if (current) chapters.push(current);
-      current = { prompt: e.content ?? '', actions: [] };
-    } else if (e.type === 'file' || e.type === 'cmd' || e.type === 'skill') {
+      current = { prompt: e.content ?? "", actions: [] };
+    } else if (e.type === "file" || e.type === "cmd" || e.type === "skill") {
       if (!current) current = { prompt: null, actions: [] }; // 첫 프롬프트 이전 액션
       current.actions.push(e);
     }
@@ -131,28 +131,28 @@ export function buildChapters(entries) {
 // 펜스(``` / ~~~, 인용 `> ` 안 포함)의 info string을 text로 바꾸고, 인라인 `$= 앞에 ZWSP를 넣는다.
 export function defang(text) {
   return text
-    .replace(/^([ \t>]*)(`{3,}|~{3,})[ \t]*dataviewjs\b/gim, '$1$2text')
-    .replace(/(`+)(\s*)\$=/g, '$1\u200b$2$=');
+    .replace(/^([ \t>]*)(`{3,}|~{3,})[ \t]*dataviewjs\b/gim, "$1$2text")
+    .replace(/(`+)(\s*)\$=/g, "$1\u200b$2$=");
 }
 
-const clean = (v) => defang(mask(String(v ?? '')));
+const clean = v => defang(mask(String(v ?? "")));
 
 // 내용 속 가장 긴 백틱 연속보다 1개 긴 펜스 (최소 3)
 export function fenceFor(text) {
-  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((r) => r.length));
-  return '`'.repeat(Math.max(3, longest + 1));
+  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map(r => r.length));
+  return "`".repeat(Math.max(3, longest + 1));
 }
 
 function renderAction(e) {
-  if (e.type === 'file') return `- 📝 ${e.action}: ${clean(e.path)}`;
-  if (e.type === 'skill') return `- 🧩 skill: ${clean(e.skill)}`;
+  if (e.type === "file") return `- 📝 ${e.action}: ${clean(e.path)}`;
+  if (e.type === "skill") return `- 🧩 skill: ${clean(e.skill)}`;
   const cmd = clean(e.cmd);
-  if (!cmd.includes('\n')) return `- ⚡ cmd: ${cmd}`;
+  if (!cmd.includes("\n")) return `- ⚡ cmd: ${cmd}`;
   const fence = fenceFor(cmd);
   const body = cmd
-    .split('\n')
-    .map((l) => `  ${l}`)
-    .join('\n');
+    .split("\n")
+    .map(l => `  ${l}`)
+    .join("\n");
   return `- ⚡ cmd:\n\n  ${fence}\n${body}\n  ${fence}`;
 }
 
@@ -162,47 +162,47 @@ function renderChapter(ch, n) {
     lines.push(`### ${n}. (프롬프트 이전 액션)`);
   } else {
     const prompt = clean(ch.prompt);
-    const firstLine = prompt.split('\n').find((l) => l.trim()) ?? '';
+    const firstLine = prompt.split("\n").find(l => l.trim()) ?? "";
     const title = firstLine.length > 80 ? `${firstLine.slice(0, 80)}…` : firstLine;
     lines.push(`### ${n}. ${title}`);
     // 제목에 다 담기지 않으면 원문 전체를 인용으로 남긴다
     if (title !== prompt.trim()) {
-      lines.push('', ...prompt.split('\n').map((l) => `> ${l}`));
+      lines.push("", ...prompt.split("\n").map(l => `> ${l}`));
     }
   }
-  lines.push('');
-  if (ch.actions.length === 0) lines.push('- (액션 없음)');
+  lines.push("");
+  if (ch.actions.length === 0) lines.push("- (액션 없음)");
   else lines.push(...ch.actions.map(renderAction));
-  return lines.join('\n');
+  return lines.join("\n");
 }
 
-export function renderSession(sid, entries, pathPrefix = 'FE/session-log') {
+export function renderSession(sid, entries, pathPrefix = "FE/session-log") {
   const first = entries[0];
   const { date, time } = kst(first.ts);
   const key = branchKey(first.branch);
   const branch = clean(first.branch);
-  const keys = [...new Set(entries.map((e) => branchKey(e.branch)))];
-  const q = (s) => JSON.stringify(s);
+  const keys = [...new Set(entries.map(e => branchKey(e.branch)))];
+  const q = s => JSON.stringify(s);
   const md = [
-    '---',
-    'type: session-log',
+    "---",
+    "type: session-log",
     `date: ${date}`,
     `branch: ${q(branch)}`,
     `branch_key: ${q(key)}`,
-    `branch_keys: [${keys.map(q).join(', ')}]`,
+    `branch_keys: [${keys.map(q).join(", ")}]`,
     `session: ${q(sid)}`,
-    'tags: [fe, session-log]',
-    '---',
-    '',
+    "tags: [fe, session-log]",
+    "---",
+    "",
     `# ${branch || key} · ${date} ${time}`,
-    '',
-    '## Session Flow',
-    '',
+    "",
+    "## Session Flow",
+    "",
     buildChapters(entries)
       .map((ch, i) => renderChapter(ch, i + 1))
-      .join('\n\n'),
-    '',
-  ].join('\n');
+      .join("\n\n"),
+    "",
+  ].join("\n");
   return { md, mdPath: `${pathPrefix}/${key}/${date}_${sid}.md` };
 }
 
@@ -210,7 +210,7 @@ export function renderSession(sid, entries, pathPrefix = 'FE/session-log') {
 
 export function readManifest(root) {
   try {
-    return JSON.parse(readFileSync(join(root, MANIFEST), 'utf8'));
+    return JSON.parse(readFileSync(join(root, MANIFEST), "utf8"));
   } catch {
     return {};
   }
@@ -222,7 +222,7 @@ export function writeManifestEntry(root, sid, record) {
   const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
   const merged = { ...readManifest(root), [sid]: record };
   try {
-    writeFileSync(tmp, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+    writeFileSync(tmp, JSON.stringify(merged, null, 2) + "\n", "utf8");
     renameSync(tmp, file);
   } catch (err) {
     rmSync(tmp, { force: true });
@@ -235,7 +235,7 @@ export function isFragmentUploaded(manifest, frag) {
 }
 
 function needsUpload(manifest, frags) {
-  return frags.some((f) => !isFragmentUploaded(manifest, f));
+  return frags.some(f => !isFragmentUploaded(manifest, f));
 }
 
 // 재시도 대상: 업로드 안 된 변경이 있고, (.ended 마커가 있거나 모든 조각이 30분 이상 비활성)
@@ -253,7 +253,7 @@ export function retryCandidates(root, { now = Date.now(), exclude } = {}) {
   for (const [sid, frags] of bySid) {
     if (sid === exclude || !needsUpload(manifest, frags)) continue;
     const ended = existsSync(join(root, ENDED_DIR, sid));
-    if (ended || frags.every((f) => now - f.mtimeMs >= IDLE_MS)) out.push(sid);
+    if (ended || frags.every(f => now - f.mtimeMs >= IDLE_MS)) out.push(sid);
   }
   return out;
 }
@@ -262,29 +262,35 @@ export function retryCandidates(root, { now = Date.now(), exclude } = {}) {
 
 // 테스트에서 가짜 gh를 주입할 수 있게 (args, stdin) → { code, stdout, stderr } 형태로 감싼다
 export function defaultGh(args, input) {
-  const r = spawnSync('gh', args, {
+  const r = spawnSync("gh", args, {
     input,
-    encoding: 'utf8',
+    encoding: "utf8",
     windowsHide: true,
     maxBuffer: 64 * 1024 * 1024,
   });
-  return { code: r.error ? null : r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' };
+  return { code: r.error ? null : r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
 }
 
-const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const defaultSleep = ms => new Promise(r => setTimeout(r, ms));
 
 // gh api는 HTTP 오류 시 exit 1 + stderr에 "(HTTP 404)" 형태로 상태를 남긴다
 function httpStatus(r) {
   if (r.code === 0) return 200;
-  const m = /HTTP (\d{3})/.exec(r.stderr ?? '');
+  const m = /HTTP (\d{3})/.exec(r.stderr ?? "");
   return m ? Number(m[1]) : 0;
 }
 
-export async function putFile(repo, mdPath, md, message, { gh = defaultGh, sleep = defaultSleep } = {}) {
-  const url = `repos/${repo}/contents/${mdPath.split('/').map(encodeURIComponent).join('/')}`;
-  const content = Buffer.from(md, 'utf8').toString('base64');
+export async function putFile(
+  repo,
+  mdPath,
+  md,
+  message,
+  { gh = defaultGh, sleep = defaultSleep } = {},
+) {
+  const url = `repos/${repo}/contents/${mdPath.split("/").map(encodeURIComponent).join("/")}`;
+  const content = Buffer.from(md, "utf8").toString("base64");
   for (let attempt = 0; ; attempt++) {
-    const get = gh(['api', url]);
+    const get = gh(["api", url]);
     const getStatus = httpStatus(get);
     let sha;
     if (getStatus === 200) {
@@ -292,19 +298,19 @@ export async function putFile(repo, mdPath, md, message, { gh = defaultGh, sleep
       try {
         cur = JSON.parse(get.stdout);
       } catch {
-        return { ok: false, reason: 'GET 응답 파싱 실패' };
+        return { ok: false, reason: "GET 응답 파싱 실패" };
       }
       // 내용이 같으면 빈 커밋을 만들지 않는다
-      if (cur.content && Buffer.from(cur.content, 'base64').toString('utf8') === md) {
+      if (cur.content && Buffer.from(cur.content, "base64").toString("utf8") === md) {
         return { ok: true, unchanged: true };
       }
       sha = cur.sha;
     } else if (getStatus !== 404) {
-      return { ok: false, reason: `GET ${getStatus || 'error'}` };
+      return { ok: false, reason: `GET ${getStatus || "error"}` };
     }
 
     const body = JSON.stringify(sha ? { message, content, sha } : { message, content });
-    const put = gh(['api', '--method', 'PUT', url, '--input', '-'], body);
+    const put = gh(["api", "--method", "PUT", url, "--input", "-"], body);
     const putStatus = httpStatus(put);
     if (putStatus === 200) return { ok: true };
     // 동시 PUT으로 sha가 어긋남 → sha 재조회부터 다시
@@ -312,34 +318,37 @@ export async function putFile(repo, mdPath, md, message, { gh = defaultGh, sleep
       await sleep(BACKOFF_MS[attempt]);
       continue;
     }
-    return { ok: false, reason: `PUT ${putStatus || 'error'}` };
+    return { ok: false, reason: `PUT ${putStatus || "error"}` };
   }
 }
 
 // ── export ───────────────────────────────────────────────
 
 export async function exportSession(sid, { dir = projectDir(), gh = defaultGh, sleep } = {}) {
-  if (isDisabled()) return { status: 'disabled' };
+  if (isDisabled()) return { status: "disabled" };
   const config = loadConfig(dir);
-  if (!config) return { status: 'not-configured' };
+  if (!config) return { status: "not-configured" };
   const root = logRoot(dir);
   const { fragments, entries } = readSessionEntries(root, sid);
-  if (!sid || entries.length === 0) return { status: 'empty' };
-  if (gh(['auth', 'status']).code !== 0) return { status: 'no-gh' };
+  if (!sid || entries.length === 0) return { status: "empty" };
+  if (gh(["auth", "status"]).code !== 0) return { status: "no-gh" };
 
   const rendered = renderSession(sid, entries, config.pathPrefix);
   // 최초 export 경로를 고정 — 오래된 조각이 정리된 뒤 resume해도 같은 md를 갱신
   const mdPath = readManifest(root)[sid]?.mdPath ?? rendered.mdPath;
-  const res = await putFile(config.repo, mdPath, rendered.md, `[DOCS] session-log ${mdPath}`, { gh, sleep });
-  if (!res.ok) return { status: 'failed', reason: res.reason, mdPath };
+  const res = await putFile(config.repo, mdPath, rendered.md, `[DOCS] session-log ${mdPath}`, {
+    gh,
+    sleep,
+  });
+  if (!res.ok) return { status: "failed", reason: res.reason, mdPath };
 
   writeManifestEntry(root, sid, {
     mdPath,
-    fragments: Object.fromEntries(fragments.map((f) => [f.rel, f.size])),
+    fragments: Object.fromEntries(fragments.map(f => [f.rel, f.size])),
     uploadedAt: new Date().toISOString(),
   });
   rmSync(join(root, ENDED_DIR, sid), { force: true });
-  return { status: 'uploaded', repo: config.repo, mdPath, unchanged: !!res.unchanged };
+  return { status: "uploaded", repo: config.repo, mdPath, unchanged: !!res.unchanged };
 }
 
 function isMain() {
@@ -354,19 +363,19 @@ if (isMain()) {
   let failed = false;
   for (const sid of process.argv.slice(2)) {
     const r = await exportSession(sid);
-    if (r.status === 'disabled' || r.status === 'not-configured') break;
-    if (r.status === 'no-gh') {
-      process.stderr.write('[session-export] gh 미설치/미인증 — 업로드 건너뜀\n');
+    if (r.status === "disabled" || r.status === "not-configured") break;
+    if (r.status === "no-gh") {
+      process.stderr.write("[session-export] gh 미설치/미인증 — 업로드 건너뜀\n");
       break;
     }
-    if (r.status === 'uploaded') {
+    if (r.status === "uploaded") {
       process.stdout.write(`[session-export] ${sid} → ${r.repo}/${r.mdPath}\n`);
-    } else if (r.status === 'empty') {
+    } else if (r.status === "empty") {
       process.stderr.write(`[session-export] ${sid}: 세션 로그 없음\n`);
     } else {
       failed = true;
       process.stderr.write(
-        `[session-export] ${sid} 업로드 실패 (${r.reason}) — 다음 세션 시작 시 재시도\n`
+        `[session-export] ${sid} 업로드 실패 (${r.reason}) — 다음 세션 시작 시 재시도\n`,
       );
     }
   }

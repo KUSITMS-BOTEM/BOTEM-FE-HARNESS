@@ -1,8 +1,8 @@
 ---
 description: 코드 스타일 규칙 (src 하위 TS/TSX 작성 시)
 paths:
-  - 'src/**/*.ts'
-  - 'src/**/*.tsx'
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
 ---
 
 # Code Style

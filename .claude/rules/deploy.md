@@ -1,10 +1,10 @@
 ---
 description: 배포 관련 주의사항 (next.config·vercel 설정 변경 시 필독)
 paths:
-  - 'next.config.*'
-  - 'package.json'
-  - 'vercel.json'
-  - '.github/workflows/**'
+  - "next.config.*"
+  - "package.json"
+  - "vercel.json"
+  - ".github/workflows/**"
 ---
 
 # Deploy
