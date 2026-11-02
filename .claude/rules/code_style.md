@@ -36,7 +36,7 @@ paths:
 
 ## 파일·폴더 구조
 
-계층 분리와 의존성 방향은 (`app → widgets → hooks → api → Backend`)이다.
+계층 분리와 의존성 방향은 (`app → widgets → hooks → apis → Backend`)이다.
 
 - **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지
 - **`widgets/`**: 페이지 UI 상태와 데이터 조회·변경 로직은 가질 수 있으나 HTTP 요청은 반드시 `hooks`를 통한다
@@ -44,21 +44,21 @@ paths:
   - **컴포넌트 분리**: 한 파일 안에 컴포넌트가 2개 이상이면 별도 파일로 분리
   - 원자 컴포넌트도 하위 폴더 없이 `src/components/` 바로 아래 둔다 (예: `src/components/Button.tsx`)
   - 예외: 텍스트·모션 등 애니메이션 효과 컴포넌트(React Bits 계열)는 `src/components/effects/`에 모은다 (예: `src/components/effects/FoldText.tsx`)
-- **`hooks/queries/`** (조회, `useQuery`) / **`hooks/mutations/`** (변경, `useMutation`): HTTP 요청 구현을 직접 작성하지 않고 반드시 `api` service를 통한다
+- **`hooks/queries/`** (조회, `useQuery`) / **`hooks/mutations/`** (변경, `useMutation`): HTTP 요청 구현을 직접 작성하지 않고 반드시 `apis` service를 통한다
 - **`hooks/` 직속**: 서버와 무관한 React 훅(pan/zoom, 포커스 트랩 등). 지금은 도메인색 여부와 무관하게 전부 여기 평면 배치. `widgets`·`components` import 금지(DOM은 ref·인자로 받는다). 공통/도메인 분리 규칙은 [ui_hooks_location.md](../../docs/decisions/ui_hooks_location.md) 「미확정」
-- **`api/`**: 서버와의 HTTP 통신. 도메인별 service 파일로 배치, 신규 작성 전 기존 파일 확인
-  - 예: `src/api/loginService.ts`, `src/api/seedPoolService.ts`
+- **`apis/`**: 서버와의 HTTP 통신. 최상위에 `client.ts`(브라우저용)·`server.ts`(서버 컴포넌트용) ky 클라이언트 인스턴스를 두고, 그 아래 도메인별 폴더에 해당 도메인에서 쓰는 API 호출 service 파일을 배치한다. 신규 작성 전 기존 파일 확인
+  - 예: `src/apis/client.ts`, `src/apis/server.ts`, `src/apis/auth/authService.ts`, `src/apis/seedPool/seedPoolService.ts`
 - **`utils/`**: 도메인에 종속되지 않는 공통 순수 함수. React 상태·UI 로직 포함 금지
 - **`lib/`**: 특정 도메인에 속하지 않는 앱 전역 설정. 예: `src/lib/queryClient.ts`, `src/lib/router.ts`
 - **`constants/`**: 여러 파일에서 재사용하는 상수 값 테이블(색상 매핑, 카테고리 목록 등). 새로 작성하기 전 기존 파일에 이미 있는지 먼저 확인한다
 - **`stories/`**: Storybook 문서화 파일(`*.stories.tsx`). 대상 컴포넌트와 co-location하지 않고 `src/stories/` 바로 아래 모은다 (예: `src/stories/Button.stories.tsx`)
 - **타입 관리**: 도메인 타입은 `src/types/{domain}/`에서 도메인별로 관리한다. 여러 도메인에서 공통으로 사용하는 타입은 `src/types/` 바로 아래에 정의한다. 컴포넌트·hooks·api 등 개별 파일 내부에서만 사용하는 타입은 해당 파일에 직접 정의할 수 있다. API 요청/응답을 그대로 표현하는 타입은 프론트 도메인명이 아니라 백엔드 리소스명을 따른다(`src/types/{백엔드 리소스}/`) — 근거는 [decisions/api_type_naming_backend_domain.md](../../docs/decisions/api_type_naming_backend_domain.md)
 
-의존성 금지: `api → widgets/components/hooks`, `hooks → widgets/components`, `components → api`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직.
+의존성 금지: `apis → widgets/components/hooks`, `hooks → widgets/components`, `components → apis`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직.
 
 ## TanStack Query
 
-- `queryFn`/`mutationFn`은 `api` service 함수를 직접 참조한다 (예: `mutationFn: authService.postLogin`). 훅 내부에서 ky를 직접 호출하지 않는다.
+- `queryFn`/`mutationFn`은 `apis` service 함수를 직접 참조한다 (예: `mutationFn: authService.postLogin`). 훅 내부에서 ky를 직접 호출하지 않는다.
 - 훅은 API(엔드포인트) 단위로 1파일 1훅. `src/hooks/queries/{도메인}/use{Name}.ts`, `src/hooks/mutations/{도메인}/use{Name}.ts`에 위치한다.
 - `QueryClient`는 `src/lib/queryClient.ts`에서 생성한다. 전역 에러 처리는 `QueryCache`/`MutationCache`의 `onError`에서 처리하고, 화면별 예외가 필요하면 `meta: { skipGlobalError: true }` + 훅 자체 `onError`로 우회한다.
 

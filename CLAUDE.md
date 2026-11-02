@@ -77,7 +77,7 @@
 훅이 아래를 강제한다. 차단 메시지를 받으면 우회하지 말고 해당 스킬을 실행할 것.
 
 - `src/components/`·`src/widgets/`·`src/hooks/`·`src/utils/` 변경에 대응 테스트가 없으면 턴 종료 시 `/test` 지시 (세션당 1회)
-- `src/api/`·인증·`.env` 변경 시 턴 종료 시 `/security-review` 지시 (세션당 1회)
+- `src/apis/`·인증·`.env` 변경 시 턴 종료 시 `/security-review` 지시 (세션당 1회)
 - `/quality-review` 없이 `gh pr create`·`/pr` 실행 시 **차단**
 - `/e2e`는 게이트 없음 — 사용자가 요청할 때만 실행
 
