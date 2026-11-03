@@ -42,6 +42,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | Storybook 디자인 리뷰 공유를 Notion 수동 업데이트나 PR 알림으로, URL을 branch-name 오버라이드로 완전히 고정하면 안 되나 | [design_review_discord_notify.md](design_review_discord_notify.md)                     |
 | SVG를 `?react`로 import하는 아이콘 파이프라인, Next.js라 svgr 설정 없이도 되는 거 아닌가                                | [svg_icon_pipeline_turbopack_vite.md](svg_icon_pipeline_turbopack_vite.md)             |
 | server.ts(서버 컴포넌트)에서 인증된 GET을 지원하면 안 되나                                                              | [server_component_auth_scope.md](server_component_auth_scope.md)                       |
+| 로컬 개발에서 운영 API를 바로 호출하면 안 되나 / 인증에 BFF까지 필요한가                                                | [auth_bff_local_dev.md](auth_bff_local_dev.md)                                         |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 

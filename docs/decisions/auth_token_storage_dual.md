@@ -25,7 +25,7 @@
 
 ## 근거
 
-- httpOnly 쿠키는 `Set-Cookie` 응답 헤더로만 설정 가능해 브라우저 JS로 쓸 수 없다. **중요 정정(1차 갱신에서 발견)**: 이게 "Next Route Handler로 모든 요청을 중계해야 한다(BFF)"를 의미하진 않는다 — 백엔드가 **자신에게 온 요청의 응답**에 `Set-Cookie`를 직접 실어주면, 브라우저가 그 origin에 쿠키를 저장한다. FE가 할 일은 ky 요청에 `credentials: "include"`를 설정하는 것뿐이다.
+- httpOnly 쿠키는 `Set-Cookie` 응답 헤더로만 설정 가능해 브라우저 JS로 쓸 수 없다. **중요 정정(1차 갱신에서 발견)**: 이게 "Next Route Handler로 모든 요청을 중계해야 한다(BFF)"를 의미하진 않는다 — 백엔드가 **자신에게 온 요청의 응답**에 `Set-Cookie`를 직접 실어주면, 브라우저가 그 origin에 쿠키를 저장한다. FE가 할 일은 ky 요청에 `credentials: "include"`를 설정하는 것뿐이다. (이 서술은 프론트·백엔드가 same-site인 **프로덕션** 전제에서만 유효하다. 로컬 개발(`localhost`)은 다른 site라 예외이며, 그 경우는 [auth_bff_local_dev.md](auth_bff_local_dev.md) 참고.)
 - **왜 accessToken까지 httpOnly로 안 가는가 (2차 갱신 핵심)**: 두 토큰을 모두 쿠키에 두면 모든 API 요청에 쿠키가 자동 동봉되어 CSRF 공격 표면이 열린다. accessToken을 헤더로 수동 첨부하면 이 표면이 사실상 닫힌다. refreshToken은 재발급 엔드포인트 하나에만 쓰이고 그 응답은 CORS상 공격자 사이트가 읽을 수 없어 CSRF로 얻을 실익이 없으므로, 위험이 큰 토큰(7일)만 httpOnly로 격리하는 것으로 충분하다.
 - FE-BE가 서로 다른 origin이면 쿠키 전달에 CORS의 `Access-Control-Allow-Credentials: true`(응답 origin을 명시, 와일드카드 불가)와 쿠키 속성 `SameSite=None; Secure`가 필요하다 — 백엔드 쪽 설정이 선행돼야 함.
 - 토큰이 이미 백엔드가 발급한 서명된 JWT이므로 클라이언트에서 추가로 암호화해 저장할 실익이 없다는 점은 그대로 유효하다.
