@@ -35,7 +35,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 서버와 무관한 UI 훅(pan/zoom 등)을 위젯 폴더나 utils에 두면 안 되나                                                     | [ui_hooks_location.md](ui_hooks_location.md)                                           |
 | API 응답 타입 이름을 프론트 도메인 명칭(Seed 등)으로 쓰면 안 되나                                                       | [api_type_naming_backend_domain.md](api_type_naming_backend_domain.md)                 |
 | 접근성(키보드·스크린리더)을 지금 구현 범위에 넣지 않아도 되나                                                           | [mvp_accessibility_scope.md](mvp_accessibility_scope.md)                               |
-| 인증 토큰을 localStorage/sessionStorage 대신 쿠키로, httpOnly 대신 non-httpOnly 평문으로 두면 안 되나                   | [auth_token_storage_dual.md](auth_token_storage_dual.md)                               |
+| 인증 토큰을 localStorage/sessionStorage 대신 쿠키로, httpOnly 대신 non-httpOnly 평문으로 / Next 서버가 BFF로 토큰을 전부 커스터디하면 안 되나 | [auth_token_storage_dual.md](auth_token_storage_dual.md)                               |
 | vercel.json CSP connect-src를 지금 백엔드 origin으로 좁히면 안 되나                                                     | [vercel_csp_connect_src_deferred.md](vercel_csp_connect_src_deferred.md)               |
 | 하네스를 submodule+symlink 말고 더 단순한 방식(복사 스크립트 등)으로 공유하면 안 되나                                   | [harness_submodule_symlink.md](harness_submodule_symlink.md)                           |
 | 디자인 토큰을 Tailwind v3 config(sd-tailwindcss-transformer) 방식으로 바꾸면 안 되나                                    | [design_token_sync_pipeline.md](design_token_sync_pipeline.md)                         |
