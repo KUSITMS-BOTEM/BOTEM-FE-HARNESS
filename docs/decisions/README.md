@@ -43,7 +43,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | SVG를 `?react`로 import하는 아이콘 파이프라인, Next.js라 svgr 설정 없이도 되는 거 아닌가                                | [svg_icon_pipeline_turbopack_vite.md](svg_icon_pipeline_turbopack_vite.md)             |
 | server.ts(서버 컴포넌트)에서 인증된 GET을 지원하면 안 되나                                                              | [server_component_auth_scope.md](server_component_auth_scope.md)                       |
 | 로컬 개발에서 운영 API를 바로 호출하면 안 되나 / 인증에 BFF까지 필요한가                                                | [auth_bff_local_dev.md](auth_bff_local_dev.md)                                         |
-| 카카오 로그인 콜백에 OAuth state(CSRF) 검증을 지금 넣으면 안 되나                                                      | [kakao_oauth_state_deferred.md](kakao_oauth_state_deferred.md)                          |
+| 카카오 로그인 콜백 OAuth state(CSRF) 검증을 FE만으로 지금 구현하면 안 되나                                             | [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)                   |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
@@ -51,7 +51,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 
 | 기록 | 무효 사유 |
 | ---- | --------- |
-|      |           |
+| [kakao_oauth_state_deferred.md](kakao_oauth_state_deferred.md) | "FE가 state를 카카오 인가 요청에 실어 보낼 방법이 없다"는 전제가 틀림 — FE가 `loginUri`로 이동하는 코드를 쥐고 있어 쿼리를 덧붙일 수 있었음. [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)로 대체 |
 
 ## 새 기록 추가
 
