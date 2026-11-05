@@ -16,7 +16,8 @@ import { readSession, markGate } from "./session-state.mjs";
 // 이 프로젝트(Next.js)는 src/apis/를 백엔드 호출용 서비스 레이어로 쓴다(Next.js Route Handler인
 // src/app/api/가 아님) — 루트 CLAUDE.md 「자동 리뷰 게이트」와 동일한 범위.
 const SECURITY_PATTERN = /([\\/]src[\\/]apis[\\/]|auth|\.env)/i;
-const TEST_TARGET_PATTERN = /[\\/]src[\\/](components|widgets|hooks|utils)[\\/].*\.tsx?$/;
+const TEST_TARGET_PATTERN =
+  /[\\/]src[\\/](components|widgets|hooks|utils|apis|store)[\\/].*\.tsx?$|[\\/]src[\\/]app[\\/]api[\\/].*\.tsx?$/;
 // ──────────────────────────────────────────────────────
 
 // 테스트·스토리·타입선언 파일 자신은 테스트 작성 대상이 아니다
