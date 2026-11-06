@@ -71,6 +71,11 @@ paths:
 - 공유 Button, Badge 등 원자 컴포넌트는 `src/components/`에 위치
 - 상수 재사용: 새 상수 작성 전 `src/constants/` 기존 파일 확인
 
+## 이미지
+
+- 정적 이미지 파일(`.png`, `.jpg` 등)을 렌더링할 때는 `<img>`가 아니라 `next/image`의 `<Image>`를 쓴다.
+  - 이유: `import logo from "@/assets/.../x.png"`로 정적 import하면 Next 환경(Storybook의 `@storybook/nextjs-vite` 포함)에서 문자열이 아니라 `{ src, width, height }` 객체를 반환한다. `<img src={logo}>`처럼 그대로 넣으면 `src`가 `[object Object]`가 되어 이미지가 깨진다. `<Image src={logo}>`는 이 객체 형태를 그대로 받아 처리하도록 설계돼 있어 문제가 없다.
+
 ## 일반
 
 - 들여쓰기·세미콜론·따옴표는 ESLint / Prettier 설정을 따른다 (수동 결정 금지).
