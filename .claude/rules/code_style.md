@@ -39,7 +39,7 @@ paths:
 계층 분리와 의존성 방향은 (`app → widgets → hooks → apis → Backend`)이다.
 
 - **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지
-- **`widgets/`**: 페이지 UI 상태와 데이터 조회·변경 로직은 가질 수 있으나 HTTP 요청은 반드시 `hooks`를 통한다
+- **`widgets/`**: 특정 도메인에서 쓰는 "공통 컴포넌트+로직이 합쳐진 마스터 컴포넌트" 또는 그 도메인에서만 쓰는 컴포넌트를 둔다. 페이지의 상태·로직 자체를 보관하는 곳이 아니다 — 로직은 `utils`/`lib` 또는 `page.tsx`에 두고, 길어지면 같은 폴더의 `helpers.ts`로 분리한다(기존 관행). HTTP 요청이 필요하면 반드시 `hooks`를 통한다
 - **`components/`**: 여러 페이지에서 재사용하는 공통 UI. 비즈니스 로직과 독립적으로 유지
   - **컴포넌트 분리**: 한 파일 안에 컴포넌트가 2개 이상이면 별도 파일로 분리
   - 원자 컴포넌트도 하위 폴더 없이 `src/components/` 바로 아래 둔다 (예: `src/components/Button.tsx`)
