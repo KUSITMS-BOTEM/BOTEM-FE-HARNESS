@@ -48,7 +48,7 @@ paths:
 - **`hooks/` 직속**: 서버와 무관한 React 훅(pan/zoom, 포커스 트랩 등). 지금은 도메인색 여부와 무관하게 전부 여기 평면 배치. `widgets`·`components` import 금지(DOM은 ref·인자로 받는다). 공통/도메인 분리 규칙은 [ui_hooks_location.md](../../docs/decisions/ui_hooks_location.md) 「미확정」
 - **`apis/`**: 서버와의 HTTP 통신. 최상위에 `client.ts`(브라우저용)·`server.ts`(서버 컴포넌트용) ky 클라이언트 인스턴스를 두고, 그 아래 도메인별 폴더에 해당 도메인에서 쓰는 API 호출 service 파일을 배치한다. 신규 작성 전 기존 파일 확인
   - 예: `src/apis/client.ts`, `src/apis/server.ts`, `src/apis/auth/authService.ts`, `src/apis/seedPool/seedPoolService.ts`
-- **`utils/`**: 도메인에 종속되지 않는 공통 순수 함수. React 상태·UI 로직 포함 금지
+- **`utils/`**: 도메인에 종속되지 않는 공통 순수 함수. React 상태·UI 로직 포함 금지. 예외: `{domain}Storage.ts` 네이밍의 sessionStorage/localStorage 읽기·쓰기 헬퍼는 순수 함수가 아니어도 허용 — 근거는 [decisions/utils_storage_helper_exception.md](../../docs/decisions/utils_storage_helper_exception.md)
 - **`lib/`**: 특정 도메인에 속하지 않는 앱 전역 설정(React 컴포넌트가 아닌 순수 설정값·인스턴스). 예: `src/lib/queryClient.ts`, `src/lib/router.ts`
 - **`providers/`**: `QueryClientProvider` 등 `'use client'` 전역 Provider 래퍼 컴포넌트. root layout(`app/layout.tsx`)에서 import해 조립한다. 설정 인스턴스 자체(예: `queryClient`)는 `lib/`에 두고, 이를 사용하는 JSX wrapper만 여기 둔다. 예: `src/providers/QueryProvider.tsx`
 - **`constants/`**: 여러 파일에서 재사용하는 상수 값 테이블(색상 매핑, 카테고리 목록 등). 새로 작성하기 전 기존 파일에 이미 있는지 먼저 확인한다
