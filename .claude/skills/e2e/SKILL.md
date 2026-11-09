@@ -20,7 +20,7 @@ description: Playwright E2E 테스트 작성 가이드. 로그인·결제·회�
 
 핵심 사용자 흐름(예: 로그인, 결제, 회원가입)에 집중한 테스트를 작성하세요.
 테스트는 탐색 경로, 상태 업데이트, 오류 처리를 검증해야 합니다.
-CSS나 XPath 셀렉터 대신 테스트 ID 또는 시맨틱 셀렉터를 사용해 신뢰성을 확보하세요.
+CSS나 XPath 셀렉터 대신 role·label·text 같은 시맨틱 셀렉터를 우선 사용해 신뢰성을 확보하세요(자세한 우선순위는 「모범 사례」 참고).
 설명적인 이름과 `test.describe` 블록의 적절한 그룹화를 통해 테스트를 유지보수하기 쉽게 작성하세요.
 Playwright의 `page.route`를 사용해 API를 모킹하고, 격리되고 결정적인 테스트를 만드세요.
 
@@ -28,13 +28,17 @@ Playwright의 `page.route`를 사용해 API를 모킹하고, 격리되고 결정
 
 **1** **설명적인 이름**: 테스트 대상 동작이 드러나는 이름을 사용하세요.
 **2** **적절한 설정**: `test.beforeEach` 블록에 필요한 설정을 포함하세요.
-**3** **셀렉터 사용**: CSS나 XPath 셀렉터보다 `data-testid` 또는 시맨틱 셀렉터를 우선 사용하세요.
-**4** **대기 전략**: 명시적 대기보다 Playwright의 자동 대기를 활용하세요.
+**3** **셀렉터 우선순위**: `getByRole` → `getByLabel` → `getByText` → `getByTestId` → CSS 순으로 사용하세요. `data-testid`는 접근 가능한 이름이나 role로 안정적으로 찾을 수 없을 때만 최후 수단으로 추가하세요.
+**4** **대기 전략**: 명시적 대기(고정 시간 `sleep`)보다 Playwright의 자동 대기와 `expect`의 관찰 조건을 활용하세요.
 **5** **의존성 모킹**: `page.route`로 외부 의존성을 모킹하세요.
 **6** **검증 범위**: 성공 시나리오와 오류 시나리오를 모두 검증하세요.
 **7** **테스트 집중도**: 테스트 파일당 3~5개의 핵심 테스트로 제한하세요.
 **8** **시각 테스트**: 시각적 스타일 자체를 직접 테스트하는 것은 피하세요.
 **9** **테스트 기준**: 사용자 스토리 또는 일반적인 흐름을 기준으로 테스트를 작성하세요.
+**10** **Flaky 처리**: sleep이나 무조건적인 retry 증가로 flaky를 숨기지 마세요. 실패하면 selector, 서버 기동 시점, 비동기 상태 중 원인을 먼저 분류하세요. 특정 브라우저에서만 실패하면 flaky로 단정하지 말고 trace의 스크린샷·page snapshot부터 확인하세요.
+**11** **커버리지 기록**: 스펙을 추가하면 [testing_guide.md](../../rules/testing_guide.md)의 커버리지 표에 사용자 흐름·핵심 assertion·의도적으로 제외한 범위를 기록하세요.
+**12** **MSW 연동**: 실제 백엔드 대신 MSW로 화면 흐름만 검증할 때는 `playwright.config.ts`의 `webServer.env`에 `NEXT_PUBLIC_MSW_ENABLED: "1"`을 설정하세요(`src/providers/MswProvider.tsx`가 이 값을 읽습니다). 이미 떠 있는 dev 서버는 이 플래그가 켜졌는지 알 수 없으므로 재사용하지 않습니다(`reuseExistingServer: false`).
+**13** **접근성 자동 검사(선택)**: 인증이 필요 없는 핵심 화면에는 `@axe-core/playwright`로 WCAG 위반 검사를 smoke에 더할 수 있습니다. critical·serious 위반 0을 기준으로 하되 수동 접근성 확인을 대체하지는 않습니다. 디자인 쪽에서 아직 못 고친 known issue는 정확한 색상값 등으로 범위를 좁혀 예외 목록에 남기고, 고쳐지면 그 예외가 깨지도록(즉 drift를 감지하도록) 설계하세요.
 
 # 입력/출력 기대사항
 
@@ -68,19 +72,18 @@ test.describe("로그인 페이지", () => {
   });
 
   test("유효한 자격 증명으로 로그인할 수 있어야 한다", async ({ page }) => {
-    await page.locator('[data-testid="username"]').fill("validUser");
-    await page.locator('[data-testid="password"]').fill("validPass");
-    await page.locator('[data-testid="submit"]').click();
-    await expect(page.locator('[data-testid="welcome-message"]')).toBeVisible();
-    await expect(page.locator('[data-testid="welcome-message"]')).toHaveText(/Welcome, validUser/);
+    await page.getByLabel("username").fill("validUser");
+    await page.getByLabel("password").fill("validPass");
+    await page.getByRole("button", { name: "로그인" }).click();
+    await expect(page.getByText(/Welcome, validUser/)).toBeVisible();
   });
 
   test("잘못된 자격 증명에 대해 오류 메시지를 표시해야 한다", async ({ page }) => {
-    await page.locator('[data-testid="username"]').fill("invalidUser");
-    await page.locator('[data-testid="password"]').fill("wrongPass");
-    await page.locator('[data-testid="submit"]').click();
-    await expect(page.locator('[data-testid="error-message"]')).toBeVisible();
-    await expect(page.locator('[data-testid="error-message"]')).toHaveText("Invalid credentials");
+    await page.getByLabel("username").fill("invalidUser");
+    await page.getByLabel("password").fill("wrongPass");
+    await page.getByRole("button", { name: "로그인" }).click();
+    // role·label·text로 안정적으로 못 찾을 때만 data-testid로 fallback
+    await expect(page.getByTestId("error-message")).toHaveText("Invalid credentials");
   });
 });
 ```

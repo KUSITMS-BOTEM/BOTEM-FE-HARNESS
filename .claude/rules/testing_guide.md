@@ -33,6 +33,23 @@ paths:
 - `describe` / `it` 설명 문구는 **한국어**로 작성한다.
 - E2E 스펙은 `e2e/{도메인}/{기능}.spec.ts`, 도메인별 공통 setup은 `e2e/{도메인}/{도메인}.setup.ts`에 둔다 (예: `e2e/auth/onboarding.spec.ts`, `e2e/auth/auth.setup.ts`). 기능 흐름이 완성된 뒤에 추가한다.
 
+## E2E 커버리지 기록
+
+핵심 흐름이 생기면 스펙마다 기록한다.
+
+| Spec | 사용자 흐름 | 핵심 assertion | 의도적으로 제외한 범위 |
+| ---- | ----------- | -------------- | ---------------------- |
+
+작성 세부 규칙(셀렉터 우선순위, flaky 처리, MSW 연동 등)은 [e2e 스킬](../skills/e2e/SKILL.md) 참고.
+
+## E2E CI (워크플로 추가 시 참고)
+
+아직 `.github/workflows/`에 E2E 전용 워크플로가 없다 (`e2e/`에 실제 스펙이 쌓이기 전이라 보류). 추가할 때는:
+
+- Playwright 공식 docker 이미지 태그를 `@playwright/test` 패키지 버전과 정확히 일치시킨다 (다르면 브라우저 실행 파일을 못 찾아 실패한다).
+- 브라우저 설치 전에 typecheck를 먼저 실행한다.
+- report·trace 아티팩트는 실패했을 때만 업로드한다.
+
 ## 금지
 
 - 실제 백엔드 호출 금지 — MSW로 모킹한다.
