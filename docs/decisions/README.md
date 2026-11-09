@@ -45,7 +45,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 로컬 개발에서 운영 API를 바로 호출하면 안 되나 / 인증에 BFF까지 필요한가                                                | [auth_bff_local_dev.md](auth_bff_local_dev.md)                                         |
 | 카카오 로그인 콜백 OAuth state(CSRF) 검증을 FE만으로 지금 구현하면 안 되나                                             | [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)                   |
 | sessionStorage/localStorage 헬퍼를 utils 밖(전용 storage 폴더 등)으로 빼면 안 되나                                     | [utils_storage_helper_exception.md](utils_storage_helper_exception.md)                 |
-| ky 뮤테이터 교체하면서 authService.ts ↔ generated/auth 중복도 같이 정리하면 안 되나                                     | [orval_auth_dedup_deferred.md](orval_auth_dedup_deferred.md)                           |
+| API 클라이언트를 orval 자동 생성 대신 ky 수동 작성으로 유지하면 안 되나                                                | [orval_adoption_rejected.md](orval_adoption_rejected.md)                               |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
@@ -54,6 +54,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 기록 | 무효 사유 |
 | ---- | --------- |
 | [kakao_oauth_state_deferred.md](kakao_oauth_state_deferred.md) | "FE가 state를 카카오 인가 요청에 실어 보낼 방법이 없다"는 전제가 틀림 — FE가 `loginUri`로 이동하는 코드를 쥐고 있어 쿼리를 덧붙일 수 있었음. [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)로 대체 |
+| [orval_auth_dedup_deferred.md](orval_auth_dedup_deferred.md) | orval 도입 자체가 [orval_adoption_rejected.md](orval_adoption_rejected.md)로 철회돼 전제가 사라짐 |
 
 ## 새 기록 추가
 
