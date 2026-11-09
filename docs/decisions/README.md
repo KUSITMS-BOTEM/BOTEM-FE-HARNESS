@@ -45,6 +45,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 로컬 개발에서 운영 API를 바로 호출하면 안 되나 / 인증에 BFF까지 필요한가                                                | [auth_bff_local_dev.md](auth_bff_local_dev.md)                                         |
 | 카카오 로그인 콜백 OAuth state(CSRF) 검증을 FE만으로 지금 구현하면 안 되나                                             | [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)                   |
 | sessionStorage/localStorage 헬퍼를 utils 밖(전용 storage 폴더 등)으로 빼면 안 되나                                     | [utils_storage_helper_exception.md](utils_storage_helper_exception.md)                 |
+| ky 뮤테이터 교체하면서 authService.ts ↔ generated/auth 중복도 같이 정리하면 안 되나                                     | [orval_auth_dedup_deferred.md](orval_auth_dedup_deferred.md)                           |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
