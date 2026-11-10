@@ -9,7 +9,7 @@
 // - 프로젝트 파일을 파이프로 외부 서비스에 업로드
 // - `git diff HEAD` 결과에 `.env` 변경이 섞여 들어간 채로 커밋
 import { readFileSync } from "node:fs";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 const raw = readFileSync(0, "utf8");
 let payload;
@@ -90,6 +90,43 @@ const rules = [
   ["macOS 시스템 파괴: 사용자 계정 삭제", "dscl\\s+\\.\\s+-delete\\s+/Users/"],
   // NVRAM 전체 초기화 — 부팅·하드웨어 설정을 되돌릴 수 없음
   ["macOS 시스템 파괴: NVRAM 초기화", "nvram\\s+-c\\b"],
+
+  // ── Windows 전용 ───────────────────────────────────────────────────────────
+  // cmd 문법의 재귀 삭제. 위 Remove-Item 규칙은 `-Recurse -Force` 형태만 잡는다
+  [
+    "파괴적 삭제: cmd 재귀 삭제 rd/rmdir/del/erase /s (git/node_modules 외)",
+    "\\b(rd|rmdir|del|erase)\\b(?!.*(node_modules|\\.git))(?=.*\\s/+s(?:\\s|$))",
+  ],
+  // 디스크/볼륨 초기화. `format`은 pnpm format 등과 구분하려고 명령 시작 + 드라이브 문자만 잡는다
+  [
+    "Windows 시스템 파괴: 디스크/볼륨 초기화",
+    "(\\b(Format-Volume|Clear-Disk|Initialize-Disk|Remove-Partition|diskpart)\\b|(?:^|[;&|]\\s*|cmd(?:\\.exe)?\\s+/+c\\s+)format(?:\\.com)?\\s+[a-z]:)",
+  ],
+  // 부팅 설정 변경 · 복원 지점/백업 삭제 · 빈 공간 덮어쓰기
+  [
+    "Windows 시스템 파괴: 부팅/복구 데이터",
+    "\\b(bcdedit\\b|(vssadmin|wbadmin)\\s+delete\\b|cipher\\s+/+w)",
+  ],
+  // 자격 증명 관리자 조회·변경, 레지스트리 하이브(계정 해시) 추출
+  [
+    "시크릿 노출: Windows 자격 증명",
+    "\\b(cmdkey(\\.exe)?\\s+/|vaultcmd\\b|reg(\\.exe)?\\s+save\\s+.*\\b(sam|security|system)\\b)",
+  ],
+  // Defender · 방화벽 · 실행 정책 해제. 프로세스 단위 `-ExecutionPolicy Bypass` 플래그는 해당 없음
+  [
+    "Windows 보안 우회: Defender/방화벽/실행 정책",
+    "(Set-MpPreference\\b.*-Disable|Add-MpPreference\\b.*-Exclusion|Set-ExecutionPolicy\\b.*(Unrestricted|Bypass)|netsh\\s+advfirewall\\s+set\\b.*\\boff\\b|Set-NetFirewallProfile\\b.*-Enabled\\s+False)",
+  ],
+  // 사용자 계정 삭제
+  [
+    "Windows 시스템 파괴: 사용자 계정 삭제",
+    "(\\bnet(\\.exe)?\\s+user\\s+\\S+\\s+/+delete\\b|\\bRemove-LocalUser\\b)",
+  ],
+  // 레지스트리 삭제
+  [
+    "Windows 시스템 파괴: 레지스트리 삭제",
+    "(\\breg(\\.exe)?\\s+delete\\b|Remove-Item(Property)?\\b.*\\bHK(LM|CU|CR|U|CC):)",
+  ],
 ];
 
 for (const [desc, pattern] of rules) {
@@ -107,8 +144,18 @@ for (const [desc, pattern] of rules) {
 // other/.claude/hooks/**도 제외 — 참고용으로 원본 그대로 복사해온 타 프로젝트(kusitms-admin) 훅 스크립트라 console.log가 정상 기능 코드
 if (/git\s+commit\b/i.test(cmd)) {
   try {
-    const staged = execSync(
-      "git diff --cached -U0 -- . ':!.claude/hooks/check-cli-security.mjs' ':!other/.claude/hooks/*'",
+    // 셸을 거치지 않는다 — cmd.exe는 작은따옴표를 인용부호로 처리하지 않아 pathspec 제외가 무시된다
+    const staged = execFileSync(
+      "git",
+      [
+        "diff",
+        "--cached",
+        "-U0",
+        "--",
+        ".",
+        ":!.claude/hooks/check-cli-security.mjs",
+        ":!other/.claude/hooks/*",
+      ],
       { encoding: "utf8" },
     );
     const addedConsoleLog = staged

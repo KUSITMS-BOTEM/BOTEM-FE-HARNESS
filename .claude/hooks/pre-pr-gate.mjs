@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse(Bash|Skill): /quality-review 없이 PR을 작성하려 하면 차단.
+// PreToolUse(Bash|PowerShell|Skill): /quality-review 없이 PR을 작성하려 하면 차단.
 //
 // check-cli-security.mjs와 분리한 이유 — 그쪽은 "보안 차단 규칙의 단일 소스"이고
 // 여기는 워크플로 게이팅이라 관심사가 다르다.
@@ -19,7 +19,7 @@ const tn = payload?.tool_name;
 const cmd = payload?.tool_input?.command ?? payload?.tool_input?.Command ?? "";
 
 const isPrAttempt =
-  (tn === "Bash" && /gh\s+pr\s+create/i.test(cmd)) ||
+  ((tn === "Bash" || tn === "PowerShell") && /gh\s+pr\s+create/i.test(cmd)) ||
   (tn === "Skill" && payload?.tool_input?.skill === "pr");
 
 if (!isPrAttempt) process.exit(0);

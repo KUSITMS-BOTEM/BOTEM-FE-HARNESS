@@ -71,6 +71,7 @@
 - E2E: `pnpm e2e` (Playwright), UI 모드는 `pnpm e2e --ui` — 스펙은 `e2e/`. 기능 흐름이 완성된 뒤 첫 스펙을 추가한다(현재 비어 있음)
 - Lint: `pnpm lint`
 - 장시간 명령(`pnpm build` / `pnpm test` / `pnpm e2e` / `pnpm lint`)은 `run_in_background: true`로 실행
+- 스킬에 적힌 셸 명령(HEREDOC 등 POSIX 문법)은 Windows에서도 PowerShell이 아니라 Bash 도구로 실행
 
 ## 자동 리뷰 게이트
 
