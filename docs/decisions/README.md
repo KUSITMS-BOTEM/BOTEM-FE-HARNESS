@@ -46,10 +46,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 카카오 로그인 콜백 OAuth state(CSRF) 검증을 FE만으로 지금 구현하면 안 되나                                             | [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)                   |
 | sessionStorage/localStorage 헬퍼를 utils 밖(전용 storage 폴더 등)으로 빼면 안 되나                                     | [utils_storage_helper_exception.md](utils_storage_helper_exception.md)                 |
 | API 클라이언트를 orval 자동 생성 대신 ky 수동 작성으로 유지하면 안 되나                                                | [orval_adoption_rejected.md](orval_adoption_rejected.md)                               |
-| page.tsx에 로직을 그대로 두거나 helpers.ts로만 분리하면 안 되나 / Container까지 꼭 둬야 하나                          | [page_tsx_container_pattern.md](page_tsx_container_pattern.md)                         |
-| 위젯을 도메인별 src/widgets에 그대로 두면 안 되나                                                                      | [widgets_folder_removed.md](widgets_folder_removed.md)                                 |
-| API mock을 전부 src/mocks/handlers.ts 한 파일에 모아두면 안 되나                                                       | [api_mock_handlers_domain_split.md](api_mock_handlers_domain_split.md)                 |
-| 앱 전역 설정(lib)과 Provider 래퍼(providers)를 분리된 폴더로 유지하면 안 되나                                         | [lib_providers_folder_merge.md](lib_providers_folder_merge.md)                         |
+| page.tsx 로직·widgets 분리·mock 위치·lib·providers 통합을 왜 한꺼번에 바꿨나                                         | [folder_structure_refactoring.md](folder_structure_refactoring.md)                      |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
