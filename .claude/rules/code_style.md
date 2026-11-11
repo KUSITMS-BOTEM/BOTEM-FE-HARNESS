@@ -39,11 +39,12 @@ paths:
 계층 분리와 의존성 방향은 (`app → widgets → hooks → apis → Backend`)이다.
 
 - **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지
-- **`widgets/`**: 특정 도메인에서 쓰는 "공통 컴포넌트+로직이 합쳐진 마스터 컴포넌트" 또는 그 도메인에서만 쓰는 컴포넌트를 둔다. 페이지의 상태·로직 자체를 보관하는 곳이 아니다 — 로직은 `utils`/`lib` 또는 `page.tsx`에 두고, 길어지면 같은 폴더의 `helpers.ts`로 분리한다(기존 관행). HTTP 요청이 필요하면 반드시 `hooks`를 통한다
+- **`widgets/`**: 백엔드 swagger 도메인 기준 폴더(kebab-case, 예: `widgets/wish/`, `widgets/recommended-product/`)로 나눠 해당 도메인 전용 컴포넌트를 둔다. 상태·핸들러·훅을 가질 수 있다. 여러 도메인이 쓰는 로직 없는 순수 UI는 `components/`에 둔다(`widgets/common`은 만들지 않는다). HTTP 요청이 필요하면 반드시 `hooks`를 통한다. 근거는 [decisions/folder_structure_refactoring.md](../../docs/decisions/folder_structure_refactoring.md) 결정 2
 - **`components/`**: 여러 페이지에서 재사용하는 공통 UI. 비즈니스 로직과 독립적으로 유지
   - **컴포넌트 분리**: 한 파일 안에 컴포넌트가 2개 이상이면 별도 파일로 분리
   - 원자 컴포넌트도 하위 폴더 없이 `src/components/` 바로 아래 둔다 (예: `src/components/Button.tsx`)
   - 예외: 텍스트·모션 등 애니메이션 효과 컴포넌트(React Bits 계열)는 `src/components/effects/`에 모은다 (예: `src/components/effects/FoldText.tsx`)
+- **스켈레톤 위치**: 로딩 스켈레톤은 대상 컴포넌트가 있는 폴더의 `skeleton/`에 둔다 (예: `widgets/recommended-product/skeleton/RecommendedWishListSkeleton.tsx`, `components/skeleton/ProductDetailViewSkeleton.tsx`). 테스트는 `skeleton/__tests__/`. 공용 `ShimmerBar`는 `components/skeleton/`
 - **`hooks/queries/`** (조회, `useQuery`) / **`hooks/mutations/`** (변경, `useMutation`): HTTP 요청 구현을 직접 작성하지 않고 반드시 `apis` service를 통한다
 - **`hooks/` 직속**: 서버와 무관한 React 훅(pan/zoom, 포커스 트랩 등). 지금은 도메인색 여부와 무관하게 전부 여기 평면 배치. `widgets`·`components` import 금지(DOM은 ref·인자로 받는다). 공통/도메인 분리 규칙은 [ui_hooks_location.md](../../docs/decisions/ui_hooks_location.md) 「미확정」
 - **`apis/`**: 서버와의 HTTP 통신. 최상위에 `client.ts`(브라우저용)·`server.ts`(서버 컴포넌트용) ky 클라이언트 인스턴스를 두고, 그 아래 도메인별 폴더에 해당 도메인에서 쓰는 API 호출 service 파일을 배치한다. 신규 작성 전 기존 파일 확인
