@@ -37,7 +37,7 @@ Playwright의 `page.route`를 사용해 API를 모킹하고, 격리되고 결정
 **9** **테스트 기준**: 사용자 스토리 또는 일반적인 흐름을 기준으로 테스트를 작성하세요.
 **10** **Flaky 처리**: sleep이나 무조건적인 retry 증가로 flaky를 숨기지 마세요. 실패하면 selector, 서버 기동 시점, 비동기 상태 중 원인을 먼저 분류하세요. 특정 브라우저에서만 실패하면 flaky로 단정하지 말고 trace의 스크린샷·page snapshot부터 확인하세요.
 **11** **커버리지 기록**: 스펙을 추가하면 [testing_guide.md](../../rules/testing_guide.md)의 커버리지 표에 사용자 흐름·핵심 assertion·의도적으로 제외한 범위를 기록하세요.
-**12** **MSW 연동**: 실제 백엔드 대신 MSW로 화면 흐름만 검증할 때는 `playwright.config.ts`의 `webServer.env`에 `NEXT_PUBLIC_MSW_ENABLED: "1"`을 설정하세요(`src/providers/MswProvider.tsx`가 이 값을 읽습니다). 이미 떠 있는 dev 서버는 이 플래그가 켜졌는지 알 수 없으므로 재사용하지 않습니다(`reuseExistingServer: false`).
+**12** **MSW 연동**: 실제 백엔드 대신 MSW로 화면 흐름만 검증할 때는 `playwright.config.ts`의 `webServer.env`에 `NEXT_PUBLIC_MSW_ENABLED: "1"`을 설정하세요(`src/lib/MswProvider.tsx`가 이 값을 읽습니다). 이미 떠 있는 dev 서버는 이 플래그가 켜졌는지 알 수 없으므로 재사용하지 않습니다(`reuseExistingServer: false`).
 **13** **접근성 자동 검사(선택)**: 인증이 필요 없는 핵심 화면에는 `@axe-core/playwright`로 WCAG 위반 검사를 smoke에 더할 수 있습니다. critical·serious 위반 0을 기준으로 하되 수동 접근성 확인을 대체하지는 않습니다. 디자인 쪽에서 아직 못 고친 known issue는 정확한 색상값 등으로 범위를 좁혀 예외 목록에 남기고, 고쳐지면 그 예외가 깨지도록(즉 drift를 감지하도록) 설계하세요.
 
 # 입력/출력 기대사항

@@ -123,13 +123,13 @@ export const handlers = [...authHandlers, ...userHandlers, ...wishHandlers];
 
 `src/providers/` 폴더를 없애고, 안의 `QueryProvider.tsx`·`MswProvider.tsx`·`MswInit.tsx`를 `src/lib/`로 옮긴다. `lib/`의 정의를 "특정 도메인에 속하지 않는 앱 전역 설정값·인스턴스"에서 **"+ 이를 사용하는 `'use client'` wrapper/초기화 컴포넌트"까지 포함**하도록 넓힌다.
 
-`app/layout.tsx` 등에서의 import 경로를 `@/providers/...` → `@/lib/...`로 바꾸는 것 외에 파일명·역할은 유지한다. `queryClient.ts`(설정 인스턴스)와 `QueryProvider.tsx`(JSX wrapper)는 같은 폴더 안에서 파일명으로 구분한다.
+`app/layout.tsx` 등에서의 import 경로를 `@/providers/...` → `@/lib/...`로 바꾸는 것 외에 파일명·역할은 유지한다. `queryClient.ts`(설정 인스턴스)와 `QueryProvider.tsx`(JSX wrapper)는 같은 폴더 안에서 파일명으로 구분한다. `lib/`에 파일이 많아져(대략 8~10개 초과) 설정과 Provider를 구분하기 어려워지면, 그때 컴포넌트를 `lib/providers/`로 분리한다.
 
 `store`·`constants`·`mocks`·`types` 등 다른 소형 폴더는 이번 범위에서 제외(현행 유지) — 조사에서 경계 혼란 사례가 나오지 않았고, 역할이 분명하다. (`utils/`는 결정 5에서 도메인 폴더 구조로 별도 정리한다.)
 
 **근거**: `queryClient.ts` 1개 파일 때문에 최상위 폴더를 따로 두는 건 과한 분리였다. "설정 vs JSX" 구분을 폴더 단위가 아니라 파일명 단위로 유지하면 폴더 개수는 줄이면서도 구분 정보는 보존된다. `lib`라는 더 넓은 이름 아래 두면 `MswInit.tsx`(Context를 안 만드는 컴포넌트)의 역할 불일치도 자연스럽게 해소된다.
 
-**버린 대안**: 반대 방향(`lib`를 없애고 `providers`로 통합) — 앞으로 React 컴포넌트가 아닌 전역 설정 파일이 더 늘어날 수 있어 `lib`라는 범용적인 이름을 유지하는 쪽을 선택. `lib`·`utils`·`providers` 세 폴더를 전부 통합 — `utils`는 역할이 분명해 제외. `store`·`constants`·`mocks`·`types`까지 함께 재검토 — 구체적 불편 사례가 없어 근거 없이 구조를 바꾸는 것은 보류.
+**버린 대안**: 처음부터 `lib/providers/` 하위 폴더로 통합(현재 `lib/`가 5개 파일뿐이라 폴더 한 겹의 이득이 작음 — 기준 초과 시 전환), 반대 방향(`lib`를 없애고 `providers`로 통합) — 앞으로 React 컴포넌트가 아닌 전역 설정 파일이 더 늘어날 수 있어 `lib`라는 범용적인 이름을 유지하는 쪽을 선택. `lib`·`utils`·`providers` 세 폴더를 전부 통합 — `utils`는 역할이 분명해 제외. `store`·`constants`·`mocks`·`types`까지 함께 재검토 — 구체적 불편 사례가 없어 근거 없이 구조를 바꾸는 것은 보류.
 
 ## 결정 5 — `helpers.ts`를 없애고 순수 함수는 `utils/{domain}/`에 둔다
 
