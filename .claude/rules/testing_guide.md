@@ -39,7 +39,7 @@ paths:
 
 | Spec | 사용자 흐름 | 핵심 assertion | 의도적으로 제외한 범위 |
 | ---- | ----------- | -------------- | ---------------------- |
-| `e2e/auth/onboarding.spec.ts` | 랜딩에서 카카오 로그인 → (신규) `/auth/profile-check` → `/auth/payout-account` → `/home` 온보딩 완료 / (기존) `/auth/callback` → `/home` 즉시 이동 | 신규 유저는 `/home` 진입 시 AddWishBottomSheet(`위시 추가`)가 자동으로 열림, 기존 유저는 열리지 않음; 각 단계 URL 전환 | 실제 카카오 동의 화면 UI(외부 도메인, `page.route`로 라운드트립만 흉내냄), state 불일치·코드 누락 등 콜백 실패 경로, profile-check에서 프로필 직접 수정, 계좌번호 클립보드 붙여넣기 |
+| `e2e/auth/onboarding.spec.ts` | 랜딩에서 카카오 로그인 → (신규) `/auth/profile-check` → `/auth/payout-account` → `/home` 온보딩 완료 / (기존) `/auth/callback` → `/home` 즉시 이동 | 신규 유저는 `/home` 진입 시 AddWishBottomSheet(`위시 추가`)가 자동으로 열림, 기존 유저는 열리지 않음; 각 단계 URL 전환 | 실제 카카오 동의 화면 UI(외부 도메인, MSW가 동의 완료 후 콜백 URL을 바로 돌려줌; 기존 유저는 state를 심고 콜백에 직접 진입), state 불일치·코드 누락 등 콜백 실패 경로, profile-check에서 프로필 직접 수정, 계좌번호 클립보드 붙여넣기 |
 
 작성 세부 규칙(셀렉터 우선순위, flaky 처리, MSW 연동 등)은 [e2e 스킬](../skills/e2e/SKILL.md) 참고.
 
