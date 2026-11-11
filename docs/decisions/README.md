@@ -33,7 +33,6 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 사업부 하위 품목 필터를 유지하면 안 되나                                                                                | [seed_pool_business_view_no_item_filter.md](seed_pool_business_view_no_item_filter.md) |
 | 블록 색을 LG 연관성(미래/혁신/안정/확장) 대신 사업부로 정하면 안 되나 / 연관성 필터를 되살리면 안 되나                  | [seed_pool_color_by_business_division.md](seed_pool_color_by_business_division.md)     |
 | 서버와 무관한 UI 훅(pan/zoom 등)을 위젯 폴더나 utils에 두면 안 되나                                                     | [ui_hooks_location.md](ui_hooks_location.md)                                           |
-| API 응답 타입 이름을 프론트 도메인 명칭(Seed 등)으로 쓰면 안 되나                                                       | [api_type_naming_backend_domain.md](api_type_naming_backend_domain.md)                 |
 | 접근성(키보드·스크린리더)을 지금 구현 범위에 넣지 않아도 되나                                                           | [mvp_accessibility_scope.md](mvp_accessibility_scope.md)                               |
 | 인증 토큰을 localStorage/sessionStorage 대신 쿠키로, httpOnly 대신 non-httpOnly 평문으로 / Next 서버가 BFF로 토큰을 전부 커스터디하면 안 되나 | [auth_token_storage_dual.md](auth_token_storage_dual.md)                               |
 | vercel.json CSP connect-src를 지금 백엔드 origin으로 좁히면 안 되나                                                     | [vercel_csp_connect_src_deferred.md](vercel_csp_connect_src_deferred.md)               |

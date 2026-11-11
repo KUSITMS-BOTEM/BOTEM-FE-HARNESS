@@ -111,7 +111,7 @@ import { wishHandlers } from '@/apis/wish/wishService.msw';
 export const handlers = [...authHandlers, ...userHandlers, ...wishHandlers];
 ```
 
-실제 적용 시점의 도메인은 `auth`, `user`, `wish`, `productRequest`, `recommendedProduct` 5개다(`apis/` 폴더명 기준). 여러 도메인이 함께 쓰는 mock 데이터·헬퍼(로그인 쿠키 흉내, 추천 상품 목 데이터)는 도메인 `.msw.ts` 간 교차 import를 피하려고 `src/mocks/`에 둔다(`mockAuthCookies.ts`, `mockRecommendedProducts.ts`). e2e가 쓰는 `EXISTING_USER_KAKAO_CODE` 등은 해당 도메인 `.msw.ts`에서 export한다.
+실제 적용 시점의 도메인은 `auth`, `user`, `wish`, `product-request`, `recommended-product` 5개다(`apis/` 폴더명 기준. 적용 당시에는 `productRequest`·`recommendedProduct`였으나 결정 6에서 kebab-case로 통일했다). 여러 도메인이 함께 쓰는 mock 데이터·헬퍼(로그인 쿠키 흉내, 추천 상품 목 데이터)는 도메인 `.msw.ts` 간 교차 import를 피하려고 `src/mocks/`에 둔다(`mockAuthCookies.ts`, `mockRecommendedProducts.ts`). e2e가 쓰는 `EXISTING_USER_KAKAO_CODE` 등은 해당 도메인 `.msw.ts`에서 export한다.
 
 확장자는 `.msw.ts`로 확정한다(`.mock.ts`가 아니다) — 내용이 "MSW 라이브러리 전용 `http.{method}` 핸들러 정의"이기 때문에 라이브러리 결합을 파일명에 명시하는 쪽이 더 정확하고, 나중에 MSW를 교체해도 파일명만 보고 교체 대상을 식별할 수 있다.
 
@@ -150,6 +150,25 @@ export const handlers = [...authHandlers, ...userHandlers, ...wishHandlers];
 **근거**: `apis/{domain}`, `types/{domain}`, `hooks/*/{domain}`과 같은 "도메인 폴더 + 직속(공통)" 규칙으로 맞추면 레이어 간 일관성이 생긴다. 이미 `utils/`에 도메인 종속 파일(`wishPromptStorage.ts` 등)이 섞여 있어 기존 "도메인 비종속" 정의가 현실과 어긋나 있었다. `helpers.ts` 제거는 Container에 로직이 모이는 구조에서 페이지 옆 파일을 늘리지 않기 위함이다.
 
 **버린 대안**: `widgets/{domain}/helpers.ts` 유지(위치만 이동 — 이번에 제거 목표와 어긋남), 컴포넌트 파일에 인라인(테스트하려면 export 필요하고 파일이 길어짐), 커스텀 훅으로 흡수(순수 함수 단위 테스트가 어려워지고 상태 없는 함수까지 훅이 됨. 필요한 경우에 한해 개별 판단).
+
+## 결정 6 — 도메인 폴더명은 모든 레이어에서 kebab-case로 통일한다
+
+`widgets/`·`utils/`는 kebab-case(`product-request`)인데 `apis/`·`hooks/`·`types/`는 camelCase(`productRequest`)라 같은 도메인의 표기가 레이어마다 달랐다. 두 단어 이상인 도메인 폴더를 전부 kebab-case로 통일한다.
+
+| 이전 | 이후 |
+|---|---|
+| `apis/productRequest`, `apis/recommendedProduct` | `apis/product-request`, `apis/recommended-product` |
+| `hooks/mutations/productRequest` | `hooks/mutations/product-request` |
+| `hooks/queries/recommendedProduct` | `hooks/queries/recommended-product` |
+| `types/productRequest`, `types/recommendedProduct` | `types/product-request`, `types/recommended-product` |
+
+- 파일명은 그대로 camelCase다(`productRequestService.ts`, `useRecommendedProductQuery.ts`). 폴더만 바뀐다.
+- 한 단어 도메인(`auth`, `wish`, `user`, `home`)은 영향이 없다.
+- `types/`의 "백엔드 리소스명을 따른다"는 규칙은 이름(어휘)에 대한 것이고, 폴더 표기는 kebab-case로 변환해 쓴다.
+
+**근거**: 프런트엔드에서 디렉터리명은 kebab-case, 컴포넌트 파일만 PascalCase로 두는 방식이 일반적이다. 대소문자를 구분하지 않는 Windows·macOS와 Linux CI 사이에서 camelCase 폴더는 이름 변경이 git에 안 잡히거나 CI에서만 경로 에러가 나는 문제가 있고, Next.js 라우트 폴더도 kebab-case라 표기가 맞는다.
+
+**버린 대안**: camelCase로 통일(위 대소문자 문제가 남고 이미 kebab-case인 `widgets`·`utils`·라우트 폴더까지 바꿔야 함).
 
 ## 미확정
 

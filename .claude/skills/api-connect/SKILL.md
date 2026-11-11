@@ -26,7 +26,7 @@ response body: {필드별 설명 — 표 또는 나열}
 - 참고 서비스 파일: `src/api/authService.ts` — axios 호출부 스타일(`baseApi.{method}(...).then((res) => res.data.data)`)만 참고. **타입을 서비스 파일에 인라인하는 방식은 참고하지 않는다** (아래 "타입 위치" 참고).
 - 서비스 파일: `src/api/{domain}Service.ts` — 기존 파일 있으면 함수 추가(Edit), 없으면 신규(Write).
 - 훅 위치: GET → `src/hooks/queries/{domain}/use{Name}.ts`, 그 외(POST/PUT/PATCH/DELETE) → `src/hooks/mutations/{domain}/use{Name}.ts`. API 1개당 파일 1개.
-- **타입 위치(고정 규칙)**: API 요청/응답 타입은 항상 `src/types/{백엔드 리소스}/{리소스}.ts`에 `export`로 분리한다. `{domain}Service.ts`에서는 `import type`으로만 쓰고, 타입을 서비스 파일에 인라인하지 않는다 ([decisions/api_type_naming_backend_domain.md](../../../docs/decisions/api_type_naming_backend_domain.md) 컨벤션). `authService.ts`의 인라인 방식은 이 결정 이전의 예외이며 새 코드의 기준이 아니다.
+- **타입 위치(고정 규칙)**: API 요청/응답 타입은 항상 `src/types/{백엔드 리소스}/{리소스}.ts`에 `export`로 분리한다. `{domain}Service.ts`에서는 `import type`으로만 쓰고, 타입을 서비스 파일에 인라인하지 않는다. `authService.ts`의 인라인 방식은 이 결정 이전의 예외이며 새 코드의 기준이 아니다.
 - MSW: `src/apis/{domain}/{domain}Service.msw.ts`의 `{domain}Handlers` 배열에 `http.{method}('*/{endpoint}', ...)` 추가(없으면 신규 생성). 새 도메인이면 `src/mocks/handlers.ts`에서 import해 합친다. 응답 바디는 사용자가 준 예시 데이터를 그대로 반환한다. 여러 도메인이 공유하는 mock 데이터·헬퍼는 `src/mocks/`에 둔다.
 - 대상 컴포넌트가 기존에 물려 있던 mock 상수(`src/mocks/*.ts`)가 이번 연결로 더는 안 쓰이게 되면 제거한다 (본인 변경으로 생긴 dead code만).
 
