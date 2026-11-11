@@ -10,6 +10,7 @@
 | ------------------------------------------------------ | ------ | ------------------------------------------------------------------- |
 | [wish_add_cache_prefill.md](wish_add_cache_prefill.md) | 최적화 | 위시 담기 직후 상세 진입 시 스켈레톤이 뜨던 것을 캐시 프리필로 제거 |
 | [wish_add_double_submit.md](wish_add_double_submit.md) | 트러블슈팅 | isPending 비활성화로도 새던 담기 버튼 연타 중복 요청을 ref 동기 잠금으로 차단 |
+| [funding_cta_keyboard_hide.md](funding_cta_keyboard_hide.md) | 트러블슈팅 | 모바일 키보드 위에 뜨던 펀딩 정보 하단 CTA를 텍스트 필드 focus·blur로 숨김 |
 
 ## 새 기록 추가
 
