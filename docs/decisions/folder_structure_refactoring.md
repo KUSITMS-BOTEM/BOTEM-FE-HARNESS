@@ -111,6 +111,8 @@ import { wishHandlers } from '@/apis/wish/wishService.msw';
 export const handlers = [...authHandlers, ...userHandlers, ...wishHandlers];
 ```
 
+실제 적용 시점의 도메인은 `auth`, `user`, `wish`, `productRequest`, `recommendedProduct` 5개다(`apis/` 폴더명 기준). 여러 도메인이 함께 쓰는 mock 데이터·헬퍼(로그인 쿠키 흉내, 추천 상품 목 데이터)는 도메인 `.msw.ts` 간 교차 import를 피하려고 `src/mocks/`에 둔다(`mockAuthCookies.ts`, `mockRecommendedProducts.ts`). e2e가 쓰는 `EXISTING_USER_KAKAO_CODE` 등은 해당 도메인 `.msw.ts`에서 export한다.
+
 확장자는 `.msw.ts`로 확정한다(`.mock.ts`가 아니다) — 내용이 "MSW 라이브러리 전용 `http.{method}` 핸들러 정의"이기 때문에 라이브러리 결합을 파일명에 명시하는 쪽이 더 정확하고, 나중에 MSW를 교체해도 파일명만 보고 교체 대상을 식별할 수 있다.
 
 `.claude/skills/api-connect/SKILL.md`의 mock 작성 단계도 "`{domain}Service.msw.ts`에 핸들러 추가 → `handlers.ts`에서 import해 합치기"로 수정한다.
