@@ -59,9 +59,9 @@ GET → `useQuery`, 그 외 → `useMutation`. `queryFn`/`mutationFn`은 서비�
 
 ### 7단계 — 컴포넌트 연결
 
-- 기본 원칙: **대상 컴포넌트(leaf)의 props 정의는 웬만하면 건드리지 않는다.** API 필드 → 컴포넌트 props 매핑은 상위 페이지 또는 같은 위젯 폴더의 `helpers.ts`(순수 함수)에서 처리한다.
+- 기본 원칙: **대상 컴포넌트(leaf)의 props 정의는 웬만하면 건드리지 않는다.** API 필드 → 컴포넌트 props 매핑은 상위 Container(`widgets/{domain}/{PageName}Container.tsx`) 또는 `utils/{domain}/`의 순수 함수에서 처리한다.
   - 매핑이 단순 이름 변경 수준이면 상위 컴포넌트에 인라인.
-  - 분기·변환 로직(부호→방향, 배열 재구성 등)이 있으면 `helpers.ts`로 분리 ([code_style.md](../../rules/code_style.md) 함수 길이·역할 분리 기준).
+  - 분기·변환 로직(부호→방향, 배열 재구성 등)이 있으면 `utils/{domain}/`의 순수 함수로 분리 ([code_style.md](../../rules/code_style.md) 함수 길이·역할 분리 기준).
 - **예외**: API 응답 구조와 컴포넌트 props 구조가 근본적으로 안 맞으면(배열 형태 자체가 다름, 필드 의미가 다름 등) leaf 컴포넌트의 props 이름·타입 변경이 나을 수 있다 — 바꾸기 전에 `AskUserQuestion`으로 확인한다.
 - **응답에 없는 필드를 컴포넌트가 요구하는 경우**: 값을 임의로 지어내지 않는다. `AskUserQuestion`으로 처리 방법을 확인한다 (예: 클라이언트 로컬 저장, prop optional화, 이번 연결 범위에서 제외 등 선택지 제시).
 - 로딩 상태: 쿼리 데이터가 `undefined`인 동안은 `if (!data) return null` 정도로 단순 처리한다. 스켈레톤 등 별도 로딩 UI가 필요하면 먼저 확인한다.

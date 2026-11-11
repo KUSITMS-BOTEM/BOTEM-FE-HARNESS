@@ -20,6 +20,10 @@ CodeRabbit이 `src/utils/wishPromptStorage.ts`에 "utils는 순수 함수만 허
 - `src/storage/` 신설 (apis/가 서버 side-effect 전담 폴더로 분리된 것과 같은 논리) — 구조적으로는 더 일관되지만, 이 세 파일 외에 당장 늘어날 근거가 없어 지금 폴더를 만드는 건 과함.
 - `src/lib/`로 이동 — lib은 "순수 설정값·인스턴스" 전용이라 상태를 변경하는 storage 헬퍼와 성격이 다름.
 
+## 후속 갱신 (2026-11-11)
+
+[folder_structure_refactoring.md](folder_structure_refactoring.md) 결정 5에 따라 `utils/`의 정의가 "도메인에 종속되지 않는 공통 순수 함수"에서 "도메인 폴더(`utils/{domain}/`) + 직속(범용)"으로 바뀌었다. 이 문서의 전제였던 "도메인 종속 파일은 `utils/`에 둘 수 없다"는 더 이상 유효하지 않다. Storage 헬퍼 예외(순수 함수가 아니어도 `{domain}Storage.ts` 네이밍이면 허용)는 유지하되, 위치는 해당 도메인 폴더다(예: `utils/wish/wishPromptStorage.ts`, `utils/auth/signupFlowStorage.ts`). 아래 본문의 `src/utils/` 경로는 결정 당시(2026-11-09) 기준이다.
+
 ## 영향
 
 - `utils/`에 새로운 storage 헬퍼를 추가할 때 `{domain}Storage.ts` 네이밍을 따르면 순수 함수 규칙의 예외로 허용된다.

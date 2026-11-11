@@ -32,14 +32,17 @@ paths:
 
 - **40줄 초과** 시 분리 검토 (JSX 포함 시 60줄까지 허용).
 - 분리 기준은 "한 함수 = 한 책임". 단순히 줄 수를 줄이려고 의미 없는 헬퍼를 만들지 말 것.
-- 페이지·라우트 단위 컴포넌트는 본문이 길어지면 도메인 로직을 같은 폴더 내 `helpers.ts`로 추출.
+- 페이지·라우트 단위 컴포넌트는 본문이 길어지면 도메인 순수 함수를 `utils/{domain}/`으로 추출(`helpers.ts`는 만들지 않는다).
 
 ## 파일·폴더 구조
 
 계층 분리와 의존성 방향은 (`app → widgets → hooks → apis → Backend`)이다.
 
-- **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지
-- **`widgets/`**: 백엔드 swagger 도메인 기준 폴더(kebab-case, 예: `widgets/wish/`, `widgets/recommended-product/`)로 나눠 해당 도메인 전용 컴포넌트를 둔다. 상태·핸들러·훅을 가질 수 있다. 여러 도메인이 쓰는 로직 없는 순수 UI는 `components/`에 둔다(`widgets/common`은 만들지 않는다). HTTP 요청이 필요하면 반드시 `hooks`를 통한다. 근거는 [decisions/folder_structure_refactoring.md](../../docs/decisions/folder_structure_refactoring.md) 결정 2
+- **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지. `page.tsx`는 라우팅 진입점이며 `widgets/{domain}/{PageName}Container`를 한 줄로 렌더한다(route params 전달 포함). metadata·서버 fetch·인증·redirect만 page에 허용
+- **`widgets/`**: 백엔드 swagger 도메인 기준 폴더(kebab-case, 예: `widgets/wish/`, `widgets/recommended-product/`)로 나눠 해당 도메인 전용 컴포넌트를 둔다. 상태·핸들러·훅을 가질 수 있다.
+  - **Container 네이밍**: page.tsx가 렌더하는 최상위 컴포넌트는 `{PageName}Container.tsx`(`"use client"`, 페이지 이름 기준, 페이지당 하나, 하위 컴포넌트에는 붙이지 않음). 예: `widgets/wish/WishDetailContainer.tsx`
+  - **배치(A→C 전환)**: 기본은 도메인 폴더 최상단에 하위 컴포넌트와 함께 둔다(A). 파일이 대략 10개를 넘어 Container를 찾기 어려워지면 하위 UI 컴포넌트를 `widgets/{domain}/components/`로 내린다(C)
+  - **그 외**: 여러 도메인이 쓰는 로직 없는 순수 UI는 `components/`에 둔다(`widgets/common`은 만들지 않는다). HTTP 요청이 필요하면 반드시 `hooks`를 통한다. 근거는 [decisions/folder_structure_refactoring.md](../../docs/decisions/folder_structure_refactoring.md) 결정 2
 - **`components/`**: 여러 페이지에서 재사용하는 공통 UI. 비즈니스 로직과 독립적으로 유지
   - **컴포넌트 분리**: 한 파일 안에 컴포넌트가 2개 이상이면 별도 파일로 분리
   - 원자 컴포넌트도 하위 폴더 없이 `src/components/` 바로 아래 둔다 (예: `src/components/Button.tsx`)
@@ -49,7 +52,7 @@ paths:
 - **`hooks/` 직속**: 서버와 무관한 React 훅(pan/zoom, 포커스 트랩 등). 지금은 도메인색 여부와 무관하게 전부 여기 평면 배치. `widgets`·`components` import 금지(DOM은 ref·인자로 받는다). 공통/도메인 분리 규칙은 [ui_hooks_location.md](../../docs/decisions/ui_hooks_location.md) 「미확정」
 - **`apis/`**: 서버와의 HTTP 통신. 최상위에 `client.ts`(브라우저용)·`server.ts`(서버 컴포넌트용) ky 클라이언트 인스턴스를 두고, 그 아래 도메인별 폴더에 해당 도메인에서 쓰는 API 호출 service 파일을 배치한다. 신규 작성 전 기존 파일 확인
   - 예: `src/apis/client.ts`, `src/apis/server.ts`, `src/apis/auth/authService.ts`, `src/apis/seedPool/seedPoolService.ts`
-- **`utils/`**: 도메인에 종속되지 않는 공통 순수 함수. React 상태·UI 로직 포함 금지. 예외: `{domain}Storage.ts` 네이밍의 sessionStorage/localStorage 읽기·쓰기 헬퍼는 순수 함수가 아니어도 허용 — 근거는 [decisions/utils_storage_helper_exception.md](../../docs/decisions/utils_storage_helper_exception.md)
+- **`utils/`**: 도메인 폴더(`utils/{domain}/`, kebab-case) + 직속(범용 순수 함수). 특정 도메인에서만 쓰는 순수 함수는 도메인 폴더에, 어느 도메인에서도 쓰는 함수는 `utils/` 직속에 둔다. 테스트는 같은 폴더 `__tests__/`. React 상태·UI 로직 포함 금지. 예외: `{domain}Storage.ts` 네이밍의 sessionStorage/localStorage 읽기·쓰기 헬퍼는 순수 함수가 아니어도 허용(해당 도메인 폴더에 둔다) — 근거는 [decisions/utils_storage_helper_exception.md](../../docs/decisions/utils_storage_helper_exception.md)
 - **`lib/`**: 특정 도메인에 속하지 않는 앱 전역 설정값·인스턴스와, 이를 사용하는 `'use client'` wrapper/초기화 컴포넌트(Provider 등). 설정은 camelCase, 컴포넌트는 PascalCase 파일명으로 구분하고, Provider는 root layout(`app/layout.tsx`)에서 import해 조립한다. 파일이 많아져(대략 8~10개 초과) 구분이 어려워지면 컴포넌트를 `lib/providers/`로 분리한다. 예: `src/lib/queryClient.ts`, `src/lib/QueryProvider.tsx`
 - **`constants/`**: 여러 파일에서 재사용하는 상수 값 테이블(색상 매핑, 카테고리 목록 등). 새로 작성하기 전 기존 파일에 이미 있는지 먼저 확인한다
 - **`stories/`**: Storybook 문서화 파일(`*.stories.tsx`). 대상 컴포넌트와 co-location하지 않고 `src/stories/` 바로 아래 모은다 (예: `src/stories/Button.stories.tsx`)

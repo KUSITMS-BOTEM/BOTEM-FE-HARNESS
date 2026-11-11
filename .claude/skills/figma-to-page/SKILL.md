@@ -57,7 +57,7 @@ Figma 페이지 디자인을 분석해 섹션을 조합하고(필요하면 모�
 ### 5단계 구현
 
 - 신규/수정이 필요한 개별 컴포넌트는 figma-to-component의 4단계 규칙(loading/empty/error 분리, zod 폼 검증, SVG path 직접 작성 금지, inline style 금지, 접근성 primitive, overflow 처리)을 그대로 따른다.
-- 페이지 파일(`page.tsx`)은 섹션 조합과 (있다면) 모션 오케스트레이션만 담당한다. 로직이 길어지면 같은 폴더의 `helpers.ts`로 분리한다(기존 관행).
+- 페이지 파일(`page.tsx`)은 `widgets/{domain}/{PageName}Container`를 한 줄로 렌더하는 라우팅 진입점이다. 섹션 조합과 (있다면) 모션 오케스트레이션은 Container가 담당하고, 로직이 길어지면 순수 함수를 `utils/{domain}/`으로 분리한다([code_style.md](../../rules/code_style.md) 참고).
 - 1단계에서 제외하기로 확정한 디바이스 프레임/상태바 장식 레이어는 구현하지 않는다.
 
 ### 6단계 검증 (선택, 모션이 있을 때 권장)
