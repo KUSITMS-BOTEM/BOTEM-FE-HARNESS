@@ -60,6 +60,7 @@
 - 세션 로그 → 세션 종료 시 훅이 BOTEM-PLAN `FE/session-log/`에 md로 자동 업로드 (프로젝트 루트 `.session-export.json`이 있을 때만, gh 인증 필요, 끄기 `BOTEM_SESSION_EXPORT=0`). 실패한 세션 재업로드·Windows 폴백은 `/sessionlog` 스킬 참고
 - 브랜치별 작업 내용 정리 → BOTEM-PLAN `FE/branch-log/{branch_key}.md` (`/branchlog`로 기록·자동 push, PR 작성 전후 실행. Obsidian vault에서 열람)
 - 새로 알게 된 패턴 · 주의점 · 재현하기 까다로웠던 오류 기록 → [docs/learnings/](docs/learnings/) (`/learnings`). 파일 추가 시 같은 폴더 `README.md` 색인에 반드시 한 줄 추가
+- 성능 최적화·트러블슈팅을 해결했을 때 → [docs/troubleShootings/](docs/troubleShootings/)에 `문제 상황 → 과정 → 해결 → 개선 결과(전후 수치 + 측정 도구)` 순으로 한 건당 파일 하나(snake_case `.md`)를 작성한다(양식은 같은 폴더 `README.md`). 프로젝트 종료 후 회고용이다. 파일 추가 시 같은 폴더 `README.md` 색인에 반드시 한 줄 추가. 수치를 측정하지 않았다면 지어내지 말고 `미측정`으로 적고 측정 방법을 남긴다
 - 되돌리기 어렵거나 다시 논쟁날 결정 기록 → [docs/decisions/](docs/decisions/). 기록 대상 기준과 색인 규칙은 같은 폴더 `README.md` 참고
 - 작업 중 임시 메모 (작업 종료 후 삭제 — 비어있는 게 정상 상태) → [.dev/scratchpad/](.dev/scratchpad/)
 - `.dev/` 하위는 전부 git 미추적 로컬 전용 (세션 로그 · 스크래치패드)
