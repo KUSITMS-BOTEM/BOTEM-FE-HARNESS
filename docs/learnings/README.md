@@ -14,6 +14,7 @@
 | 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                          | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                 |
 | Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함 | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md) |
 | 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                   | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                   |
+| 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                         |
 
 ## 패턴 — 구현·설계 시 참고
 
