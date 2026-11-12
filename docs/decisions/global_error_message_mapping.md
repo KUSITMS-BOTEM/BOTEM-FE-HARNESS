@@ -15,7 +15,7 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 3. **notFound·정상 분기 신호 코드는 전역 Dialog 대상에서 제외한다** (`action: "none"`) — 이미 전용 로직이 있거나 에러가 아니기 때문.
 4. **AUTH_001·AUTH_002·AUTH_003·REISSUE_FAILED는 매핑 테이블에 넣을 필요가 없다는 질문에 대한 답: 넣긴 하지만 `action: "none"`.** `src/apis/client.ts`의 reissue 흐름(토큰 만료 시 자동 재시도 → 실패하면 `AUTH_EXPIRED`로 치환)에서 전부 가로채져 **UI에 절대 도달하지 않는다.** 사용자에게 실제로 보이는 건 `AUTH_EXPIRED` 하나뿐이다. 문서화 완전성을 위해 테이블에는 남겨둔다.
 5. **USER_001(사용자 없음)은 단순 안내 Dialog만 띄운다.** 로그아웃 처리나 재로그인 유도 등 추가 로직은 넣지 않는다.
-6. **Sentry 리포트 대상(`queryClient.ts`의 `REPORTED_API_ERROR_CODES`) 확장은 이번 작업 범위 밖이다.** 다만 판단은 다음과 같이 내려둔다 — 추후 해당 파일을 다시 건드릴 때 반영:
+6. **Sentry 리포트 대상(`queryClient.ts`의 `REPORTED_API_ERROR_CODES`)에 아래 3개를 추가한다 (구현 완료):**
    - `AUTH_005`(허용되지 않은 redirect URI) — 운영 중 발생하면 FE/BE 배포 설정 불일치 신호이므로 추가
    - `UNKNOWN_ERROR`(서버 응답에 `error.code` 없음) — 계약 위반 신호이므로 추가
    - `USER_003`(펀딩 확인 기능 미연결, 503) — 외부 연동 장애 신호이므로 추가
@@ -28,7 +28,7 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 | AUTH_002 | 401 | 유효하지 않은 토큰입니다. | none | 위와 동일 |
 | AUTH_003 | 401 | 만료된 토큰입니다. | none | 위와 동일 |
 | AUTH_004 | - | 카카오 로그인에 실패했어요. 다시 시도해주세요. | dialog | |
-| AUTH_005 | - | 로그인 중 문제가 발생했어요. | dialog | Sentry 리포트 추가 검토(위 5번) |
+| AUTH_005 | - | 로그인 중 문제가 발생했어요. | dialog | Sentry 리포트 대상(위 6번) |
 | COMMON_001 | 400 | 입력값을 다시 확인해주세요. | dialog | **보류: Toast 전환 검토 대상** |
 | HOME_001 | 409 | 홈에 표시할 펀딩이 존재합니다. | none | 에러 아님, 정상 분기 신호 |
 | PAYOUT_ACCOUNT_004 | 400 | 계좌번호 형식이 올바르지 않습니다. | inline | 폼 필드 에러 |
@@ -38,7 +38,7 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 | PRODUCT_004 | 400 | 쿠팡 상품 링크만 보낼 수 있어요. | inline | 폼 필드 에러 |
 | USER_001 | 404 | 사용자 정보를 불러올 수 없어요. | dialog | 단순 안내만, 로그아웃/재로그인 유도 없음(위 5번) |
 | USER_002 | 409 | 진행 중인 펀딩이 끝난 뒤 탈퇴할 수 있어요. | dialog | |
-| USER_003 | 503 | 현재 회원 탈퇴 가능 여부를 확인할 수 없습니다. | dialog | Sentry 리포트 추가 검토(위 6번) |
+| USER_003 | 503 | 현재 회원 탈퇴 가능 여부를 확인할 수 없습니다. | dialog | Sentry 리포트 대상(위 6번) |
 | USER_004 | 409 | 이미 온보딩을 완료한 사용자입니다. | redirect | Dialog 없이 리다이렉트 |
 | WISH_001 | 409 | 이미 위시에 담은 상품입니다. | dialog | **보류: Toast 전환 검토 대상** |
 | WISH_002 | 404 | 위시를 찾을 수 없습니다. | none | resolveWishErrorAction이 notFound로 전용 처리 |
@@ -47,7 +47,7 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 | INVALID_RESPONSE | - | 서버 응답을 처리할 수 없습니다. | dialog | 이미 Sentry 리포트 대상 |
 | AUTH_EXPIRED | - | 인증이 만료되었습니다. 다시 로그인해주세요. | dialog | reissue 실패 시 유일하게 노출되는 인증 에러 |
 | REISSUE_FAILED | - | 토큰 재발급에 실패했습니다. | none | reissueOrThrow가 즉시 AUTH_EXPIRED로 치환, UI 미도달 |
-| UNKNOWN_ERROR | - | 알 수 없는 오류가 발생했어요. | dialog | Sentry 리포트 추가 검토(위 6번) |
+| UNKNOWN_ERROR | - | 알 수 없는 오류가 발생했어요. | dialog | Sentry 리포트 대상(위 6번) |
 
 ## 근거
 
@@ -64,5 +64,5 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 
 - 앞으로 새 에러코드가 추가되면 `src/constants/errorMessages.ts`의 `ERROR_MESSAGES`에 먼저 등록한다. 없는 코드는 `DEFAULT_ERROR_MESSAGE`로 폴백한다.
 - 전역 Dialog store 구현 시 `action: "dialog"`인 코드만 구독해서 띄운다. `"inline"`은 폼 컴포넌트가 직접 `ApiError.message`를 사용하고, `"none"`은 기존 전용 로직을 그대로 둔다.
-- `queryClient.ts`의 `REPORTED_API_ERROR_CODES`에 `AUTH_005`·`UNKNOWN_ERROR`·`USER_003` 추가는 별도 작업으로 남겨둔다(위 결정 6번).
+- `queryClient.ts`의 `REPORTED_API_ERROR_CODES`에 `AUTH_005`·`UNKNOWN_ERROR`·`USER_003` 추가는 완료했다(위 결정 6번).
 - "보류: Toast 전환 검토 대상"으로 표시한 `COMMON_001`·`PRODUCT_002`·`WISH_001`은 전역 Dialog 적용 후 실제 화면에서 확인하고 전환 여부를 다시 결정한다.
