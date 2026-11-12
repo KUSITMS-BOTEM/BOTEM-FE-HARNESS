@@ -44,6 +44,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | sessionStorage/localStorage 헬퍼를 utils 밖(전용 storage 폴더 등)으로 빼면 안 되나                                     | [utils_storage_helper_exception.md](utils_storage_helper_exception.md)                 |
 | API 클라이언트를 orval 자동 생성 대신 ky 수동 작성으로 유지하면 안 되나                                                | [orval_adoption_rejected.md](orval_adoption_rejected.md)                               |
 | page.tsx 로직의 widgets Container 분리·utils 도메인 폴더·mock 위치·lib·providers 통합을 왜 한꺼번에 바꿨나          | [folder_structure_refactoring.md](folder_structure_refactoring.md)                      |
+| 에러 코드별 노출 메시지·처리 방식(Dialog/Toast/인라인)을 왜 전부 Dialog로 통일했나 / AUTH_001~003은 왜 매핑에서 빠졌나 | [global_error_message_mapping.md](global_error_message_mapping.md)                     |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 

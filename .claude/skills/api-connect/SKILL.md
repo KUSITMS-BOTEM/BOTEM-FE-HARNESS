@@ -21,6 +21,7 @@ API: {METHOD} {endpoint}                  예: GET /api/auth/kakao/login
 - **백엔드 접속 정보**: Swagger UI 주소·로그인 계정·백엔드 레포 주소는 memory(`type: reference`)에서 확인한다. 없으면 `AskUserQuestion`으로 세 가지를 한 번에 물어보고, 받은 즉시 memory에 reference 타입으로 저장한다(`MEMORY.md` 색인 갱신 포함). **이 정보는 이 레포지토리(BOTEM-FE) 안의 어떤 파일에도 저장하지 않는다** — `.env`·docs·주석 등 레포 추적 대상에 절대 쓰지 않는다.
 - 참고 서비스 파일: `src/apis/wish/wishService.ts` — ky 기반 `clientApi`(`src/apis/client.ts`) 호출 스타일만 참고. `clientApi.get/post/put/patch/delete<T>(path, body?)`가 이미 응답을 파싱해 `data`만 반환하므로(실패 시 `ApiError` throw) 서비스 함수에서 추가 `.then` 체인이 필요 없다. refreshToken 쿠키를 다루는 인증류 엔드포인트는 `postAuth`/`deleteAuth`를 쓴다(`src/apis/auth/authService.ts`, [security.md](../../rules/security.md) 참고). **타입을 서비스 파일에 인라인하는 방식은 참고하지 않는다** (아래 "타입 위치" 참고).
 - 서비스 파일: `src/apis/{domain}/{domain}Service.ts` — 기존 파일 있으면 함수 추가(Edit), 없으면 신규(Write). 도메인 폴더는 kebab-case.
+- 에러코드: `src/constants/errorMessages.ts`가 전체 에러코드(백엔드 Swagger + FE 자체 생성)의 노출 메시지·처리 방식(`dialog`/`inline`/`redirect`/`none`) 단일 소스다 (결정 배경: `docs/decisions/global_error_message_mapping.md`).
 - 훅 위치: GET → `src/hooks/queries/{domain}/use{Name}.ts`, 그 외(POST/PUT/PATCH/DELETE) → `src/hooks/mutations/{domain}/use{Name}.ts`. API 1개당 파일 1개.
 - **타입 위치(고정 규칙)**: API 요청/응답 타입은 항상 `src/types/{백엔드 리소스}/{리소스}.ts`에 `export`로 분리한다. `{domain}Service.ts`에서는 `import type`으로만 쓰고, 타입을 서비스 파일에 인라인하지 않는다.
 - MSW: `src/apis/{domain}/{domain}Service.msw.ts`의 `{domain}Handlers` 배열에 `http.{method}('*/{endpoint}', ...)` 추가(없으면 신규 생성). 새 도메인이면 `src/mocks/handlers.ts`에서 import해 합친다. 응답 바디는 2단계에서 확정한 예시 데이터를 그대로 반환한다. 여러 도메인이 공유하는 mock 데이터·헬퍼는 `src/mocks/`에 둔다.
@@ -42,6 +43,7 @@ memory에서 Swagger 주소·계정·백엔드 레포 주소를 확인한다. �
 - endpoint 경로의 일부(마지막 세그먼트 등)로 레포 전체를 grep해 해당 `@RestController` 클래스·메서드를 찾는다. 클래스 레벨 `@RequestMapping`과 메서드 레벨 매핑을 합쳐 method+path가 입력과 일치하는지 확인한다.
 - 메서드의 `@RequestBody` 파라미터 타입(request)과 반환 타입 안 페이로드 타입(response)에 해당하는 DTO 클래스 파일을 Read해 필드명·타입·필수 여부를 확정한다. `@Schema(example = ...)` 등 예시 값이 있으면 그대로 mock에 쓰고, 없으면 필드 타입에 맞는 placeholder 값을 만들어 쓰되 "추정 mock 값"임을 10단계 보고에 명시한다.
 - 레포에서 해당 endpoint(컨트롤러 메서드)를 찾지 못하면(백엔드 미구현 등) 사용자에게 직접 물어보는 방식으로 폴백한다: request body·response body(필드별 설명)·예시 데이터(mock)를 받는다.
+- 성공 응답 DTO와 함께 해당 엔드포인트의 4xx/5xx 에러 응답(코드·메시지)도 확인한다. 그중 `src/constants/errorMessages.ts`의 `ERROR_MESSAGES`에 없는 코드가 있으면 이번 연결에서 같이 추가한다(메시지는 백엔드가 준 그대로, 처리 방식은 다른 항목과 비슷한 성격을 참고해 `dialog`로 두고 확신이 없으면 `AskUserQuestion`으로 확인).
 
 ### 3단계 — 대상 컴포넌트 현재 상태 파악
 
@@ -90,6 +92,8 @@ GET → `useQuery`, 그 외 → `useMutation`. `queryFn`/`mutationFn`은 서비�
 - (컴포넌트/헬퍼 연결 파일)
 
 추정 mock 값: {있으면 필드와 추정 근거 명시, 없으면 "없음"}
+
+errorMessages.ts 업데이트: {추가한 코드와 메시지, 없으면 "없음"}
 
 검증:
 - 실행: tsc --noEmit, pnpm lint
