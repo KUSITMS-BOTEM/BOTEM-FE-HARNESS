@@ -42,6 +42,7 @@ paths:
 계층 분리와 의존성 방향은 (`app → widgets → hooks → apis → Backend`)이다.
 
 - **`app/`**: Next.js App Router 기반 파일 라우팅. URL·route configuration만 관리, UI·비즈니스 로직 작성 금지. `page.tsx`는 라우팅 진입점이며 `widgets/{domain}/{PageName}Container`를 한 줄로 렌더한다(route params 전달 포함). metadata·서버 fetch·인증·redirect만 page에 허용
+  - **`(afterLogin)` 하위에 최상위 라우트 폴더를 새로 추가할 때**(예: `app/(afterLogin)/{new}/`): `src/proxy.ts`의 `matcher`에 `/{new}/:path*`를 반드시 추가. 빠뜨리면 비로그인 사용자가 로그인 가드 없이 해당 페이지에 직접 접근 가능
 - **`widgets/`**: 백엔드 swagger 도메인 기준 폴더(kebab-case, 예: `widgets/wish/`, `widgets/recommended-product/`)로 나눠 해당 도메인 전용 컴포넌트를 둔다. 상태·핸들러·훅을 가질 수 있다.
   - **Container 네이밍**: page.tsx가 렌더하는 최상위 컴포넌트는 `{PageName}Container.tsx`(`"use client"`, 페이지 이름 기준, 페이지당 하나, 하위 컴포넌트에는 붙이지 않음). 예: `widgets/wish/WishDetailContainer.tsx`
   - **배치(A→C 전환)**: 기본은 도메인 폴더 최상단에 하위 컴포넌트와 함께 둔다(A). 파일이 대략 10개를 넘어 Container를 찾기 어려워지면 하위 UI 컴포넌트를 `widgets/{domain}/components/`로 내린다(C)
