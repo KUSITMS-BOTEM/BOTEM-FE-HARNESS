@@ -45,6 +45,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | API 클라이언트를 orval 자동 생성 대신 ky 수동 작성으로 유지하면 안 되나                                                | [orval_adoption_rejected.md](orval_adoption_rejected.md)                               |
 | page.tsx 로직의 widgets Container 분리·utils 도메인 폴더·mock 위치·lib·providers 통합을 왜 한꺼번에 바꿨나          | [folder_structure_refactoring.md](folder_structure_refactoring.md)                      |
 | 에러 코드별 노출 메시지·처리 방식(Dialog/Toast/인라인)을 왜 전부 Dialog로 통일했나 / AUTH_001~003은 왜 매핑에서 빠졌나 | [global_error_message_mapping.md](global_error_message_mapping.md)                     |
+| 롤링페이퍼 편지지를 회전이 멈춘 뒤 일정 시간이 지나면 자동으로 확대하면 안 되나 / 확대는 왜 탭할 때만 되나 | [rolling_paper_expand_on_tap_only.md](rolling_paper_expand_on_tap_only.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
