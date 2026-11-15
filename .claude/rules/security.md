@@ -31,9 +31,9 @@ paths:
   - `src/utils/authCookie.ts`는 삭제 대상 (두 토큰 다 FE가 쿠키로 set/clear하지 않음).
   - ky 인스턴스(`src/lib/client.ts`)는 `credentials: "include"`가 필수 (refreshToken 쿠키 전송용).
 - `proxy.ts`는 **isLoggedIn** 쿠키 **존재 여부만** 확인하고 서명/만료는 검증하지 않는다 — 배포 환경에서 refreshToken 쿠키가 `api.botem.site` host-only·`Path=/api/auth`로 좁게 scoped돼 프론트 미들웨어(`botem.site`)가 읽을 수 없어, 백엔드가 로그인·재발급 응답에 `Domain=.botem.site; Path=/`로 넓게 노출되는 별도 쿠키(`isLoggedIn`, 토큰 미포함)를 추가했다 (BOTEM-BE #73). accessToken은 메모리에 있어 만료/소실이 더 먼저 일어나므로 가드 기준으로 쓰면 로그인 상태가 살아있어도 즉시 랜딩으로 리다이렉트된다. 만료는 백엔드 401 응답 + reissue 흐름이 처리한다.
-- `reissue`(토큰 재발급) 실패(401) 시 백엔드는 `isLoggedIn`을 만료시키지 않는다 — refreshToken이 서버 측에서 무효화된 경우는 프론트가 401 응답으로 직접 처리해야 한다.
+- `reissue`(토큰 재발급) 실패(401) 시 백엔드는 `isLoggedIn`을 만료시키지 않는다 — refreshToken이 서버 측에서 무효화된 경우는 프론트가 401 응답으로 직접 처리해야 한다. `isLoggedIn`은 HttpOnly가 아니라 FE가 삭제할 수 있고, `AUTH_EXPIRED` Dialog 확인 시 `src/utils/auth/clearLoggedInCookie.ts`로 host-only·상위 도메인 후보를 모두 지운 뒤 `/`로 이동한다(안 지우면 proxy가 `/`→`/home`으로 되돌린다). 5xx·timeout 등 일시 장애(`REISSUE_UNAVAILABLE`)는 인증 거부가 아니므로 로그아웃하지 않는다.
 - 비로그인 상태에서는 랜딩(`/`)과 `/auth/*`(로그인 진행 중 페이지)만 접근 가능하고, `(afterLogin)/home` 등은 가드된다. `/auth/*`는 토큰 유무와 무관하게 항상 접근 가능해야 하므로 `proxy.ts`의 matcher에 넣지 않는다 — 라우트 가드를 우회하는 예외 경로를 임의로 늘리지 말 것.
-- 로그아웃 시 FE가 refreshToken 쿠키를 지울 수 없으므로 백엔드 로그아웃 API(쿠키 만료용 `Set-Cookie`)가 필요 — 아직 백엔드에 요청 전.
+- 로그아웃 시 FE가 **refreshToken**(HttpOnly) 쿠키를 지울 수 없으므로 백엔드 로그아웃 API(쿠키 만료용 `Set-Cookie`)가 필요 — 아직 백엔드에 요청 전.
 
 ## 참고
 

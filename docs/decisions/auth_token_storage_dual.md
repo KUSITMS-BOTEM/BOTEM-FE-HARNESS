@@ -38,7 +38,9 @@
 
 accessToken은 API 호출마다 쓰는 단명 토큰(60분)이고, refreshToken(7일)이 "로그인 세션을 유지하는가"를 판단하는 기준이다. `proxy.ts`가 accessToken으로 가드하면, 60분 뒤 accessToken이 메모리에서 사라지는 순간(또는 만료되는 순간) refreshToken이 멀쩡히 살아있어도 즉시 `/`로 리다이렉트해버려 "accessToken 만료 → API 401 → refreshToken으로 재발급"이라는 의도한 흐름을 타지 못한다.
 
-**결정**: `proxy.ts`는 **refreshToken 쿠키 존재 여부**로 가드한다. 서버 미들웨어는 httpOnly 쿠키도 읽을 수 있어 이 가드는 하이브리드 전환 후에도 그대로 동작한다. 쿠키 수명 자체는 백엔드가 `Set-Cookie`의 `Max-Age`로 책임지므로, FE가 임의로 max-age를 맞출 필요도 없다.
+**결정(갱신)**: 아래 원안은 refreshToken 쿠키 기준이었으나, refreshToken이 `Path=/api/auth`·host-only라 proxy가 읽을 수 없어 현재는 백엔드가 별도로 내려주는 **`isLoggedIn` 쿠키(HttpOnly 아님, 토큰 미포함)** 존재 여부로 가드한다(BOTEM-BE #73). "세션 유지 여부를 기준으로 가드한다"는 취지는 동일하다.
+
+**원안**: `proxy.ts`는 **refreshToken 쿠키 존재 여부**로 가드한다. 서버 미들웨어는 httpOnly 쿠키도 읽을 수 있어 이 가드는 하이브리드 전환 후에도 그대로 동작한다. 쿠키 수명 자체는 백엔드가 `Set-Cookie`의 `Max-Age`로 책임지므로, FE가 임의로 max-age를 맞출 필요도 없다.
 
 ## 버린 대안
 
@@ -58,7 +60,7 @@ accessToken은 API 호출마다 쓰는 단명 토큰(60분)이고, refreshToken(
 - `src/store/authStore.ts`(Zustand, 신규)가 accessToken을 메모리에 보관한다. refreshToken 값은 FE 상태에 두지 않는다(httpOnly라 어차피 못 읽음).
 - FE의 ky 인스턴스(`src/lib/client.ts`)는 `credentials: "include"`를 기본 옵션으로 설정하고, `beforeRequest`에서 accessToken을 `Authorization` 헤더로 첨부하며, 401 응답 시 재발급 후 원요청을 재시도하는 인터셉터를 둔다.
 - `authService.postKakaoLogin` 응답 바디에는 accessToken만 있다고 가정한다(실제 스키마는 배포 후 재확인). `authService.postReissue`는 body 없이 호출한다 — refreshToken은 쿠키로 자동 전송되므로 `ReissueRequest`의 body 필드도 백엔드 쪽에서 제거/옵셔널화돼야 한다.
-- `src/proxy.ts`는 **refreshToken** 쿠키 존재 여부만으로 가드하고, 서명/만료 검증을 추가하지 않는다. accessToken 존재 여부로 바꾸지 말 것.
+- `src/proxy.ts`는 (원안 refreshToken → 현재 `isLoggedIn`) 쿠키 존재 여부만으로 가드하고, 서명/만료 검증을 추가하지 않는다. accessToken 존재 여부로 바꾸지 말 것.
 - 새로고침 시 accessToken이 메모리에서 사라지므로, 앱 진입 시 선제적으로 재발급을 시도하는 부트스트랩이 필요할 수 있다(구현 세션에서 `proxy.ts`의 서버 가드와 중복되지 않게 설계).
 - 로그아웃 시 FE가 refreshToken 쿠키를 지울 수 없으므로, 백엔드에 로그아웃 API(쿠키를 만료시키는 `Set-Cookie` 응답)가 필요하다 — 아직 백엔드에 요청 전.
 - 관련 파일: `src/proxy.ts`, `src/store/authStore.ts`, `src/lib/client.ts`. (`src/utils/authCookie.ts`는 삭제 대상이라 더 이상 관련 파일 아님)

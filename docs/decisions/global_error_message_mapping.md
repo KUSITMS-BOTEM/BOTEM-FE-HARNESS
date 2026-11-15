@@ -13,7 +13,7 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 1. **전체 매핑은 `src/constants/errorMessages.ts`가 단일 소스다.** 아래 표가 그 내용의 근거 기록이다.
 2. **기본 처리 방식은 Dialog로 통일한다.** Toast·인라인이 더 적합해 보이는 코드도 지금은 Dialog로 두고, 아래 "보류 항목"에 모아 추후 직접 보고 전환한다.
 3. **notFound·정상 분기 신호 코드는 전역 Dialog 대상에서 제외한다** (`action: "none"`) — 이미 전용 로직이 있거나 에러가 아니기 때문.
-4. **AUTH_001·AUTH_002·AUTH_003·REISSUE_FAILED는 매핑 테이블에 넣을 필요가 없다는 질문에 대한 답: 넣긴 하지만 `action: "none"`.** `src/apis/client.ts`의 reissue 흐름(토큰 만료 시 자동 재시도 → 실패하면 `AUTH_EXPIRED`로 치환)에서 전부 가로채져 **UI에 절대 도달하지 않는다.** 사용자에게 실제로 보이는 건 `AUTH_EXPIRED` 하나뿐이다. 문서화 완전성을 위해 테이블에는 남겨둔다.
+4. **AUTH_001·AUTH_002·AUTH_003·REISSUE_FAILED는 매핑 테이블에 넣을 필요가 없다는 질문에 대한 답: 넣긴 하지만 `action: "none"`.** `src/apis/client.ts`의 reissue 흐름(토큰 만료 시 자동 재시도 → 실패하면 `AUTH_EXPIRED`로 치환)에서 전부 가로채져 **UI에 절대 도달하지 않는다.** 사용자에게 실제로 보이는 인증 에러는 `AUTH_EXPIRED`(인증 거부)와 `REISSUE_UNAVAILABLE`(일시 장애) 두 가지뿐이다. 문서화 완전성을 위해 테이블에는 남겨둔다.
 5. **USER_001(사용자 없음)은 단순 안내 Dialog만 띄운다.** 로그아웃 처리나 재로그인 유도 등 추가 로직은 넣지 않는다.
 6. **Sentry 리포트 대상(`queryClient.ts`의 `REPORTED_API_ERROR_CODES`)에 아래 3개를 추가한다 (구현 완료):**
    - `AUTH_005`(허용되지 않은 redirect URI) — 운영 중 발생하면 FE/BE 배포 설정 불일치 신호이므로 추가
@@ -45,7 +45,8 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 | WISH_003 | 409 | 펀딩 중인 위시는 삭제할 수 없습니다. | dialog | |
 | NETWORK_ERROR | - | 서버와 통신 중 오류가 발생했습니다. | dialog | 이미 Sentry 리포트 대상 |
 | INVALID_RESPONSE | - | 서버 응답을 처리할 수 없습니다. | dialog | 이미 Sentry 리포트 대상 |
-| AUTH_EXPIRED | - | 인증이 만료되었습니다. 다시 로그인해주세요. | dialog | reissue 실패 시 유일하게 노출되는 인증 에러 |
+| AUTH_EXPIRED | - | 인증이 만료되었습니다. 다시 로그인해주세요. | dialog | reissue가 401/403 등 인증 거부일 때. 확인 시 accessToken·isLoggedIn 쿠키 삭제 후 `/`로 이동(`queryClient.ts`) |
+| REISSUE_UNAVAILABLE | - | 일시적인 문제로 로그인 상태를 확인하지 못했어요. 잠시 후 다시 시도해주세요. | dialog | reissue가 5xx·timeout·네트워크 오류로 1회 재시도 후에도 실패할 때. 로그아웃·이동 없이 안내만 하고 accessToken 유지 |
 | REISSUE_FAILED | - | 토큰 재발급에 실패했습니다. | none | reissueOrThrow가 즉시 AUTH_EXPIRED로 치환, UI 미도달 |
 | UNKNOWN_ERROR | - | 알 수 없는 오류가 발생했어요. | dialog | Sentry 리포트 대상(위 6번) |
 
