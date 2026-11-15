@@ -13,16 +13,17 @@
 | 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                          | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀   |
 | 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                          | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                 |
 | Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함 | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md) |
-| 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                   | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                   |
+| 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                    | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                   |
 | 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                         |
 
 ## 패턴 — 구현·설계 시 참고
 
-| 주제                                                                                     | 기록                                                                   |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                          | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)   |
-| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기 | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)           |
-| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                      | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md) |
+| 주제                                                                                                           | 기록                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                                                | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)                     |
+| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기                       | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)                             |
+| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                            | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
+| 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent` | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
