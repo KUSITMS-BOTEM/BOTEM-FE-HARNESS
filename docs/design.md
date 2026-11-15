@@ -29,6 +29,12 @@ Figma의 `Placeholder` 컴포넌트(`filled: true/false` × `size: m/s` variant)
 - **hover/pressed 표현**: hover·pressed 색상을 variant별 개별 토큰으로 만들지 않는다. 기존 배경색 위에 반투명 색상 레이어를 겹쳐서 hover/pressed를 표현한다(Figma의 반투명 오버레이 레이어 구조와 동일). 토큰 개수가 기하급수적으로 늘어나는 걸 피하기 위한 결정이다.
 - **states prop 금지**: Figma 노드가 `states: Default/Hover/Pressed` 같은 variant prop으로 노출돼 있어도, 내부 레이어 구조에 반투명 오버레이(위 항목의 hover/pressed 레이어, 프로젝트에서는 `Satets` 컴포넌트)가 있다면 그 prop을 그대로 구현에 옮기지 않는다. `Satets` + `group`/`group-hover`/`group-active` CSS로 자동 처리한다(`src/components/Button.tsx` 참고). Figma의 states variant는 디자인 문서화를 위한 것이지, 실제 컴포넌트가 상태를 수동 제어해야 한다는 뜻이 아니다.
 
+## 전환·인터랙션
+
+- 사용자 동작에는 즉시 시각 피드백을 준다(pressed 오버레이, 버튼 `isPending` 로딩 표시). 요청 중 화면이 멈춘 것처럼 보이면 안 된다 — 상태별 처리는 [async_states.md](../.claude/rules/async_states.md).
+- 화면 전환은 로딩 중 레이아웃이 튀지 않게 스켈레톤으로 자리를 먼저 잡는다. 연타 방지는 [code_style.md](../.claude/rules/code_style.md) TanStack Query 절을 따른다.
+- 모션은 Figma에 정의된 것만 구현한다(임의 추가 금지). 접근성은 [accessibility.md](../.claude/rules/accessibility.md).
+
 ## 확정 필요
 
 팀에서 정해지는 대로 이 문서를 채운다. 정해지기 전까지는 구현에서 임의로 결정하지 않는다.

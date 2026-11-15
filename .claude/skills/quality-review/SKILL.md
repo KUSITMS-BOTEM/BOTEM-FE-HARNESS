@@ -42,6 +42,7 @@ git diff <base>...HEAD --stat
 - `git diff <base>...HEAD` 전체 diff
 - 집중 포인트 목록 — **최우선 검사 대상**
 - 검사 범위: 로직 버그, 타입 안전성, 불필요한 복잡도, 테스트 커버리지 공백, 성능 위험
+- 평가 기준 대응(해당 변경이 있을 때만): 접근성(시맨틱 태그·`aria-label`·`alt`·키보드 조작, [accessibility.md](../../rules/accessibility.md)), 비동기 로딩/에러/빈 상태 누락([async_states.md](../../rules/async_states.md)), 근거 없는 `memo` 남발·지연 로딩 누락([performance.md](../../rules/performance.md))
 - 금지: 파일 수정, 빌드·테스트·lint 실행
 
 에이전트에게 각 지적사항에 대해 파일 경로·줄번호·내용 한 줄·이유·위험도(높음/중간/낮음)를 반환하도록 요청한다.

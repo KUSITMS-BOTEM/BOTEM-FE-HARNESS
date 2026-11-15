@@ -43,14 +43,17 @@
 
 - 단순 질문 · 설명 요청 → 아래 **상황별 확인** 목록의 파일을 읽지 말 것. 단, 이 프로젝트의 도메인·사양에 대한 질문이면 BOTEM-PLAN 레포의 `PL/docs`를 확인한다 (탐색 규칙: 환경변수 `BOTEM_PLAN_DIR` → 없으면 `../BOTEM-PLAN`(이 레포 루트 기준) → `git -C <dir> remote get-url origin`이 `KUSITMS-BOTEM/BOTEM-PLAN`을 가리킬 때만 유효. 둘 다 못 찾으면 로컬 클론이 필요하다고 안내 후 중단).
 - 코드 작성 · 수정 작업 → 해당하는 항목만 Read로 읽고 시작.
-- `.claude/rules/`의 룰은 매칭 파일을 **읽을 때** 자동 주입된다. 따라서 **새 파일을 처음 만들 때는** 주입이 늦으므로 [code_style.md](.claude/rules/code_style.md)를 먼저 직접 Read할 것.
+- `.claude/rules/`의 룰은 매칭 파일을 **읽을 때** 자동 주입된다. 따라서 **새 파일을 처음 만들 때는** 주입이 늦으므로 [code_style.md](.claude/rules/code_style.md)를 먼저 직접 Read할 것. 새 UI 컴포넌트는 [accessibility.md](.claude/rules/accessibility.md), 비동기 화면은 [async_states.md](.claude/rules/async_states.md)도 같은 이유로 직접 Read.
 
 ## 상황별 확인
 
 - 새 기능 설계 · 도메인 판단 시 → BOTEM-PLAN의 `PL/docs` 해당 문서 (탐색 규칙은 위 「읽기 규칙」 참고)
 - 기술 선택·구조 결정의 근거가 필요할 때 → [docs/decisions/README.md](docs/decisions/README.md)의 「결정」 표를 훑고, 걸리는 항목의 파일만 읽을 것
 - 페이지 작업 시 → BOTEM-PLAN의 `PL/docs` 해당 페이지 사양 (탐색 규칙은 위 「읽기 규칙」 참고)
-- 새 컴포넌트/UI 작성 시 → [docs/design.md](docs/design.md)
+- 새 컴포넌트/UI 작성 시 → [docs/design.md](docs/design.md), [accessibility.md](.claude/rules/accessibility.md)
+- 서버 데이터를 보여주는 화면·API 연동 시 → [async_states.md](.claude/rules/async_states.md) (로딩·에러·빈 상태)
+- 성능 최적화 작업 시 → [performance.md](.claude/rules/performance.md)
+- 큐시즘 평가 기준(UI/UX 30·코드 품질 25·API 15·협업 15·성능 15) 확인 시 → [docs/evaluation_criteria.md](docs/evaluation_criteria.md)
 - 새로운/불확실한 라이브러리 API 사용 시 → context7 MCP
 - 디버깅·이상 증상 발견 시 → [docs/learnings/README.md](docs/learnings/README.md)의 「증상」 표를 먼저 훑고, 걸리는 항목의 파일만 읽을 것
 - 구현 패턴 참고가 필요할 때 → [docs/learnings/README.md](docs/learnings/README.md)의 「패턴」 표
@@ -62,6 +65,7 @@
 - 새로 알게 된 패턴 · 주의점 · 재현하기 까다로웠던 오류 기록 → [docs/learnings/](docs/learnings/) (`/learnings`). 파일 추가 시 같은 폴더 `README.md` 색인에 반드시 한 줄 추가
 - 성능 최적화·트러블슈팅을 해결했을 때 → [docs/troubleShootings/](docs/troubleShootings/)에 `문제 상황 → 과정 → 해결 → 개선 결과(전후 수치 + 측정 도구)` 순으로 한 건당 파일 하나(snake_case `.md`)를 작성한다(양식은 같은 폴더 `README.md`). 프로젝트 종료 후 회고용이다. 파일 추가 시 같은 폴더 `README.md` 색인에 반드시 한 줄 추가. 수치를 측정하지 않았다면 지어내지 말고 `미측정`으로 적고 측정 방법을 남긴다
 - 되돌리기 어렵거나 다시 논쟁날 결정 기록 → [docs/decisions/](docs/decisions/). 기록 대상 기준과 색인 규칙은 같은 폴더 `README.md` 참고
+- `.claude/skills/`·`.claude/rules/`·`.claude/hooks/`에 파일을 추가·변경하면 같은 폴더 `README.md`에 그 파일이 무슨 내용이고 어떤 상황에 어떤 동작을 하는지 반드시 한 줄 이상 적는다
 - 작업 중 임시 메모 (작업 종료 후 삭제 — 비어있는 게 정상 상태) → [.dev/scratchpad/](.dev/scratchpad/)
 - `.dev/` 하위는 전부 git 미추적 로컬 전용 (세션 로그 · 스크래치패드)
 

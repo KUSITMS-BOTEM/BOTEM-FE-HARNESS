@@ -73,7 +73,7 @@ GET → `useQuery`, 그 외 → `useMutation`. `queryFn`/`mutationFn`은 서비�
   - 분기·변환 로직(부호→방향, 배열 재구성 등)이 있으면 `utils/{domain}/`의 순수 함수로 분리 ([code_style.md](../../rules/code_style.md) 함수 길이·역할 분리 기준).
 - **예외**: API 응답 구조와 컴포넌트 props 구조가 근본적으로 안 맞으면(배열 형태 자체가 다름, 필드 의미가 다름 등) leaf 컴포넌트의 props 이름·타입 변경이 나을 수 있다 — 바꾸기 전에 `AskUserQuestion`으로 확인한다.
 - **응답에 없는 필드를 컴포넌트가 요구하는 경우**: 값을 임의로 지어내지 않는다. `AskUserQuestion`으로 처리 방법을 확인한다 (예: 클라이언트 로컬 저장, prop optional화, 이번 연결 범위에서 제외 등 선택지 제시).
-- 로딩 상태: 쿼리 데이터가 `undefined`인 동안은 `if (!data) return null` 정도로 단순 처리한다. 스켈레톤 등 별도 로딩 UI가 필요하면 먼저 확인한다.
+- 비동기 상태: [async_states.md](../../rules/async_states.md)에 따라 로딩·에러·빈 상태를 모두 다룬다. 스켈레톤이 아직 없으면 `return null`로 두지 말고 `/skeleton` 적용 여부를 사용자에게 확인하고, 에러(재시도 포함)·빈 상태 UI가 없으면 10단계 보고에 "미처리"로 명시한다.
 
 ### 9단계 — 가벼운 자기 검증
 

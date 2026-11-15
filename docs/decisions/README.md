@@ -12,6 +12,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 - 라이브러리를 도입하거나 기존 선택을 교체할 때
 - 기존 규칙의 예외를 허용할 때
 - 트레이드오프가 있어 나중에 다시 논쟁날 가능성이 높을 때
+- 큐시즘 평가가 「기술 스택·상태 관리·폴더 구조 선택의 타당한 근거」를 본다([evaluation_criteria.md](../evaluation_criteria.md)). 논쟁 소지가 있는 선택은 근거를 여기에 남긴다
 
 ## 기록하지 않는 것
 
@@ -26,14 +27,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 
 | 다시 나올 질문                                                                                                          | 기록                                                                                   |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 리뷰 스킬(`/test`·`/security-review`·`/quality-review`) 자동 실행을 GitHub Actions로 옮기면 안 되나                     | [review_skill_automation.md](review_skill_automation.md)                               |
-| 시드풀 필터·선택 블록을 URL 대신 Zustand로 / 포지셔닝 선택 블록은 왜 URL에 없나                                         | [seed_pool_state_url_vs_zustand.md](seed_pool_state_url_vs_zustand.md)                 |
-| 시드풀 블록 배치를 백엔드 좌표나 고정 프리셋으로 하면 안 되나 / 그리디 패킹 말고 다른 방식은                            | [seed_pool_layout_algorithm.md](seed_pool_layout_algorithm.md)                         |
-| 사업부 뷰를 다중 선택으로 / 배치 y가중치(2.5)를 다르게 하면 안 되나                                                     | [seed_pool_business_view.md](seed_pool_business_view.md)                               |
-| 사업부 하위 품목 필터를 유지하면 안 되나                                                                                | [seed_pool_business_view_no_item_filter.md](seed_pool_business_view_no_item_filter.md) |
-| 접근성(키보드·스크린리더)을 지금 구현 범위에 넣지 않아도 되나                                                           | [mvp_accessibility_scope.md](mvp_accessibility_scope.md)                               |
 | 인증 토큰을 localStorage/sessionStorage 대신 쿠키로, httpOnly 대신 non-httpOnly 평문으로 / Next 서버가 BFF로 토큰을 전부 커스터디하면 안 되나 | [auth_token_storage_dual.md](auth_token_storage_dual.md)                               |
-| vercel.json CSP connect-src를 지금 백엔드 origin으로 좁히면 안 되나                                                     | [vercel_csp_connect_src_deferred.md](vercel_csp_connect_src_deferred.md)               |
 | 하네스를 submodule+symlink 말고 더 단순한 방식(복사 스크립트 등)으로 공유하면 안 되나                                   | [harness_submodule_symlink.md](harness_submodule_symlink.md)                           |
 | 디자인 토큰을 Tailwind v3 config(sd-tailwindcss-transformer) 방식으로 바꾸면 안 되나                                    | [design_token_sync_pipeline.md](design_token_sync_pipeline.md)                         |
 | Storybook 디자인 리뷰 공유를 Notion 수동 업데이트나 PR 알림으로, URL을 branch-name 오버라이드로 완전히 고정하면 안 되나 | [design_review_discord_notify.md](design_review_discord_notify.md)                     |

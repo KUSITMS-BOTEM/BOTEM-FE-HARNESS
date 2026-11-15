@@ -1,0 +1,36 @@
+---
+description: 접근성 규칙 (평가 항목 — 시맨틱 마크업·키보드 내비게이션·대체 텍스트)
+paths:
+  - "src/components/**/*.tsx"
+  - "src/widgets/**/*.tsx"
+  - "src/app/**/*.tsx"
+---
+
+# Accessibility
+
+큐시즘 평가 「UI/UX 30%」에 접근성이 명시돼 있다. 새 UI를 만들 때 아래를 기본으로 지킨다.
+
+## 시맨틱 마크업
+
+- 클릭 가능한 요소는 `<button>`(동작) / `<a>`·`next/link`(이동)로 만든다. `div`·`span`에 `onClick`만 달지 않는다.
+- 페이지당 `<h1>` 하나, 제목 레벨을 건너뛰지 않는다. 영역은 `main`/`nav`/`header`/`section` 등 의미 있는 태그로 나눈다.
+- 목록은 `ul/ol > li`. 장식용 구분선·배경은 `aria-hidden`.
+
+## 대체 텍스트·레이블
+
+- 텍스트 없는 버튼(아이콘 버튼)은 `aria-label` 필수. 기존 `IconButton`은 `aria-label`이 필수 prop이므로 새로 만들지 말고 재사용한다.
+- 의미 있는 이미지는 내용을 설명하는 `alt`, 장식 이미지는 `alt=""`. `alt` 누락 금지.
+- 폼 필드는 `label`과 연결하고(`htmlFor`/`id` 또는 감싸기), 에러·도움말 문구는 `aria-describedby`로 연결한다. placeholder를 label 대용으로 쓰지 않는다.
+
+## 키보드 내비게이션
+
+- 모든 상호작용 요소를 Tab으로 도달·Enter/Space로 조작할 수 있어야 한다. `tabIndex`는 `0`/`-1`만 쓴다(양수 금지).
+- 포커스 표시를 지우지 않는다(`outline-none` 단독 사용 금지 — 대체 `focus-visible:` 스타일을 함께 준다).
+- Dialog·BottomSheet 같은 오버레이는 열릴 때 포커스를 안으로 옮기고, Esc로 닫히며, 닫힌 뒤 트리거로 포커스를 돌려준다. 기존 `Dialog`·`BottomSheet`(`<dialog>` 기반)를 재사용하고 새로 만들지 않는다.
+- 커스텀 위젯(Combobox·휠 선택 등)은 마우스·터치 경로만 만들지 말고 키보드 경로도 같이 구현한다.
+
+## 검증
+
+- 작업 후 Tab만으로 핵심 동작이 끝까지 되는지 한 번 확인한다.
+- Lighthouse 접근성 점수는 `lighthouserc.json`에서 0.9 이상을 기준으로 둔다. 점수가 내려가면 원인 항목을 고친다.
+- 접근성 범위를 의도적으로 제외해야 하면 임의로 넘기지 말고 사용자에게 확인하고 [decisions/](../../docs/decisions/README.md)에 기록한다.
