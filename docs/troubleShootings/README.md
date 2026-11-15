@@ -12,6 +12,7 @@
 | [wish_add_double_submit.md](wish_add_double_submit.md) | 트러블슈팅 | isPending 비활성화로도 새던 담기 버튼 연타 중복 요청을 ref 동기 잠금으로 차단 |
 | [funding_cta_keyboard_hide.md](funding_cta_keyboard_hide.md) | 트러블슈팅 | 모바일 키보드 위에 뜨던 펀딩 정보 하단 CTA를 텍스트 필드 focus·blur로 숨김 |
 | [rolling_paper_card_click_area.md](rolling_paper_card_click_area.md) | 트러블슈팅 | 겹쳐 쌓인 투명 래퍼가 클릭을 가로채 편지지 왼쪽 띠만 눌리던 것을 pointer-events로 해결 |
+| [token_reissue_failure_handling.md](token_reissue_failure_handling.md) | 트러블슈팅 | 토큰 재발급 실패 시 약 7초 지연·이동 없음·일시 장애의 로그아웃 오인을 재시도 제외, 장애 구분, isLoggedIn 삭제로 해결 |
 
 ## 새 기록 추가
 
