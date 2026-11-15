@@ -83,6 +83,13 @@ paths:
 - 정적 이미지 파일(`.png`, `.jpg` 등)을 렌더링할 때는 `<img>`가 아니라 `next/image`의 `<Image>`를 쓴다.
   - 이유: `import logo from "@/assets/.../x.png"`로 정적 import하면 Next 환경(Storybook의 `@storybook/nextjs-vite` 포함)에서 문자열이 아니라 `{ src, width, height }` 객체를 반환한다. `<img src={logo}>`처럼 그대로 넣으면 `src`가 `[object Object]`가 되어 이미지가 깨진다. `<Image src={logo}>`는 이 객체 형태를 그대로 받아 처리하도록 설계돼 있어 문제가 없다.
 
+## XSS 방지 (사용자 입력)
+
+- React의 `{value}` 렌더링은 자동 이스케이프되므로 입력값을 그대로 렌더한다. 입력 시점에 문자열을 살균·치환하지 않는다(`&`·`<` 변형과 이중 인코딩 발생).
+- `dangerouslySetInnerHTML`·`innerHTML`은 쓰지 않는다. HTML 렌더링이 꼭 필요하면 DOMPurify(3.4.13 이상)로 살균한 값만 넣고 사전에 사용자와 상의한다.
+- 사용자가 입력했거나 서버에서 받은 URL을 `href`·`src`·`window.open`·`router.push`에 넣을 때는 `utils/isValidUrl`(http/https만 허용)로 먼저 검증한다. `javascript:`·`data:` 스킴은 HTML 살균 라이브러리로 막을 수 없다.
+- 새 입력 컴포넌트를 만들 때 위 항목을 점검한다.
+
 ## 일반
 
 - 들여쓰기·세미콜론·따옴표는 ESLint / Prettier 설정을 따른다 (수동 결정 금지).

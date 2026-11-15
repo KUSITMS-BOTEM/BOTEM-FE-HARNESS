@@ -13,6 +13,7 @@
 | [funding_cta_keyboard_hide.md](funding_cta_keyboard_hide.md) | 트러블슈팅 | 모바일 키보드 위에 뜨던 펀딩 정보 하단 CTA를 텍스트 필드 focus·blur로 숨김 |
 | [rolling_paper_card_click_area.md](rolling_paper_card_click_area.md) | 트러블슈팅 | 겹쳐 쌓인 투명 래퍼가 클릭을 가로채 편지지 왼쪽 띠만 눌리던 것을 pointer-events로 해결 |
 | [token_reissue_failure_handling.md](token_reissue_failure_handling.md) | 트러블슈팅 | 토큰 재발급 실패 시 약 7초 지연·이동 없음·일시 장애의 로그아웃 오인을 재시도 제외, 장애 구분, isLoggedIn 삭제로 해결 |
+| [user_input_xss_url_guard.md](user_input_xss_url_guard.md) | 트러블슈팅 | 입력 컴포넌트 XSS 점검 결과 DOMPurify 대신 서버 productUrl의 window.open에 기존 isValidUrl 검증을 적용 |
 
 ## 새 기록 추가
 
