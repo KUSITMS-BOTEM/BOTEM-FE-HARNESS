@@ -6,15 +6,17 @@
 
 ## 증상 — 다시 마주칠 수 있는 문제
 
-| 증상                                                                                                                    | 기록                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                  | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                 |
-| 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                       | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당  |
-| 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                          | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀   |
-| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                          | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                 |
-| Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함 | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md) |
-| 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                    | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                   |
-| 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                         |
+| 증상                                                                                                                    | 기록                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                  | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                       |
+| 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                       | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당        |
+| 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                          | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀         |
+| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                          | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                       |
+| Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함 | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md)       |
+| 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                    | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                         |
+| 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                               |
+| 홈 캐러셀 첫 카드의 무한 루프 모션이 처음 진입할 때만 멈춰 있고, 탭하거나 다음 카드로 넘긴 뒤에는 돈다                  | [animate_presence_initial_false_blocks_child_loops.md](animate_presence_initial_false_blocks_child_loops.md) |
+| 하단 고정 버튼(BottomCTA)·시트를 motion으로 감싸 등장 모션을 주면 화면 하단이 아닌 엉뚱한 위치에 붙는다                 | [fixed_element_inside_transform_ancestor.md](fixed_element_inside_transform_ancestor.md)                     |
 
 ## 패턴 — 구현·설계 시 참고
 
@@ -25,6 +27,7 @@
 | 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                                                                         | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
 | 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent`                                              | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
 | 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기 | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
+| 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                   | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
