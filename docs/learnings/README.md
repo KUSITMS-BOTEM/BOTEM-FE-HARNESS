@@ -18,12 +18,13 @@
 
 ## 패턴 — 구현·설계 시 참고
 
-| 주제                                                                                                           | 기록                                                                                     |
-| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                                                | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)                     |
-| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기                       | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)                             |
-| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                            | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
-| 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent` | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
+| 주제                                                                                                                                                        | 기록                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                                                                                             | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)                     |
+| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기                                                                    | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)                             |
+| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                                                                         | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
+| 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent`                                              | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
+| 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기 | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
