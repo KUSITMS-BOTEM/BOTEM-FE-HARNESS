@@ -17,6 +17,7 @@
 | 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                               |
 | 홈 캐러셀 첫 카드의 무한 루프 모션이 처음 진입할 때만 멈춰 있고, 탭하거나 다음 카드로 넘긴 뒤에는 돈다                  | [animate_presence_initial_false_blocks_child_loops.md](animate_presence_initial_false_blocks_child_loops.md) |
 | 하단 고정 버튼(BottomCTA)·시트를 motion으로 감싸 등장 모션을 주면 화면 하단이 아닌 엉뚱한 위치에 붙는다                 | [fixed_element_inside_transform_ancestor.md](fixed_element_inside_transform_ancestor.md)                     |
+| 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                       | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
 
 ## 패턴 — 구현·설계 시 참고
 
