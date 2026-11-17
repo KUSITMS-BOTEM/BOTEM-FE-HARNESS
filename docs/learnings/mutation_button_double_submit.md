@@ -3,6 +3,7 @@
 > 작성일: 2026-11-11
 > 브랜치: `feat/72-add-wish-redirect-to-detail`
 > 결론: **버튼 비활성화는 UI일 뿐이다. 중복 방지는 클릭 핸들러의 동기 ref 잠금으로 건다**
+> 2026-11-17: 현업 피드백으로 프로젝트 규칙은 optimistic `disabled` + `isPending` 2중 방어로 교체됐다([tanstack_query.md](../../.claude/rules/tanstack_query.md)). 아래 증상 기록은 보존하며, 새 방식에서도 재현되는지는 [todos/existing_code_migration.md](../todos/existing_code_migration.md)에서 확인한다.
 
 ## 증상 / 문제
 

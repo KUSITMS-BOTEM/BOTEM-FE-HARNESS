@@ -52,6 +52,7 @@
 - 페이지 작업 시 → BOTEM-PLAN의 `PL/docs` 해당 페이지 사양 (탐색 규칙은 위 「읽기 규칙」 참고)
 - 새 컴포넌트/UI 작성 시 → [docs/design.md](docs/design.md), [accessibility.md](.claude/rules/accessibility.md)
 - 서버 데이터를 보여주는 화면·API 연동 시 → [async_states.md](.claude/rules/async_states.md) (로딩·에러·빈 상태)
+- 서버 데이터 조회·변경 훅 작성 시 (쿼리 키·mutation 후 반영·중복 클릭) → [tanstack_query.md](.claude/rules/tanstack_query.md)
 - 성능 최적화 작업 시 → [performance.md](.claude/rules/performance.md)
 - 큐시즘 평가 기준(UI/UX 30·코드 품질 25·API 15·협업 15·성능 15) 확인 시 → [docs/evaluation_criteria.md](docs/evaluation_criteria.md)
 - 새로운/불확실한 라이브러리 API 사용 시 → context7 MCP

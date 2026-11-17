@@ -60,7 +60,7 @@ memory에서 Swagger 주소·계정·백엔드 레포 주소를 확인한다. �
 
 ### 6단계 — 훅 작성
 
-GET → `useQuery`, 그 외 → `useMutation`. `queryFn`/`mutationFn`은 서비스 함수를 직접 참조한다.
+GET → `useQuery`, 그 외 → `useMutation`. `queryFn`/`mutationFn`은 서비스 함수를 직접 참조한다. 새 훅 파일은 규칙 자동 주입이 늦으므로 [tanstack_query.md](../../rules/tanstack_query.md)를 먼저 Read해 쿼리 키 설계와 mutation 이후 반영 방식(2단계 response가 `OK`뿐이면 `invalidateQueries`, 반영된 값이 오면 `setQueryData`)을 따른다.
 
 ### 7단계 — MSW mock 추가
 

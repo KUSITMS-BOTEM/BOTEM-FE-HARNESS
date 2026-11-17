@@ -65,10 +65,7 @@ paths:
 
 ## TanStack Query
 
-- `queryFn`/`mutationFn`은 `apis` service 함수를 직접 참조한다 (예: `mutationFn: authService.postLogin`). 훅 내부에서 ky를 직접 호출하지 않는다.
-- 훅은 API(엔드포인트) 단위로 1파일 1훅. `src/hooks/queries/{도메인}/use{Name}.ts`, `src/hooks/mutations/{도메인}/use{Name}.ts`에 위치한다.
-- `QueryClient`는 `src/lib/queryClient.ts`에서 생성한다. 전역 에러 처리는 `QueryCache`/`MutationCache`의 `onError`에서 처리하고, 화면별 예외가 필요하면 `meta: { skipGlobalError: true }` + 훅 자체 `onError`로 우회한다.
-- **버튼 클릭으로 요청(mutation)을 보낼 때는 `useRef` 동기 잠금을 건다.** `isPending`/`disabled`만으로는 렌더 반영 전 연타와 성공 직후 화면 이동 전 재클릭을 못 막는다. 핸들러에서 `if (lockRef.current) return; lockRef.current = true;`로 잠그고 `mutate(body, { onError: () => (lockRef.current = false) })`로 실패 때만 푼다(성공하면 이동·언마운트까지 유지). `isPending`은 버튼 로딩 표시용으로만 쓴다. 예: `widgets/recommended-product/RecommendedProductDetailContainer.tsx`. 근거는 [learnings/mutation_button_double_submit.md](../../docs/learnings/mutation_button_double_submit.md). 공통화 검토는 [todos/double_click_prevention.md](../../docs/todos/double_click_prevention.md)
+서비스 연결 구조, 쿼리 키 설계, mutation 이후 캐시 반영, 중복 클릭 방지는 [tanstack_query.md](tanstack_query.md)가 원본이다.
 
 ## 컴포넌트 재사용
 

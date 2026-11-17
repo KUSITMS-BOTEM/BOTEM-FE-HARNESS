@@ -1,5 +1,7 @@
 # 버튼 더블클릭 중복 제출 방지 — 공통화 검토
 
+> 2026-11-17 갱신: 규칙이 `useRef` 동기 잠금에서 **optimistic `disabled` + `isPending`** 2중 방어로 바뀌었다([tanstack_query.md](../../.claude/rules/tanstack_query.md)). 아래 `useRef` 전제는 이전 규칙 기준이며, 기존 코드 전환은 [existing_code_migration.md](existing_code_migration.md)에서 다룬다.
+
 ## 배경
 
 `/wish/request` 페이지에서 CodeRabbit 리뷰(PR #68)로 중복 제출 문제가 지적됐다. `useMutation`의 `isPending`은 비동기로 갱신돼 빠른 더블클릭 시 버튼이 비활성화되기 전에 요청이 두 번 나갈 수 있다. 이 페이지는 `useRef` 잠금(`isSubmitting`)으로 임시 해결했다.
