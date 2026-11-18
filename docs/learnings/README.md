@@ -30,6 +30,7 @@
 | 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent`                                              | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
 | 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기 | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
 | 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                   | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
+| 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md) |
 
 ## 보관 — 이 프로젝트에 해당 없음
 

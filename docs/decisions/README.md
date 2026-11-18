@@ -43,6 +43,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 보태기 완료 페이지를 Figma 12.2초 모션 그대로(반복 재생·문구 팝·컨페티 뒤집힘) 구현하면 안 되나 / 노란 컨페티는 왜 토큰이 아닌가 | [funding_complete_motion_scope.md](funding_complete_motion_scope.md) |
 | 비회원 `/share/[fundingId]`와 개설자·서프라이즈 상세가 거의 같은데, 경로를 케이스마다 만들까 / 전부 `/share`에서 분기하면 안 되나 | [funding_detail_route_split.md](funding_detail_route_split.md) |
 | 서프라이즈 대상자 잠금을 localStorage 힌트로 비로그인까지 확장하면 안 되나 / 비로그인 대상자는 왜 못 막나 | [surprise_recipient_lock_logged_in_only.md](surprise_recipient_lock_logged_in_only.md) |
+| 선물 인증 배너 카드형/고정형을 배너 컴포넌트에서 정하거나 localStorage에 기록하면 안 되나 / 인증 완료 후 목록을 바로 다시 받으면 안 되나 | [gift_verification_banner_session_and_refetch.md](gift_verification_banner_session_and_refetch.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
