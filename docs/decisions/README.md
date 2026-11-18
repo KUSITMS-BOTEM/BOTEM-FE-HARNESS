@@ -41,6 +41,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 에러 코드별 노출 메시지·처리 방식(Dialog/Toast/인라인)을 왜 전부 Dialog로 통일했나 / AUTH_001~003은 왜 매핑에서 빠졌나 | [global_error_message_mapping.md](global_error_message_mapping.md)                     |
 | 롤링페이퍼 편지지를 회전이 멈춘 뒤 일정 시간이 지나면 자동으로 확대하면 안 되나 / 확대는 왜 탭할 때만 되나 | [rolling_paper_expand_on_tap_only.md](rolling_paper_expand_on_tap_only.md) |
 | 보태기 완료 페이지를 Figma 12.2초 모션 그대로(반복 재생·문구 팝·컨페티 뒤집힘) 구현하면 안 되나 / 노란 컨페티는 왜 토큰이 아닌가 | [funding_complete_motion_scope.md](funding_complete_motion_scope.md) |
+| 비회원 `/share/[fundingId]`와 개설자·서프라이즈 상세가 거의 같은데, 경로를 케이스마다 만들까 / 전부 `/share`에서 분기하면 안 되나 | [funding_detail_route_split.md](funding_detail_route_split.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
