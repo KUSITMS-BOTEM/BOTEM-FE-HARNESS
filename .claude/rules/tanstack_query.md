@@ -33,6 +33,21 @@ paths:
 | `OK`만 오고 변경된 값이 없다 | `invalidateQueries`로 다시 조회 |
 | 요청이 반영된 값이 응답에 온다 | `setQueryData`로 캐시에 바로 쓴다 |
 
+### 등록·삭제는 연관 캐시를 함께 반영한다
+
+등록(POST)과 삭제(DELETE)는 대상 리소스의 목록·상세뿐 아니라 **그 리소스를 참조해 보여주는 다른 도메인의 캐시**도 바꾼다. mutation을 만들 때 "이 변경을 화면 어디에서 보여주는가"를 먼저 나열하고, 아래 기준으로 처리한다.
+
+| 대상 | 등록 (POST) | 삭제 (DELETE) |
+| ---- | ----------- | ------------- |
+| 같은 도메인 목록 (`["wishes"]`, 홈 목록 등) | `invalidateQueries` (목록 키만, `exact`) | `invalidateQueries` (등록과 같은 키 집합) |
+| 같은 도메인 상세 (`["wishes", id]`) | 응답에 값이 오면 `setQueryData`로 프리필 | 지우지 않는다 — 아직 마운트된 상세가 삭제된 항목을 재조회해 에러가 난다. 페이지를 떠나면 `gcTime`으로 정리된다 |
+| 다른 도메인이 참조하는 목록·상세 (예: 위시 ↔ 추천 상품의 `wishId`) | `invalidateQueries` (도메인 접두사 전체) | `invalidateQueries` (등록 때와 같은 키를 그대로) |
+
+- **삭제는 등록의 거울이다**: 등록 mutation이 무효화하는 키를 삭제 mutation도 똑같이 무효화한다. 등록에 쓴 키 헬퍼를 그대로 import해 한쪽만 빠지지 않게 한다.
+- 무효화는 `onSuccess`에서 이동(`router.replace`/`push`)보다 먼저 호출한다. 이동한 화면이 삭제 전 값을 캐시에서 읽지 않는다.
+- 삭제 응답엔 값이 없어 `setQueryData` 대상이 아니다. 목록에서 항목을 바로 빼 보이고 싶을 때만 `setQueryData`(또는 optimistic update)를 쓰고, 그래도 마지막엔 `invalidateQueries`로 서버 값과 맞춘다.
+- 사례: [useAddWishMutation](../../src/hooks/mutations/wish/useAddWishMutation.ts) / [useDeleteWishMutation](../../src/hooks/mutations/wish/useDeleteWishMutation.ts).
+
 ## 중복 클릭 방지
 
 클릭으로 요청을 보내는 버튼은 두 겹으로 막는다.
