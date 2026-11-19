@@ -47,5 +47,5 @@ useEffect(() => {
 
 - 판단 기준: 알릴 시점이 **하나의 사용자 이벤트**면 핸들러에서 호출한다. **여러 비동기 출처가 겹쳐** 정해지면 파생 상태 + effect를 쓴다.
 - effect 안에서 부르는 부모 콜백은 `useEffectEvent`로 감싸고 deps에 넣지 않는다.
-- 예시: `src/widgets/home/PendingContributionBottomSheet.tsx`
-- 검증 테스트: `__tests__/PendingContributionBottomSheet.test.tsx`의 "onAllConfirmed가 새 함수로 바뀌어 다시 렌더돼도 한 번만 호출한다"
+- 예시: `src/widgets/home/PendingContributionBottomSheet.tsx` (입금 확인 시트를 `DepositConfirmSheet`로 통합하면서 삭제됨. 코드는 git 기록에서 확인)
+- 검증 테스트: `__tests__/PendingContributionBottomSheet.test.tsx`의 "onAllConfirmed가 새 함수로 바뀌어 다시 렌더돼도 한 번만 호출한다" (같이 삭제됨)

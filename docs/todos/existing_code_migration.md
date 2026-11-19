@@ -12,7 +12,6 @@
 - `src/widgets/user/NameEditContainer.tsx` (`isSavingRef`)
 - `src/widgets/user/BirthdayEditContainer.tsx` (`isSavingRef`)
 - `src/widgets/funding/FundingTransferGuideSheet.tsx` (`completeLockRef`)
-- `src/widgets/home/PendingContributionBottomSheet.tsx` (`lockRef`)
 - `src/widgets/recommended-product/RecommendedProductDetailContainer.tsx` (기존 규칙의 예시 구현)
 - 연출 없는 경로의 연타 잠금: [learnings/prefetch_before_navigation_no_loading.md](../learnings/prefetch_before_navigation_no_loading.md) 해당 화면
 
