@@ -22,33 +22,33 @@ Swagger OpenAPI 스펙(`https://api.botem.site/v3/api-docs`)을 직접 받아 �
 
 ## 전체 매핑 표
 
-| 코드 | HTTP | Swagger/FE 메시지 | 처리(`action`) | 비고 |
-| --- | --- | --- | --- | --- |
-| AUTH_001 | 401 | *(미문서화, 추정)* | none | client.ts reissue 흐름에서 가로채짐, UI 미도달 |
-| AUTH_002 | 401 | 유효하지 않은 토큰입니다. | none | 위와 동일 |
-| AUTH_003 | 401 | 만료된 토큰입니다. | none | 위와 동일 |
-| AUTH_004 | - | 카카오 로그인에 실패했어요. 다시 시도해주세요. | dialog | |
-| AUTH_005 | - | 로그인 중 문제가 발생했어요. | dialog | Sentry 리포트 대상(위 6번) |
-| COMMON_001 | 400 | 입력값을 다시 확인해주세요. | dialog | **보류: Toast 전환 검토 대상** |
-| HOME_001 | 409 | 홈에 표시할 펀딩이 존재합니다. | none | 에러 아님, 정상 분기 신호 |
-| PAYOUT_ACCOUNT_004 | 400 | 계좌번호 형식이 올바르지 않습니다. | inline | 폼 필드 에러 |
-| PRODUCT_001 | 404 | 추천 상품을 찾을 수 없습니다. | none | resolveRecommendedProductErrorAction이 notFound로 전용 처리 |
-| PRODUCT_002 | 409 | 판매가 종료된 상품입니다. | dialog | **보류: Toast 전환 검토 대상** |
-| PRODUCT_003 | 400 | https://로 시작하는 링크를 붙여넣어 주세요. | inline | 폼 필드 에러 |
-| PRODUCT_004 | 400 | 쿠팡 상품 링크만 보낼 수 있어요. | inline | 폼 필드 에러 |
-| USER_001 | 404 | 사용자 정보를 불러올 수 없어요. | dialog | 단순 안내만, 로그아웃/재로그인 유도 없음(위 5번) |
-| USER_002 | 409 | 진행 중인 펀딩이 끝난 뒤 탈퇴할 수 있어요. | dialog | |
-| USER_003 | 503 | 현재 회원 탈퇴 가능 여부를 확인할 수 없습니다. | dialog | Sentry 리포트 대상(위 6번) |
-| USER_004 | 409 | 이미 온보딩을 완료한 사용자입니다. | redirect | Dialog 없이 리다이렉트 |
-| WISH_001 | 409 | 이미 위시에 담은 상품입니다. | dialog | **보류: Toast 전환 검토 대상** |
-| WISH_002 | 404 | 위시를 찾을 수 없습니다. | none | resolveWishErrorAction이 notFound로 전용 처리 |
-| WISH_003 | 409 | 펀딩 중인 위시는 삭제할 수 없습니다. | dialog | |
-| NETWORK_ERROR | - | 서버와 통신 중 오류가 발생했습니다. | dialog | 이미 Sentry 리포트 대상 |
-| INVALID_RESPONSE | - | 서버 응답을 처리할 수 없습니다. | dialog | 이미 Sentry 리포트 대상 |
-| AUTH_EXPIRED | - | 인증이 만료되었습니다. 다시 로그인해주세요. | dialog | reissue가 401/403 등 인증 거부일 때. 확인 시 accessToken·isLoggedIn 쿠키 삭제 후 `/`로 이동(`queryClient.ts`) |
-| REISSUE_UNAVAILABLE | - | 일시적인 문제로 로그인 상태를 확인하지 못했어요. 잠시 후 다시 시도해주세요. | dialog | reissue가 5xx·timeout·네트워크 오류로 1회 재시도 후에도 실패할 때. 로그아웃·이동 없이 안내만 하고 accessToken 유지 |
-| REISSUE_FAILED | - | 토큰 재발급에 실패했습니다. | none | reissueOrThrow가 즉시 AUTH_EXPIRED로 치환, UI 미도달 |
-| UNKNOWN_ERROR | - | 알 수 없는 오류가 발생했어요. | dialog | Sentry 리포트 대상(위 6번) |
+| 코드                | HTTP | Swagger/FE 메시지                                                           | 처리(`action`) | 비고                                                                                                               |
+| ------------------- | ---- | --------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| AUTH_001            | 401  | _(미문서화, 추정)_                                                          | none           | client.ts reissue 흐름에서 가로채짐, UI 미도달                                                                     |
+| AUTH_002            | 401  | 유효하지 않은 토큰입니다.                                                   | none           | 위와 동일                                                                                                          |
+| AUTH_003            | 401  | 만료된 토큰입니다.                                                          | none           | 위와 동일                                                                                                          |
+| AUTH_004            | -    | 카카오 로그인에 실패했어요. 다시 시도해주세요.                              | dialog         |                                                                                                                    |
+| AUTH_005            | -    | 로그인 중 문제가 발생했어요.                                                | dialog         | Sentry 리포트 대상(위 6번)                                                                                         |
+| COMMON_001          | 400  | 입력값을 다시 확인해주세요.                                                 | dialog         | **보류: Toast 전환 검토 대상**                                                                                     |
+| HOME_001            | 409  | 홈에 표시할 펀딩이 존재합니다.                                              | none           | 에러 아님, 정상 분기 신호                                                                                          |
+| PAYOUT_ACCOUNT_004  | 400  | 계좌번호 형식이 올바르지 않습니다.                                          | inline         | 폼 필드 에러                                                                                                       |
+| PRODUCT_001         | 404  | 추천 상품을 찾을 수 없습니다.                                               | none           | resolveRecommendedProductErrorAction이 notFound로 전용 처리                                                        |
+| PRODUCT_002         | 409  | 판매가 종료된 상품입니다.                                                   | dialog         | **보류: Toast 전환 검토 대상**                                                                                     |
+| PRODUCT_003         | 400  | https://로 시작하는 링크를 붙여넣어 주세요.                                 | inline         | 폼 필드 에러                                                                                                       |
+| PRODUCT_004         | 400  | 쿠팡 상품 링크만 보낼 수 있어요.                                            | inline         | 폼 필드 에러                                                                                                       |
+| USER_001            | 404  | 사용자 정보를 불러올 수 없어요.                                             | dialog         | 단순 안내만, 로그아웃/재로그인 유도 없음(위 5번)                                                                   |
+| USER_002            | 409  | 진행 중인 펀딩이 끝난 뒤 탈퇴할 수 있어요.                                  | dialog         |                                                                                                                    |
+| USER_003            | 503  | 현재 회원 탈퇴 가능 여부를 확인할 수 없습니다.                              | dialog         | Sentry 리포트 대상(위 6번)                                                                                         |
+| USER_004            | 409  | 이미 온보딩을 완료한 사용자입니다.                                          | redirect       | Dialog 없이 리다이렉트                                                                                             |
+| WISH_001            | 409  | 이미 위시에 담은 상품입니다.                                                | dialog         | **보류: Toast 전환 검토 대상**                                                                                     |
+| WISH_002            | 404  | 위시를 찾을 수 없습니다.                                                    | none           | resolveWishErrorAction이 notFound로 전용 처리                                                                      |
+| WISH_003            | 409  | 펀딩 중인 위시는 삭제할 수 없습니다.                                        | dialog         |                                                                                                                    |
+| NETWORK_ERROR       | -    | 서버와 통신 중 오류가 발생했습니다.                                         | dialog         | 이미 Sentry 리포트 대상                                                                                            |
+| INVALID_RESPONSE    | -    | 서버 응답을 처리할 수 없습니다.                                             | dialog         | 이미 Sentry 리포트 대상                                                                                            |
+| AUTH_EXPIRED        | -    | 인증이 만료되었습니다. 다시 로그인해주세요.                                 | dialog         | reissue가 401/403 등 인증 거부일 때. 확인 시 accessToken·isLoggedIn 쿠키 삭제 후 `/`로 이동(`queryClient.ts`)      |
+| REISSUE_UNAVAILABLE | -    | 일시적인 문제로 로그인 상태를 확인하지 못했어요. 잠시 후 다시 시도해주세요. | dialog         | reissue가 5xx·timeout·네트워크 오류로 1회 재시도 후에도 실패할 때. 로그아웃·이동 없이 안내만 하고 accessToken 유지 |
+| REISSUE_FAILED      | -    | 토큰 재발급에 실패했습니다.                                                 | none           | reissueOrThrow가 즉시 AUTH_EXPIRED로 치환, UI 미도달                                                               |
+| UNKNOWN_ERROR       | -    | 알 수 없는 오류가 발생했어요.                                               | dialog         | Sentry 리포트 대상(위 6번)                                                                                         |
 
 ## 근거
 

@@ -24,11 +24,11 @@ TextField·TextArea 등 사용자 입력 컴포넌트에 XSS 방지 처리가 �
 
 ## 개선 결과
 
-| 지표                                             | 개선 전                | 개선 후                | 측정 도구                                      |
-| ------------------------------------------------ | ---------------------- | ---------------------- | ---------------------------------------------- |
-| `javascript:` productUrl로 판매처 클릭 시 동작   | `window.open` 호출됨   | 호출되지 않음          | Vitest (`WishDetailContainer.test.tsx`)        |
-| 관련 단위 테스트(isValidUrl·WishDetailContainer) | 해당 케이스 없음       | 2파일 16개 통과        | `pnpm exec vitest run --project unit` (1회)    |
-| 번들 크기 영향                                   | 해당 없음              | 의존성 추가 없음       | 미측정 (`pnpm build` 전후 비교로 확인 가능)    |
+| 지표                                             | 개선 전              | 개선 후          | 측정 도구                                   |
+| ------------------------------------------------ | -------------------- | ---------------- | ------------------------------------------- |
+| `javascript:` productUrl로 판매처 클릭 시 동작   | `window.open` 호출됨 | 호출되지 않음    | Vitest (`WishDetailContainer.test.tsx`)     |
+| 관련 단위 테스트(isValidUrl·WishDetailContainer) | 해당 케이스 없음     | 2파일 16개 통과  | `pnpm exec vitest run --project unit` (1회) |
+| 번들 크기 영향                                   | 해당 없음            | 의존성 추가 없음 | 미측정 (`pnpm build` 전후 비교로 확인 가능) |
 
 실제 브라우저에서의 `javascript:` 실행 여부는 직접 재현하지 않았다. 코드 경로상 위험하다는 판단과 단위 테스트로 확인했다.
 

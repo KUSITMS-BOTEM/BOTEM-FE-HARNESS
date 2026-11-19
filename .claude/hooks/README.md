@@ -6,15 +6,15 @@ Claude Code가 특정 시점(프롬프트 제출·도구 실행 전후·턴 종�
 
 ## 한눈에 보기
 
-| 시점(이벤트) | 대상 | 훅 | 하는 일 | 결과 |
-| ------------ | ---- | -- | ------- | ---- |
-| `UserPromptSubmit` | 모든 프롬프트 | [log-prompt.mjs](log-prompt.mjs) | 사용자 프롬프트를 세션 로그(jsonl)에 기록 | 기록만 |
-| `PreToolUse` | `Bash`·`PowerShell` | [check-cli-security.mjs](check-cli-security.mjs) | 위험 명령 패턴(파괴적 삭제·force push·`--no-verify`·시크릿 출력 등) 감지 | 해당 시 **차단** |
-| `PreToolUse` | `Bash`·`PowerShell`·`Skill` | [pre-pr-gate.mjs](pre-pr-gate.mjs) | `gh pr create` 또는 `/pr` 시 이번 세션에 `/quality-review`가 있었는지 확인 | 없으면 **차단** |
-| `PostToolUse` | `Write`·`Edit`·`Bash`·`PowerShell`·`Skill` | [log-tool.mjs](log-tool.mjs) | 수정한 파일·실행한 명령·실행한 스킬을 세션 로그에 기록 | 기록만 (게이트의 판정 근거) |
-| `Stop` | 턴 종료 | [stop-review-gate.mjs](stop-review-gate.mjs) | 이번 세션 변경 파일을 보고 `/test`·`/security-review` 실행을 지시 | 조건 충족 시 종료를 막고 지시 전달(세션당 종류별 1회) |
-| `SessionStart` | 세션 시작 | [cleanup-session-logs.mjs](cleanup-session-logs.mjs) | 미업로드 세션 로그 재업로드 + 오래된 jsonl 정리 | 알림은 stderr만 |
-| `SessionEnd` | 세션 종료(`/clear` 포함) | [session-end.mjs](session-end.mjs) | 종료 마커를 남기고 업로드를 분리 프로세스에 위임 | 세션 종료를 막지 않음 |
+| 시점(이벤트)       | 대상                                       | 훅                                                   | 하는 일                                                                    | 결과                                                  |
+| ------------------ | ------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `UserPromptSubmit` | 모든 프롬프트                              | [log-prompt.mjs](log-prompt.mjs)                     | 사용자 프롬프트를 세션 로그(jsonl)에 기록                                  | 기록만                                                |
+| `PreToolUse`       | `Bash`·`PowerShell`                        | [check-cli-security.mjs](check-cli-security.mjs)     | 위험 명령 패턴(파괴적 삭제·force push·`--no-verify`·시크릿 출력 등) 감지   | 해당 시 **차단**                                      |
+| `PreToolUse`       | `Bash`·`PowerShell`·`Skill`                | [pre-pr-gate.mjs](pre-pr-gate.mjs)                   | `gh pr create` 또는 `/pr` 시 이번 세션에 `/quality-review`가 있었는지 확인 | 없으면 **차단**                                       |
+| `PostToolUse`      | `Write`·`Edit`·`Bash`·`PowerShell`·`Skill` | [log-tool.mjs](log-tool.mjs)                         | 수정한 파일·실행한 명령·실행한 스킬을 세션 로그에 기록                     | 기록만 (게이트의 판정 근거)                           |
+| `Stop`             | 턴 종료                                    | [stop-review-gate.mjs](stop-review-gate.mjs)         | 이번 세션 변경 파일을 보고 `/test`·`/security-review` 실행을 지시          | 조건 충족 시 종료를 막고 지시 전달(세션당 종류별 1회) |
+| `SessionStart`     | 세션 시작                                  | [cleanup-session-logs.mjs](cleanup-session-logs.mjs) | 미업로드 세션 로그 재업로드 + 오래된 jsonl 정리                            | 알림은 stderr만                                       |
+| `SessionEnd`       | 세션 종료(`/clear` 포함)                   | [session-end.mjs](session-end.mjs)                   | 종료 마커를 남기고 업로드를 분리 프로세스에 위임                           | 세션 종료를 막지 않음                                 |
 
 종료 코드 규칙: `exit 2` + stderr = **차단/지시를 Claude에게 전달**, `exit 0` = 통과. 훅 오류는 통과로 처리해 작업을 막지 않는다.
 
@@ -44,12 +44,12 @@ Claude Code가 특정 시점(프롬프트 제출·도구 실행 전후·턴 종�
 
 ## 공용 모듈
 
-| 파일 | 역할 |
-| ---- | ---- |
-| [session-state.mjs](session-state.mjs) | 세션 로그에서 수정 파일·실행 스킬·발동한 게이트를 읽고 게이트 마커를 남기는 헬퍼 (stop·pre-pr 게이트 공용) |
-| [lib/log-path.mjs](lib/log-path.mjs) | 로그 경로 규칙의 **단일 소스**. 쓰기·읽기 훅 모두 여기서만 경로를 만든다 — 따로 조립하면 게이트가 빈 로그를 읽는다 |
-| [lib/session-export.mjs](lib/session-export.mjs) | jsonl → md 렌더 → BOTEM-PLAN 업로드. 멱등(여러 번 올려도 같은 결과)이며 원본 jsonl은 이동·삭제하지 않는다 |
-| [lib/mask.mjs](lib/mask.mjs) | 업로드 직전 민감정보(토큰·키·JWT·`KEY=값` 등) 마스킹. 새 패턴은 `MASK_RULES`에만 추가 |
+| 파일                                             | 역할                                                                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| [session-state.mjs](session-state.mjs)           | 세션 로그에서 수정 파일·실행 스킬·발동한 게이트를 읽고 게이트 마커를 남기는 헬퍼 (stop·pre-pr 게이트 공용)         |
+| [lib/log-path.mjs](lib/log-path.mjs)             | 로그 경로 규칙의 **단일 소스**. 쓰기·읽기 훅 모두 여기서만 경로를 만든다 — 따로 조립하면 게이트가 빈 로그를 읽는다 |
+| [lib/session-export.mjs](lib/session-export.mjs) | jsonl → md 렌더 → BOTEM-PLAN 업로드. 멱등(여러 번 올려도 같은 결과)이며 원본 jsonl은 이동·삭제하지 않는다          |
+| [lib/mask.mjs](lib/mask.mjs)                     | 업로드 직전 민감정보(토큰·키·JWT·`KEY=값` 등) 마스킹. 새 패턴은 `MASK_RULES`에만 추가                              |
 
 ## 수정할 때 주의
 

@@ -22,7 +22,14 @@ const revokePreviewUrl = () => {
   if (previewUrl) URL.revokeObjectURL(previewUrl);
 };
 
-<Image src={previewUrl} alt="" fill unoptimized onLoad={revokePreviewUrl} onError={revokePreviewUrl} />
+<Image
+  src={previewUrl}
+  alt=""
+  fill
+  unoptimized
+  onLoad={revokePreviewUrl}
+  onError={revokePreviewUrl}
+/>;
 ```
 
 ## 배제한 가설

@@ -16,17 +16,17 @@
 
 `page.tsx`는 **라우팅 진입점**으로만 쓰고, 상태·이벤트 핸들러·JSX는 모두 `src/widgets/{domain}/{PageName}Container.tsx`로 옮긴다. `page.tsx`는 Container 한 줄만 렌더한다(Header·main 같은 레이아웃 틀도 Container 안에 둔다). `page.tsx`에 남겨도 되는 건 아래 표의 ✅ 항목뿐이다.
 
-| 로직 | page.tsx 작성 | 이유 |
-|---|---|---|
-| 컴포넌트 조합 | ✅ | 페이지 구성의 역할 (Container 렌더) |
-| Metadata 설정 | ✅ | Next.js 페이지 고유 기능 |
-| 서버 데이터 Fetching | ✅ | Server Component의 장점 |
-| 인증 및 권한 검사 | ✅ | 페이지 진입 단계에서 처리 가능 |
-| Redirect / NotFound | ✅ | Next.js 페이지 제어 기능 |
-| 복잡한 상태 관리 | ❌ | Container 또는 별도 Hook으로 분리 |
-| 이벤트 핸들러 | ❌ | Container로 분리 |
-| 비즈니스 로직 | ❌ | 별도 Hook 또는 `utils/{domain}/`으로 분리 |
-| API 호출 로직 | ❌ | API 함수나 Query Hook으로 분리 |
+| 로직                 | page.tsx 작성 | 이유                                      |
+| -------------------- | ------------- | ----------------------------------------- |
+| 컴포넌트 조합        | ✅            | 페이지 구성의 역할 (Container 렌더)       |
+| Metadata 설정        | ✅            | Next.js 페이지 고유 기능                  |
+| 서버 데이터 Fetching | ✅            | Server Component의 장점                   |
+| 인증 및 권한 검사    | ✅            | 페이지 진입 단계에서 처리 가능            |
+| Redirect / NotFound  | ✅            | Next.js 페이지 제어 기능                  |
+| 복잡한 상태 관리     | ❌            | Container 또는 별도 Hook으로 분리         |
+| 이벤트 핸들러        | ❌            | Container로 분리                          |
+| 비즈니스 로직        | ❌            | 별도 Hook 또는 `utils/{domain}/`으로 분리 |
+| API 호출 로직        | ❌            | API 함수나 Query Hook으로 분리            |
 
 예시 (`src/app/auth/payout-account/page.tsx`):
 
@@ -44,8 +44,8 @@ export default function PayoutAccountPage() {
 
 - **서버 컴포넌트(서버에서 직접 fetch)**: `page.tsx`가 fetch한 결과를 `initialData` 같은 props로 Container에 내려준다.
   ```tsx
-  import { getDashboard } from '@/apis/dashboard';
-  import DashboardContainer from '@/widgets/dashboard/DashboardContainer';
+  import { getDashboard } from "@/apis/dashboard";
+  import DashboardContainer from "@/widgets/dashboard/DashboardContainer";
 
   export default async function DashboardPage() {
     const data = await getDashboard();
@@ -137,10 +137,10 @@ export const handlers = [...authHandlers, ...userHandlers, ...wishHandlers];
 
 페이지·widget 옆의 `helpers.ts`는 만들지 않는다. 추출한 순수 함수는 아래 위치에 둔다.
 
-| 함수의 성격 | 위치 |
-|---|---|
-| 특정 도메인에서만 쓰는 순수 함수 | `src/utils/{domain}/` (예: `utils/payout-account/resolveClipboardPasteAction.ts`) |
-| 어느 도메인에서도 쓰는 범용 순수 함수 | `src/utils/` 직속 |
+| 함수의 성격                           | 위치                                                                              |
+| ------------------------------------- | --------------------------------------------------------------------------------- |
+| 특정 도메인에서만 쓰는 순수 함수      | `src/utils/{domain}/` (예: `utils/payout-account/resolveClipboardPasteAction.ts`) |
+| 어느 도메인에서도 쓰는 범용 순수 함수 | `src/utils/` 직속                                                                 |
 
 - 도메인 폴더명은 widgets와 같은 **kebab-case**, 파일명은 기존대로 camelCase.
 - 테스트는 대상 파일과 같은 폴더의 `__tests__/`에 둔다(예: `utils/payout-account/__tests__/`).
@@ -155,11 +155,11 @@ export const handlers = [...authHandlers, ...userHandlers, ...wishHandlers];
 
 `widgets/`·`utils/`는 kebab-case(`product-request`)인데 `apis/`·`hooks/`·`types/`는 camelCase(`productRequest`)라 같은 도메인의 표기가 레이어마다 달랐다. 두 단어 이상인 도메인 폴더를 전부 kebab-case로 통일한다.
 
-| 이전 | 이후 |
-|---|---|
-| `apis/productRequest`, `apis/recommendedProduct` | `apis/product-request`, `apis/recommended-product` |
-| `hooks/mutations/productRequest` | `hooks/mutations/product-request` |
-| `hooks/queries/recommendedProduct` | `hooks/queries/recommended-product` |
+| 이전                                               | 이후                                                 |
+| -------------------------------------------------- | ---------------------------------------------------- |
+| `apis/productRequest`, `apis/recommendedProduct`   | `apis/product-request`, `apis/recommended-product`   |
+| `hooks/mutations/productRequest`                   | `hooks/mutations/product-request`                    |
+| `hooks/queries/recommendedProduct`                 | `hooks/queries/recommended-product`                  |
 | `types/productRequest`, `types/recommendedProduct` | `types/product-request`, `types/recommended-product` |
 
 - 파일명은 그대로 camelCase다(`productRequestService.ts`, `useRecommendedProductQuery.ts`). 폴더만 바뀐다.

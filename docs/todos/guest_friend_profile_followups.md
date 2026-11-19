@@ -31,10 +31,12 @@ POST /api/friends
 - 지금 만든 `src/app/share/profile/[userId]`, `src/proxy.ts`의 경로 매칭, 관련 테스트를 키 기준으로 바꾼다.
 - 로그인 사용자를 `/friends/{userId}`로 보내던 proxy 리다이렉트는 키로는 만들 수 없으니 제거하고, 아래 3번 흐름으로 대체한다.
 
-### 2. 공개 프로필 조회 API 연동 (BE 개발 대기)
+### 2. 공개 프로필 조회 API 연동 (완료, 2026-11-20)
 
-- `GuestFriendProfileResponse` 타입, `friendService.getGuestFriendProfile`, `guestFriendProfileQueryKey`, MSW 핸들러를 `GET /api/wish-profiles/{key}` 기준으로 바꾼다.
-- 키가 틀렸거나 탈퇴한 사용자면 404가 올 것으로 보고, 기존 에러 화면을 보여준다.
+- `GET /api/wish-profiles/{wishProfileKey}`로 교체했다. 응답은 친구 프로필과 같은 `FriendProfileResponse`(`wishesVisible`·`wishCount`·`wishes` 포함)라 `GuestFriendProfileResponse` 타입은 없앴다.
+- 서비스는 `wishProfileService.getWishProfile`(`src/apis/wish-profile/`), 훅은 `useWishProfileQuery`·`wishProfileQueryKey`(`src/hooks/queries/wish-profile/`), MSW는 `friendService.msw.ts`의 `wish-profiles` 핸들러다.
+- 라우트는 아직 `/share/profile/[wishProfileKey]`다(1번 `/@{key}` 전환 전). 키가 틀렸거나 탈퇴한 사용자면 404(`FRIEND_003`)가 오고 기존 에러 화면을 보여준다.
+- 1번을 하기 전까지 `src/proxy.ts`의 로그인 사용자 리다이렉트(`/share/profile/{값}` → `/friends/{값}`)는 키를 friendId 자리에 넣으므로 동작하지 않는다.
 
 ### 3. 친구 맺기 흐름 구현 (API 있음, 바로 가능)
 
@@ -57,7 +59,7 @@ BE 질문(생일 표시 여부, 로그인한 친구에게 위시를 보여줄지
 - [ ] (선택) `POST /api/friends` 응답에 친구 userId 추가. 있으면 친구 맺기 뒤 `/friends/{userId}`로 바로 보낼 수 있다
 - [ ] 운영 `WISH_PROFILE_BASE_URL`이 FE 도메인과 같은지. 서버 기본값은 `https://botem.me`라, FE 배포 도메인과 다르면 링크가 FE 라우트로 오지 않는다
 - [ ] 친구 목록(`GET /api/friends`)의 `FriendResponse`에 펀딩 상태 필드 추가. FRND-PG-001 Figma에 「펀딩 중」·「서프라이즈 펀딩중」 배지가 있어서, FE는 `fundingStatus: "NONE" | "FUNDING" | "SURPRISE_FUNDING"`(optional, `TODO(API)`)를 가정해 MSW로 구현해 두었다. 확정되면 이름·값을 맞춘다
-- [ ] `GET /api/friends/{friendId}`(친구 프로필 조회)가 Swagger에 없다. FE 친구 프로필 화면이 지금 MSW로만 동작하므로 BE 계획을 확인한다
+- [x] `GET /api/friends/{friendId}`(친구 프로필 조회)가 Swagger에 없다 → `GET /api/friends/{friendId}/profile`로 추가돼 FE도 교체했다(2026-11-20)
 
 ## 그 밖의 남은 작업
 

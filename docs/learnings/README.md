@@ -17,20 +17,20 @@
 | 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                               |
 | 홈 캐러셀 첫 카드의 무한 루프 모션이 처음 진입할 때만 멈춰 있고, 탭하거나 다음 카드로 넘긴 뒤에는 돈다                  | [animate_presence_initial_false_blocks_child_loops.md](animate_presence_initial_false_blocks_child_loops.md) |
 | 하단 고정 버튼(BottomCTA)·시트를 motion으로 감싸 등장 모션을 주면 화면 하단이 아닌 엉뚱한 위치에 붙는다                 | [fixed_element_inside_transform_ancestor.md](fixed_element_inside_transform_ancestor.md)                     |
-| 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                       | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
-| 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                        | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
+| 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                      | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
+| 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                       | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
 
 ## 패턴 — 구현·설계 시 참고
 
-| 주제                                                                                                                                                        | 기록                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                                                                                             | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)                     |
-| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기                                                                    | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)                             |
-| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                                                                         | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
-| 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent`                                              | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
-| 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기 | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
-| 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                   | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
-| 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md) |
+| 주제                                                                                                                                                                                     | 기록                                                                                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                                                                                                                          | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)                     |
+| `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기                                                                                                 | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)                             |
+| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                                                                                                      | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
+| 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent`                                                                           | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
+| 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기                              | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
+| 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                                                | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
+| 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md)             |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
