@@ -47,6 +47,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 공유 화면 하단 버튼(내 보탬 확인·보태러 가기)을 서버 에러 응답(중복·조회 실패)으로 분기하면 안 되나 / 회원은 왜 `GET /me`로, 비회원은 왜 입력 시트 인라인 에러로 처리하나 | [contribution_cta_gating_by_server_state.md](contribution_cta_gating_by_server_state.md)           |
 | 공유 링크·참여자 API를 숫자 ID 그대로 두면 안 되나 / 개설자 API까지 `shareKey`로 통일하면 안 되나 / 구 숫자 ID 링크는 왜 막나 | [share_key_and_api_path_split.md](share_key_and_api_path_split.md) |
 | 마감된 펀딩 목록의 받은 서프라이즈·참여한 펀딩 행도 상세(`funding/[fundingId]`)나 share로 보내면 안 되나 / 개설한 서프라이즈 마감 상세는 왜 ProfileBox를 남기고 롤링페이퍼 버튼을 안 띄우나 | [closed_funding_navigation_by_relationship.md](closed_funding_navigation_by_relationship.md) |
+| 받은 서프라이즈 상세를 `/funding/[fundingId]`에서 역할로 분기하면 안 되나 / 왜 `/surprised/[fundingId]`를 따로 두고 열기 API는 홈 카드에서만 부르나 | [received_surprise_detail_route.md](received_surprise_detail_route.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
