@@ -45,6 +45,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 서프라이즈 대상자 잠금을 localStorage 힌트로 비로그인까지 확장하면 안 되나 / 비로그인 대상자는 왜 못 막나                                                                 | [surprise_recipient_lock_logged_in_only.md](surprise_recipient_lock_logged_in_only.md)             |
 | 선물 인증 배너 카드형/고정형을 배너 컴포넌트에서 정하거나 localStorage에 기록하면 안 되나 / 인증 완료 후 목록을 바로 다시 받으면 안 되나                                  | [gift_verification_banner_session_and_refetch.md](gift_verification_banner_session_and_refetch.md) |
 | 공유 화면 하단 버튼(내 보탬 확인·보태러 가기)을 서버 에러 응답(중복·조회 실패)으로 분기하면 안 되나 / 회원은 왜 `GET /me`로, 비회원은 왜 입력 시트 인라인 에러로 처리하나 | [contribution_cta_gating_by_server_state.md](contribution_cta_gating_by_server_state.md)           |
+| 공유 링크·참여자 API를 숫자 ID 그대로 두면 안 되나 / 개설자 API까지 `shareKey`로 통일하면 안 되나 / 구 숫자 ID 링크는 왜 막나 | [share_key_and_api_path_split.md](share_key_and_api_path_split.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
