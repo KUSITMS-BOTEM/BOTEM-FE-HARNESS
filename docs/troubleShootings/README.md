@@ -15,6 +15,7 @@
 | [token_reissue_failure_handling.md](token_reissue_failure_handling.md) | 트러블슈팅 | 토큰 재발급 실패 시 약 7초 지연·이동 없음·일시 장애의 로그아웃 오인을 재시도 제외, 장애 구분, isLoggedIn 삭제로 해결 |
 | [user_input_xss_url_guard.md](user_input_xss_url_guard.md)             | 트러블슈팅 | 입력 컴포넌트 XSS 점검 결과 DOMPurify 대신 서버 productUrl의 window.open에 기존 isValidUrl 검증을 적용               |
 | [server_component_msw.md](server_component_msw.md)                     | 트러블슈팅 | 목 모드에서도 서버 컴포넌트 fetch가 MSW를 안 타 실서버 변경에 터지던 것을 msw/node + instrumentation으로 해결        |
+| [gift_choice_popup_blocked.md](gift_choice_popup_blocked.md)           | 트러블슈팅 | 선물 선택 API 응답 뒤 쿠팡 새 탭이 팝업 차단될 때를 대비해 빈 탭 선오픈 + 차단 시 지금 탭 이동으로 처리              |
 
 ## 새 기록 추가
 

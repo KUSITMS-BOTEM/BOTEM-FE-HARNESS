@@ -19,6 +19,7 @@
 | 하단 고정 버튼(BottomCTA)·시트를 motion으로 감싸 등장 모션을 주면 화면 하단이 아닌 엉뚱한 위치에 붙는다                 | [fixed_element_inside_transform_ancestor.md](fixed_element_inside_transform_ancestor.md)                     |
 | 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                      | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
 | 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                       | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
+| 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김         | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
 
 ## 패턴 — 구현·설계 시 참고
 
@@ -31,6 +32,7 @@
 | 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기                              | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
 | 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                                                | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
 | 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md)             |
+| API 응답을 기다린 뒤 외부 링크를 새 탭으로 열어야 할 때 — 클릭 즉시 빈 탭을 열고 응답 후 이동, 새 탭이 막히면 지금 탭에서 이동 (`openPendingTab`)                                        | [open_tab_after_async_popup_blocked.md](open_tab_after_async_popup_blocked.md)           |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
