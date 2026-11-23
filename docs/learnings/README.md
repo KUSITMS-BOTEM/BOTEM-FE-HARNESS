@@ -20,6 +20,7 @@
 | 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                      | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
 | 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                       | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
 | 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김         | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
+| 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음 | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md) |
 
 ## 패턴 — 구현·설계 시 참고
 

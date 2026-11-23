@@ -16,6 +16,10 @@
 | [user_input_xss_url_guard.md](user_input_xss_url_guard.md)             | 트러블슈팅 | 입력 컴포넌트 XSS 점검 결과 DOMPurify 대신 서버 productUrl의 window.open에 기존 isValidUrl 검증을 적용               |
 | [server_component_msw.md](server_component_msw.md)                     | 트러블슈팅 | 목 모드에서도 서버 컴포넌트 fetch가 MSW를 안 타 실서버 변경에 터지던 것을 msw/node + instrumentation으로 해결        |
 | [gift_choice_popup_blocked.md](gift_choice_popup_blocked.md)           | 트러블슈팅 | 선물 선택 API 응답 뒤 쿠팡 새 탭이 팝업 차단될 때를 대비해 빈 탭 선오픈 + 차단 시 지금 탭 이동으로 처리              |
+| [remaining_amount_client_estimate.md](remaining_amount_client_estimate.md) | 트러블슈팅 | 정수 달성률로 역산한 남은 금액이 서버 검증(FUNDING_022)과 어긋나던 것을 서버 `remainingAmount` 필드 사용으로 해결 |
+| [share_skeleton_hydrate_overwrite.md](share_skeleton_hydrate_overwrite.md) | 트러블슈팅 | 보태기 완료 후 공유 화면 스켈레톤이 안 풀리던 것을 회원에게 서버 hydrate를 건너뛰어 해결(dataUpdateCount 되감김) |
+| [home_error_dialog_loop.md](home_error_dialog_loop.md) | 트러블슈팅 | 서버 500·정상 409가 전역 다이얼로그로 반복되던 것을 메뉴 열 때만 조회 + 호출부 quiet 조회로 해결 |
+| [share_link_login_return_after_expiry.md](share_link_login_return_after_expiry.md) | 트러블슈팅 | 인앱에서 인증 만료 후 로그인하면 /home으로 가던 것을 만료 시 /share 경로 저장 + 랜딩 로그인 이어받기로 해결(실기기 미검증) |
 
 ## 새 기록 추가
 
