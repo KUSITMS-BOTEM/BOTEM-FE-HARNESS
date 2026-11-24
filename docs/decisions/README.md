@@ -49,6 +49,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 마감된 펀딩 목록의 받은 서프라이즈·참여한 펀딩 행도 상세(`funding/[fundingId]`)나 share로 보내면 안 되나 / 개설한 서프라이즈 마감 상세는 왜 ProfileBox를 남기고 롤링페이퍼 버튼을 안 띄우나 | [closed_funding_navigation_by_relationship.md](closed_funding_navigation_by_relationship.md) |
 | 받은 서프라이즈 상세를 `/funding/[fundingId]`에서 역할로 분기하면 안 되나 / 왜 `/surprised/[fundingId]`를 따로 두고 열기 API는 홈 카드에서만 부르나 | [received_surprise_detail_route.md](received_surprise_detail_route.md) |
 | 정상 흐름인 409(예: 결과 조회 FUNDING_005)가 전역 에러 다이얼로그로 뜰 때 훅에서 막으면 안 되나 / 왜 호출부 quiet 인자로 처리하나 | [expected_409_quiet_per_call_site.md](expected_409_quiet_per_call_site.md) |
+| 서프라이즈 받는 사람도 생일 펀딩처럼 선물 인증·공유 시트를 거치면 안 되나 / 선물을 정한 뒤 결과 화면에서 "다른 선물 고르기"는 왜 숨기나 / 주최자 송금은 왜 "송금하기"가 아니라 "완료하기"에서 선물 준비를 완료하나 | [surprise_gift_flow_without_verification.md](surprise_gift_flow_without_verification.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
