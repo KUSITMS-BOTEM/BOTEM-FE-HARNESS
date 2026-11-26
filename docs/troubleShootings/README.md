@@ -20,6 +20,7 @@
 | [share_skeleton_hydrate_overwrite.md](share_skeleton_hydrate_overwrite.md) | 트러블슈팅 | 보태기 완료 후 공유 화면 스켈레톤이 안 풀리던 것을 회원에게 서버 hydrate를 건너뛰어 해결(dataUpdateCount 되감김) |
 | [home_error_dialog_loop.md](home_error_dialog_loop.md) | 트러블슈팅 | 서버 500·정상 409가 전역 다이얼로그로 반복되던 것을 메뉴 열 때만 조회 + 호출부 quiet 조회로 해결 |
 | [share_link_login_return_after_expiry.md](share_link_login_return_after_expiry.md) | 트러블슈팅 | 인앱에서 인증 만료 후 로그인하면 /home으로 가던 것을 만료 시 /share 경로 저장 + 랜딩 로그인 이어받기로 해결(실기기 미검증) |
+| [share_image_product_photo_missing_webkit.md](share_image_product_photo_missing_webkit.md) | 트러블슈팅 | WebKit에서 저장한 카드에 상품 사진이 빠지던 것을 캔버스에 한 번 그리고 0.5초 뒤 다시 그려 해결(실기기 미검증) |
 
 ## 새 기록 추가
 
