@@ -52,6 +52,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 서프라이즈 받는 사람도 생일 펀딩처럼 선물 인증·공유 시트를 거치면 안 되나 / 선물을 정한 뒤 결과 화면에서 "다른 선물 고르기"는 왜 숨기나 / 주최자 송금은 왜 "송금하기"가 아니라 "완료하기"에서 선물 준비를 완료하나 | [surprise_gift_flow_without_verification.md](surprise_gift_flow_without_verification.md) |
 | 선물 도착 인증을 카톡에서 그냥 돌아왔는데 Android에서는 왜 완료 화면이 뜨나 / 카카오 SDK·공유 웹훅으로 실제 전송 여부를 판정하면 안 되나 / 링크 복사도 완료로 치면 안 되나 | [gift_verify_share_completion_by_web_share.md](gift_verify_share_completion_by_web_share.md) |
 | 보태기 송금 안내에서 이전을 누르면 직전 시트(편지·금액)로 돌아가게 하면 안 되나 / 금액 시트에서 다음을 누를 때 왜 "이 금액으로 확정할까요?"를 묻나 | [contribution_no_back_after_submit.md](contribution_no_back_after_submit.md) |
+| 펀딩 상세 달성률을 WebSocket/SSE 대신 폴링으로 갱신해도 되나 / 폴링 실패를 폴링 요청만 골라 조용히 넘기면 안 되나 / 값이 있으면 모든 에러를 삼키면 안 되나 | [funding_progress_polling.md](funding_progress_polling.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
