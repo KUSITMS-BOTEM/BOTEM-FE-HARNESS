@@ -43,7 +43,6 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 보태기 완료 페이지를 Figma 12.2초 모션 그대로(반복 재생·문구 팝·컨페티 뒤집힘) 구현하면 안 되나 / 노란 컨페티는 왜 토큰이 아닌가                                          | [funding_complete_motion_scope.md](funding_complete_motion_scope.md)                               |
 | 비회원 `/share/[fundingId]`와 개설자·서프라이즈 상세가 거의 같은데, 경로를 케이스마다 만들까 / 전부 `/share`에서 분기하면 안 되나                                         | [funding_detail_route_split.md](funding_detail_route_split.md)                                     |
 | 서프라이즈 대상자 잠금을 localStorage 힌트로 비로그인까지 확장하면 안 되나 / 비로그인 대상자는 왜 못 막나                                                                 | [surprise_recipient_lock_logged_in_only.md](surprise_recipient_lock_logged_in_only.md)             |
-| 선물 인증 배너 카드형/고정형을 배너 컴포넌트에서 정하거나 localStorage에 기록하면 안 되나 / 인증 완료 후 목록을 바로 다시 받으면 안 되나                                  | [gift_verification_banner_session_and_refetch.md](gift_verification_banner_session_and_refetch.md) |
 | 공유 화면 하단 버튼(내 보탬 확인·보태러 가기)을 서버 에러 응답(중복·조회 실패)으로 분기하면 안 되나 / 회원은 왜 `GET /me`로, 비회원은 왜 입력 시트 인라인 에러로 처리하나 | [contribution_cta_gating_by_server_state.md](contribution_cta_gating_by_server_state.md)           |
 | 공유 링크·참여자 API를 숫자 ID 그대로 두면 안 되나 / 개설자 API까지 `shareKey`로 통일하면 안 되나 / 구 숫자 ID 링크는 왜 막나 | [share_key_and_api_path_split.md](share_key_and_api_path_split.md) |
 | 마감된 펀딩 목록의 받은 서프라이즈·참여한 펀딩 행도 상세(`funding/[fundingId]`)나 share로 보내면 안 되나 / 개설한 서프라이즈 마감 상세는 왜 ProfileBox를 남기고 롤링페이퍼 버튼을 안 띄우나 | [closed_funding_navigation_by_relationship.md](closed_funding_navigation_by_relationship.md) |
@@ -53,6 +52,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 선물 도착 인증을 카톡에서 그냥 돌아왔는데 Android에서는 왜 완료 화면이 뜨나 / 카카오 SDK·공유 웹훅으로 실제 전송 여부를 판정하면 안 되나 / 링크 복사도 완료로 치면 안 되나 | [gift_verify_share_completion_by_web_share.md](gift_verify_share_completion_by_web_share.md) |
 | 보태기 송금 안내에서 이전을 누르면 직전 시트(편지·금액)로 돌아가게 하면 안 되나 / 금액 시트에서 다음을 누를 때 왜 "이 금액으로 확정할까요?"를 묻나 | [contribution_no_back_after_submit.md](contribution_no_back_after_submit.md) |
 | 펀딩 상세 달성률을 WebSocket/SSE 대신 폴링으로 갱신해도 되나 / 폴링 실패를 폴링 요청만 골라 조용히 넘기면 안 되나 / 값이 있으면 모든 에러를 삼키면 안 되나 | [funding_progress_polling.md](funding_progress_polling.md) |
+| 선물 인증 안내를 홈 카드 대신 배너·바텀시트로 띄우면 안 되나 / 인증 대기 카드를 인증 대상 API로 그리면 안 되나 / 구매 확인 모달에서 ESC가 왜 '아니오'가 아닌가 | [gift_verification_home_card.md](gift_verification_home_card.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
@@ -62,6 +62,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [kakao_oauth_state_deferred.md](kakao_oauth_state_deferred.md) | "FE가 state를 카카오 인가 요청에 실어 보낼 방법이 없다"는 전제가 틀림 — FE가 `loginUri`로 이동하는 코드를 쥐고 있어 쿼리를 덧붙일 수 있었음. [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)로 대체 |
 | [orval_auth_dedup_deferred.md](orval_auth_dedup_deferred.md)   | orval 도입 자체가 [orval_adoption_rejected.md](orval_adoption_rejected.md)로 철회돼 전제가 사라짐                                                                                                                        |
+| [gift_verification_banner_session_and_refetch.md](gift_verification_banner_session_and_refetch.md) | 배너(카드형·고정형)·바텀시트가 홈 인증 대기 카드로 대체돼 배너 형태·세션 기록 결정이 무효. 인증 완료 시 목록을 오래됨 표시만 하는 부분은 [gift_verification_home_card.md](gift_verification_home_card.md)에서 유지 |
 
 ## 새 기록 추가
 
