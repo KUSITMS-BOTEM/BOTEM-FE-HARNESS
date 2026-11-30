@@ -22,6 +22,9 @@ CI Lighthouse(MSW 빌드, CPU 1.1배)에서 `/home` 75, `/friends` 81, `/my/prof
 - `src/mocks/mockImageUrl.ts`: `mockPicsumUrl(width, height)`가 `https://picsum.photos/seed/{무작위}/{w}/{h}`를 직접 만든다. 목 파일 3개(`mockRecommendedProducts.ts`, `homeService.msw.ts`, `fundingService.msw.ts`)의 faker 호출을 이 함수로 바꾸고 faker import를 없앴다.
 - 실제 운영 번들에는 목 코드가 없으니 사용자 성능은 바뀌지 않는다. **측정 빌드를 운영 조건에 가깝게 맞춘 변경**이다.
 - `experimental.inlineCss`는 되돌렸다.
+- 3단계: 홈이 쓰는 목 사진(추천 상품 6장, 참여자 프로필 2장)을 `public/mocks/`의 정적 JPEG로 바꿨다(`mockStaticImageUrl`). 비교가 공정하도록 picsum 사진과 비슷한 용량(400px 22~26KB, 48px 약 1.3KB)으로 만들었다.
+  - 화면이 사진 주소를 `isValidUrl`(절대 URL만 허용)로 걸러서, 상대 경로가 아니라 `window.location.origin`을 붙인 절대 주소를 준다. 서버(msw/node)는 origin을 몰라 `http://localhost:3000`을 쓴다.
+  - 펀딩 화면의 160·72px 사진은 picsum 그대로 둔다.
 
 ## 개선 결과
 
@@ -53,6 +56,18 @@ CI Lighthouse(MSW 빌드, CPU 1.1배)에서 `/home` 75, `/friends` 81, `/my/prof
 
 CSS 요청은 사라졌다. 하지만 Next 문서의 제약대로 CSS가 `<style>`과 RSC payload에 한 번씩 들어가 HTML이 커졌다. 느린 4G 시뮬레이션에서는 이 비용이 CSS 요청 하나를 없앤 이득보다 컸다. `/friends`가 83점으로 떨어진 데는 LCP 요소가 실행마다 바뀌는 불안정성도 겹쳐 있다.
 
+3단계 — 홈 목 사진을 정적 파일로 (`/home`, 1단계 대비)
+
+| 지표                      | 1단계                      | 정적 사진              | 측정 도구                          |
+| ------------------------- | -------------------------- | ---------------------- | ---------------------------------- |
+| LCP 사진 받는 시간 (실측) | 1,940~2,753ms              | **4~5ms**              | Lighthouse 13.6 (network-requests) |
+| LCP                       | 6,163ms                    | **5,686ms**            | 〃                                 |
+| Speed Index               | 4,091ms                    | **1,501ms**            | 〃                                 |
+| Performance               | 75 (75·78·75)              | **79** (79·79·79)      | 〃                                 |
+| LCP 구간 (1회차)          | 요청 전 1,027 / 받기 2,753 | 요청 전 1,113 / 받기 5 | 〃 (lcp-breakdown-insight)         |
+
+사진을 받는 시간은 거의 사라졌다. 하지만 시뮬레이션 LCP는 5.7s로 남았다. 사진 주소를 API 응답 뒤에야 알게 되는 구조라서, LCP가 여전히 메인 JS → 목 청크 → 서비스 워커 → API 순서를 기다린다(요청 전 지연 약 1.1s, 실측 기준).
+
 측정 조건
 
 - 로컬 macOS. MSW production 빌드(`NEXT_PUBLIC_MSW_ENABLED=1`, `NEXT_PUBLIC_MSW_LIGHTHOUSE=1`)에 `Cookie: isLoggedIn=true`를 붙여 페이지마다 3회 쟀다. Lighthouse 기본 모바일 시뮬레이션(RTT 150ms, 1.6Mbps, CPU 4배 감속)을 썼다.
@@ -60,6 +75,7 @@ CSS 요청은 사라졌다. 하지만 Next 문서의 제약대로 CSS가 `<style
 
 ## 남은 한계
 
-- `/home`의 LCP는 외부 목 사진 서버(picsum)에서 사진을 받는 시간(실측 3.2~4.0s)이 좌우한다. 실제 운영에서는 상품 사진이라 별개다.
+- `/home`은 3단계 뒤에도 LCP 5.7s(79점)다. 남은 시간은 첫 화면 JS(434KB)와 `MswInit` 대기, 그리고 API 뒤에 사진 주소를 아는 순서에서 나온다. 목 응답 `delay()`를 빼 보는 시도는 이미 효과가 없었다(my_profile_initial_js_widget_import).
+- `public/mocks/`의 사진 8장(약 147KB)은 운영 배포에도 정적 파일로 올라간다. 요청하지 않으면 받지 않는다.
 - `/my/profile`·`/friends`는 LCP 요소가 정적 문구인지 데이터 문구인지에 따라 점수가 크게 갈린다. 남은 목 청크(95KB, msw 본체와 핸들러)와 `MswInit`의 대기는 그대로다.
 - CI 점수(CPU 1.1배)로는 다시 재지 않았다(미측정). PR의 Lighthouse CI 결과로 확인한다.

@@ -32,7 +32,7 @@
 | [recommended_wish_image_priority_revert.md](recommended_wish_image_priority_revert.md) | 최적화 | 첫 6장 이미지 즉시 로딩을 적용했으나 반복 측정에서 LCP 개선이 없고 `simulate`는 5.39 → 6.27s로 나빠져 되돌림 |
 | [recommended_wish_product_image_optimization.md](recommended_wish_product_image_optimization.md) | 최적화 | 추천 위시의 720px PNG 상품 이미지를 S3 경로에 한해 Next 이미지 최적화로 바꿔 LCP 15.07 → 5.05s, Performance 71 → 80 |
 | [my_profile_initial_js_widget_import.md](my_profile_initial_js_widget_import.md) | 최적화 | 내 프로필이 상수 때문에 회원가입 컨테이너를 import해 날짜 선택까지 싣던 것을 끊어 첫 화면 JS 462 → 405KB (LazyMotion 전환은 실험 후 보류) |
-| [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md) | 최적화 | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림) |
+| [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md) | 최적화 | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s, 홈 목 사진을 정적 파일로 바꿔 `/home` 75 → 79 (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림) |
 
 ## 새 기록 추가
 

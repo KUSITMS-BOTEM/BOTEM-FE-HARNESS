@@ -20,7 +20,7 @@
 | 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                      | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
 | 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                       | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
 | 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김         | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
-| 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음 | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md) |
+| 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음                    | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md)               |
 
 ## 패턴 — 구현·설계 시 참고
 
@@ -34,6 +34,7 @@
 | 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                                                | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
 | 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md)             |
 | API 응답을 기다린 뒤 외부 링크를 새 탭으로 열어야 할 때 — 클릭 즉시 빈 탭을 열고 응답 후 이동, 새 탭이 막히면 지금 탭에서 이동 (`openPendingTab`)                                        | [open_tab_after_async_popup_blocked.md](open_tab_after_async_popup_blocked.md)           |
+| 리렌더·느린 상호작용을 Claude에게 측정시키는 법(Chrome DevTools MCP 설정·부탁 예시·결과 보는 곳)                                                                                         | [react_render_measurement_mcp_usage.md](react_render_measurement_mcp_usage.md)           |
 
 ## 보관 — 이 프로젝트에 해당 없음
 

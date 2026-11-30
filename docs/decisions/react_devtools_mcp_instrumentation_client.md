@@ -6,7 +6,7 @@
 
 - `/perf`는 Lighthouse 위주라 리렌더·느린 상호작용을 잴 수단이 없었다. `performance.md`는 "Profiler로 확인한 뒤에만 `memo`"를 요구하지만, agent가 직접 Profiler를 볼 방법이 없어 측정 없이 판단하거나 미측정으로 남겼다.
 - `react-devtools-cdt-mcp`(React 공식 레포 패키지)는 페이지 안에서 React 내부 정보(컴포넌트 트리·props·hook·commit별 렌더 시간)를 Chrome DevTools MCP에 도구로 노출한다. React보다 먼저 실행돼야 한다.
-- 참고한 BUNCH_Client는 webpack 개발 서버의 클라이언트 진입점 맨 앞에 넣는다(`next dev --webpack`). Next 개발 도구 화면이 먼저 react-dom을 연결하면 `Missing internals for renderer 0` 오류가 나서였다. 우리 개발 서버는 Turbopack이고 SVG·Tailwind 설정이 `turbopack.rules`에만 있어 이 방식을 쓰려면 webpack 설정을 한 벌 더 만들어야 한다.
+- 우리 개발 서버는 Turbopack이고 SVG·Tailwind 설정이 `turbopack.rules`에만 있어 이 방식을 쓰려면 webpack 설정을 한 벌 더 만들어야 한다.
 
 ## 결정
 
