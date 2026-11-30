@@ -44,7 +44,7 @@ app  →  widgets  →  hooks  →  apis  →  Backend
 | ② 화면        | `widgets/wish/WishDetailContainer.tsx` (`"use client"`) | 훅 호출, 상태·핸들러, 하위 컴포넌트 조합   |
 | ③ 서버 데이터 | `hooks/queries/wish/useWishQuery.ts`                    | `wishService`를 감싼 `useQuery`            |
 | ④ HTTP        | `apis/wish/wishService.ts`                              | ky 호출                                    |
-| ⑤ 순수 계산   | `utils/wish/resolveWishStageTitle.ts`                   | 입력 → 출력만 있는 함수 (단위 테스트 용이) |
+| ⑤ 순수 계산   | `utils/wish/resolveWishErrorAction.ts`                  | 입력 → 출력만 있는 함수 (단위 테스트 용이) |
 | ⑥ 공용 UI     | `components/ProductDetailView.tsx`                      | 여러 페이지가 같이 쓰는 로직 없는 화면     |
 
 `page.tsx`에 **허용**되는 것: metadata, 서버 fetch, 인증, redirect, route params를 Container에 넘기기. 그 외 로직은 Container로.
@@ -70,7 +70,7 @@ app  →  widgets  →  hooks  →  apis  →  Backend
 | Container       | `{PageName}Container.tsx` — **페이지 이름** 기준, 페이지당 1개, 하위 컴포넌트엔 붙이지 않음 | `PayoutAccountContainer`, `WishDetailContainer`     |
 | 도메인 폴더     | 모든 레이어에서 kebab-case                                                                  | `product-request`, `recommended-product`            |
 | 컴포넌트 파일   | PascalCase                                                                                  | `WishCard.tsx`                                      |
-| 그 외 파일·함수 | camelCase                                                                                   | `resolveWishStageTitle.ts`                          |
+| 그 외 파일·함수 | camelCase                                                                                   | `resolveWishErrorAction.ts`                         |
 | API service     | `{domain}Service.ts`, mock은 `{domain}Service.msw.ts`                                       | `wishService.msw.ts`                                |
 | Storage 헬퍼    | `{domain}Storage.ts` (순수 함수 아니어도 `utils/`에 허용)                                   | `utils/wish/wishPromptStorage.ts`                   |
 | 테스트          | 대상과 같은 폴더의 `__tests__/`                                                             | `utils/wish/__tests__/`                             |

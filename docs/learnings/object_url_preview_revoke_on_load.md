@@ -41,4 +41,4 @@ const revokePreviewUrl = () => {
 
 - 감수한 점: 렌더 중에 URL을 만들기 때문에, StrictMode 이중 렌더(개발 모드)나 로드 전에 `value`가 바뀌는 경우 해제되지 않은 URL이 1개쯤 남을 수 있다. 파일 참조 정도의 크기라 무시한다.
 - 테스트: jsdom에서는 이미지가 로드되지 않으므로 `fireEvent.load(img)` / `fireEvent.error(img)`로 해제를 검증한다.
-- 적용: [src/widgets/wish/AddImage.tsx](../../src/widgets/wish/AddImage.tsx), 테스트 [AddImage.test.tsx](../../src/widgets/wish/__tests__/AddImage.test.tsx)
+- 적용: [src/widgets/funding/AddImage.tsx](../../src/widgets/funding/AddImage.tsx), 테스트 [AddImage.test.tsx](../../src/widgets/funding/__tests__/AddImage.test.tsx)
