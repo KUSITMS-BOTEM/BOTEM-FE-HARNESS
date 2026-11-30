@@ -1,0 +1,10 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "pnpm start -p 3200",
+      "startServerReadyPattern": "Ready",
+      "numberOfRuns": 3,
+      "settings": { "extraHeaders": "{\"Cookie\":\"isLoggedIn=true\"}" }
+    }
+  }
+}

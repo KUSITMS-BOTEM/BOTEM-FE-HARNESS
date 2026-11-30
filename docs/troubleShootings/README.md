@@ -27,6 +27,7 @@
 | [a2z_two_tier_subset_kern.md](a2z_two_tier_subset_kern.md) | 최적화 | A2Z를 2단 서브셋으로 나눠 랜딩 폰트 전송량을 209KB → 141KB로 줄이고, 서브셋 도구가 버리던 글자 간격 보정(kern)을 복원 |
 | [hero_motion_css_animation.md](hero_motion_css_animation.md) | 최적화 | 랜딩 중앙 애니메이션을 CSS 애니메이션으로 옮겨 framer-motion을 빼고 TBT 358 → 140ms, Performance 0.75 → 0.85 |
 | [payout_account_transition_prefetch.md](payout_account_transition_prefetch.md) | 최적화 | 계좌 입력 화면을 미리 받아 "다음으로"를 누른 뒤의 화면 전환을 611 → 57ms로 단축 |
+| [home_lcp_image_priority_lazy_sheets.md](home_lcp_image_priority_lazy_sheets.md) | 최적화 | 홈 첫 카드 사진 우선 로딩과 닫힌 시트·다이얼로그 지연 로딩으로 첫 화면 JS 687 → 592KB, LCP 7.3s → 6.6s (MSW 빌드) |
 
 ## 새 기록 추가
 

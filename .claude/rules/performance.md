@@ -14,7 +14,7 @@ paths:
 
 - 서버 컴포넌트를 기본으로 하고 `"use client"`는 상호작용이 필요한 가장 작은 경계에만 둔다.
 - 첫 화면에 필요 없는 무거운 UI(모달·바텀시트·피커·애니메이션·차트)는 `next/dynamic`으로 지연 로딩한다.
-- 이미지는 `next/image`([code_style.md](code_style.md) 「이미지」). 첫 화면 최상단 이미지는 `priority`, 크기가 가변이면 `sizes`를 준다.
+- 이미지는 `next/image`([code_style.md](code_style.md) 「이미지」). 첫 화면 LCP 이미지는 `loading="eager"` + `fetchPriority="high"`(Next 16에서 `priority`는 deprecated), 크기가 가변이면 `sizes`를 준다.
 - 큰 라이브러리를 새로 import하기 전에 번들 영향을 확인한다(트리 셰이킹되는 named import 우선).
 
 ## 리렌더
@@ -30,6 +30,8 @@ paths:
 - 같은 데이터를 여러 곳에서 쓰면 같은 `queryKey`로 공유한다. 중복 요청을 만들지 않는다.
 
 ## 측정 → 개선 → 기록
+
+화면 단위 최적화 작업은 `/perf` 스킬로 한다. 로컬 측정 절차와 증상별 기법 목록(`.claude/skills/perf/techniques.md`)이 거기 있다.
 
 1. **측정**: Lighthouse(`lighthouserc.json`·로그인 뒤 페이지는 `lighthouserc.mock.json`(MSW 빌드라 전후 비교용), CI `lighthouse.yml`), 번들(`next build` 출력·분석기), React DevTools Profiler. 개선 전 수치를 먼저 남긴다.
 2. **개선**: 위 기법 중 측정으로 확인된 병목에만 적용한다.
