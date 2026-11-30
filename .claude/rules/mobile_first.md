@@ -25,10 +25,11 @@ paths:
 - 전체 화면 높이는 `h-screen`(`100vh`) 대신 `h-dvh`를 쓴다. iOS Safari는 주소창 유무로 `100vh`가 실제 보이는 영역보다 커서 하단이 가려진다.
 - `fixed bottom-0` 요소는 `pb-[env(safe-area-inset-bottom)]`로 홈 인디케이터 영역을 피한다.
 
-## 화면 크기 대응 (반응형)
+## 화면 크기 대응
 
-- 모바일이 기준이지만 태블릿·데스크탑 폭에서도 레이아웃이 깨지지 않아야 한다(평가 항목). 콘텐츠는 `max-w-*` + 가운데 정렬 컨테이너로 가두고, 고정 px 너비·가로 스크롤 발생을 피한다.
-- 확인 뷰포트: 360px(소형 모바일) · 390px · 768px(태블릿) · 1280px(데스크탑). 필요한 곳에만 `md:`/`lg:` breakpoint를 쓴다.
+- 화면 폭별 반응형 레이아웃(`md:`/`lg:` breakpoint)은 만들지 않는다. 앱은 `max-w-app`(440px) 한 열을 가운데 정렬해 태블릿·데스크탑에서도 같은 화면을 보여준다. 근거: [decisions/mobile_web_only_layout.md](../../docs/decisions/mobile_web_only_layout.md)
+- 화면 전체 폭에 붙는 `fixed` 요소는 `mx-auto w-full max-w-app`으로 앱 컬럼에 맞춘다. 고정 px 너비로 가로 스크롤이 생기지 않게 한다.
+- 확인 뷰포트: 360px(소형 모바일) · 390px. 넓은 화면에서는 컬럼이 가운데에 놓이고 가로 스크롤이 없는지만 본다.
 
 ## 검증
 
