@@ -3,7 +3,7 @@
 > 작성일: 2026-11-11
 > 브랜치: `feat/72-add-wish-redirect-to-detail`
 > 결론: **버튼 비활성화는 UI일 뿐이다. 중복 방지는 클릭 핸들러의 동기 ref 잠금으로 건다**
-> 2026-11-17: 현업 피드백으로 프로젝트 규칙은 optimistic `disabled` + `isPending` 2중 방어로 교체됐다([tanstack_query.md](../../.claude/rules/tanstack_query.md)). 아래 증상 기록은 보존하며, 새 방식에서도 재현되는지는 [todos/existing_code_migration.md](../todos/existing_code_migration.md)에서 확인한다.
+> 2026-11-17: 현업 피드백으로 프로젝트 규칙은 optimistic `disabled` + `isPending` 2중 방어로 교체됐다([tanstack_query.md](../../.claude/rules/tanstack_query.md)). 아래 증상 기록은 보존하며, 새 방식에서의 재현 확인 결과는 아래 2026-11-30 메모에 있다.
 > 2026-11-30: TanStack Query 5.104.2 소스에서 훅의 `onSuccess`가 끝난 뒤에 `success`로 바뀌는 것을 확인했다. 화면 전반의 버튼은 ref 대신 컴포넌트 state로 잠그고 실패 때만 푸는 방식으로 고쳤다. 현재 기준은 [tanstack_query.md](../../.claude/rules/tanstack_query.md) 「중복 클릭 방지」다.
 > 2026-11-30: `RecommendedProductDetailContainer`도 state 잠금으로 바꿨다. 데스크탑 Chromium(dev 서버)의 마우스 연타에서 중복 요청은 재현되지 않았다. 아래 「결론」의 ref 잠금은 과거 구현이다.
 

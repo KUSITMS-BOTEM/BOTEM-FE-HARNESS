@@ -70,4 +70,4 @@ paths:
 - 카카오 로그인 버튼은 [useKakaoLogin](../../src/hooks/mutations/auth/useKakaoLogin.ts)을 쓴다.
 - 사례: [PayoutAccountContainer](../../src/widgets/payout-account/PayoutAccountContainer.tsx)(이동), [NameEditContainer](../../src/widgets/user/NameEditContainer.tsx)(시트).
 
-`useRef` 동기 잠금은 규칙이 아니다. 기존 코드의 전환은 [todos/existing_code_migration.md](../../docs/todos/existing_code_migration.md).
+`useRef` 동기 잠금은 규칙이 아니다.
