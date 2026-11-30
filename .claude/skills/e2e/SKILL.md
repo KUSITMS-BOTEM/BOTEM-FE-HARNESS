@@ -39,6 +39,7 @@ Playwright의 `page.route`를 사용해 API를 모킹하고, 격리되고 결정
 **11** **커버리지 기록**: 스펙을 추가하면 [testing_guide.md](../../rules/testing_guide.md)의 커버리지 표에 사용자 흐름·핵심 assertion·의도적으로 제외한 범위를 기록하세요.
 **12** **MSW 연동**: 실제 백엔드 대신 MSW로 화면 흐름만 검증할 때는 `playwright.config.ts`의 `webServer.env`에 `NEXT_PUBLIC_MSW_ENABLED: "1"`을 설정하세요(`src/lib/MswProvider.tsx`가 이 값을 읽습니다). 이미 떠 있는 dev 서버는 이 플래그가 켜졌는지 알 수 없으므로 재사용하지 않습니다(`reuseExistingServer: false`).
 **13** **접근성 자동 검사(선택)**: 인증이 필요 없는 핵심 화면에는 `@axe-core/playwright`로 WCAG 위반 검사를 smoke에 더할 수 있습니다. critical·serious 위반 0을 기준으로 하되 수동 접근성 확인을 대체하지는 않습니다. 디자인 쪽에서 아직 못 고친 known issue는 정확한 색상값 등으로 범위를 좁혀 예외 목록에 남기고, 고쳐지면 그 예외가 깨지도록(즉 drift를 감지하도록) 설계하세요.
+**14** **발견한 앱 문제 → 이슈 초안**: 스펙을 쓰다 발견한 동작 문제는 먼저 MSW 목 데이터 때문인지 가려내세요(목에만 있는 데이터 누락·상태 미저장은 앱 문제가 아닙니다). 실제 앱에서도 생기는 문제만 모아 작업 끝에 `/issue` 양식으로 초안을 보여주고, 사용자가 고른 것만 생성하세요. 이슈를 열면 브랜치가 자동 생성되므로 묻지 않고 만들지 마세요.
 
 # 입력/출력 기대사항
 
