@@ -8,11 +8,7 @@
 
 `useRef` 잠금을 쓰는 mutation 버튼을 새 방식으로 전환한다. 확인된 후보:
 
-- `src/widgets/product-request/WishRequestContainer.tsx` (`isSubmitting`)
-- `src/widgets/user/NameEditContainer.tsx` (`isSavingRef`)
-- `src/widgets/user/BirthdayEditContainer.tsx` (`isSavingRef`)
-- `src/widgets/funding/FundingTransferGuideSheet.tsx` (`completeLockRef`)
-- `src/widgets/recommended-product/RecommendedProductDetailContainer.tsx` (기존 규칙의 예시 구현)
+- `src/widgets/recommended-product/RecommendedProductDetailContainer.tsx` (`isAddWishLockedRef`, 기존 규칙의 예시 구현)
 - 연출 없는 경로의 연타 잠금: [learnings/prefetch_before_navigation_no_loading.md](../learnings/prefetch_before_navigation_no_loading.md) 해당 화면
 
 위 목록은 `useRef` grep으로 추린 후보다. 모두가 mutation 버튼 잠금은 아니므로(예: `HomeFundingTab`의 `revealLockRef`) 전환 전에 파일별로 확인한다.

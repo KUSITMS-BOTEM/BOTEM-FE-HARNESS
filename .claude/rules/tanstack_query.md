@@ -55,4 +55,19 @@ paths:
 1. **1차 (즉시)**: 클릭하자마자 버튼을 optimistic하게 `disabled`로 바꿔 더블 클릭을 막는다.
 2. **2차 (요청 상태)**: `isPending`/`isLoading` 같은 요청 상태를 같은 버튼에 걸어 로딩 표시와 재진입을 막는다.
 
+### 잠금은 성공해도 풀지 않는다
+
+훅의 `onSuccess`가 끝나면 `isPending`은 바로 `false`가 되지만 `router.push`/`replace`와 시트 전환은 그 뒤에 일어난다. `isPending`만 걸면 버튼이 잠깐 기본 상태로 돌아와 다시 눌린다. 1차 잠금은 컴포넌트 state로 두고 로딩 표시(`states="loading"`)도 이 값에 건다.
+
+| 성공한 뒤                         | 잠금을 푸는 때                                      |
+| --------------------------------- | --------------------------------------------------- |
+| 다른 화면으로 이동                | 실패(`onError`·빈 응답)만                           |
+| 시트가 닫히거나 다음 시트가 덮음  | 실패, 그리고 시트를 다시 열 때(또는 닫힐 때)        |
+| 외부 사이트로 이동(카카오 로그인) | 실패, 그리고 `pageshow`의 `persisted`(bfcache 복원) |
+| 화면에 남아 다시 눌러야 하는 버튼 | 요청이 끝날 때 (새 탭 구매, 입금 확인, 업로드 등)   |
+
+- `isSuccess`로 대신하지 않는다. 클릭 직후를 막지 못하고, 마운트된 채 남는 시트에서는 영영 잠긴다.
+- 카카오 로그인 버튼은 [useKakaoLogin](../../src/hooks/mutations/auth/useKakaoLogin.ts)을 쓴다.
+- 사례: [PayoutAccountContainer](../../src/widgets/payout-account/PayoutAccountContainer.tsx)(이동), [NameEditContainer](../../src/widgets/user/NameEditContainer.tsx)(시트).
+
 `useRef` 동기 잠금은 규칙이 아니다. 기존 코드의 전환은 [todos/existing_code_migration.md](../../docs/todos/existing_code_migration.md).

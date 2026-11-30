@@ -25,7 +25,9 @@ POST /api/friends
 
 ## 할 일
 
-### 1. 라우트를 `/@{key}`로 변경
+### 1. 라우트를 `/@{key}`로 변경 (완료)
+
+`next.config`의 `rewrites`가 `/@{key}`를 `/share/profile/{key}`로 연결하고, proxy의 리다이렉트는 없앴다. 아래는 당시 계획이다.
 
 - App Router에서 `@`로 시작하는 폴더는 parallel route 슬롯이라 `app/@[key]`처럼 만들 수 없다. `/@:key` 요청을 내부 페이지로 rewrite한다(`next.config`의 `rewrites` 또는 `src/proxy.ts`).
 - 지금 만든 `src/app/share/profile/[userId]`, `src/proxy.ts`의 경로 매칭, 관련 테스트를 키 기준으로 바꾼다.
@@ -35,10 +37,15 @@ POST /api/friends
 
 - `GET /api/wish-profiles/{wishProfileKey}`로 교체했다. 응답은 친구 프로필과 같은 `FriendProfileResponse`(`wishesVisible`·`wishCount`·`wishes` 포함)라 `GuestFriendProfileResponse` 타입은 없앴다.
 - 서비스는 `wishProfileService.getWishProfile`(`src/apis/wish-profile/`), 훅은 `useWishProfileQuery`·`wishProfileQueryKey`(`src/hooks/queries/wish-profile/`), MSW는 `friendService.msw.ts`의 `wish-profiles` 핸들러다.
-- 라우트는 아직 `/share/profile/[wishProfileKey]`다(1번 `/@{key}` 전환 전). 키가 틀렸거나 탈퇴한 사용자면 404(`FRIEND_003`)가 오고 기존 에러 화면을 보여준다.
-- 1번을 하기 전까지 `src/proxy.ts`의 로그인 사용자 리다이렉트(`/share/profile/{값}` → `/friends/{값}`)는 키를 friendId 자리에 넣으므로 동작하지 않는다.
+- 키가 틀렸거나 탈퇴한 사용자면 404(`FRIEND_003`)가 오고 기존 에러 화면을 보여준다.
 
-### 3. 친구 맺기 흐름 구현 (API 있음, 바로 가능)
+### 3. 친구 맺기 흐름 구현 (완료, 남은 경로 1개)
+
+`GuestFriendProfileContainer`가 아래 계획과 다르게 구현했다. 카카오 버튼은 돌아올 주소를 저장해 로그인(신규 회원은 온보딩 완료) 뒤 이 화면으로 돌아오고, 로그인 상태면 여기서 친구를 맺은 뒤 `/friends/{userId}`로 보낸다.
+
+- **남은 일**: 「나도 위시 만들기」(→ `/`)로 가입하면 돌아올 주소가 없어 친구가 맺어지지 않는다. 아래 「그 밖의 남은 작업」의 기획 확인과 함께 처리한다.
+
+아래는 당시 계획이다.
 
 1. `/@{key}` 화면에 들어오는 즉시 키를 sessionStorage에 저장한다. 「카카오로 시작하기」와 「나도 위시 만들기」(→ `/`) 두 경로로 로그인하므로, 버튼을 누를 때가 아니라 페이지에 들어올 때 저장해야 둘 다 잡힌다.
    - `utils/auth/`에 `{domain}Storage.ts` 헬퍼로 둔다(`signupFlowStorage`와 같은 방식).
@@ -66,4 +73,3 @@ BE 질문(생일 표시 여부, 로그인한 친구에게 위시를 보여줄지
 - **잠금 위시 썸네일**: Figma의 잠금 썸네일(`Product Thumbnail / Type=Secret`)처럼 샘플 이미지(`src/assets/images/locked-thumbnail.png`, Figma 원본을 112px로 축소) 위에 흰색 70% + 배경 블러 + 자물쇠를 올렸다. 공개 API가 위시별 이미지를 내려주게 되면 `List`의 `thumbnailSrc`로 넘기면 샘플 대신 그 이미지에 블러가 걸린다.
 - **「나도 위시 만들기」 동작 기획 확인**: Figma 메모대로 `/`로 이동해서 카카오 버튼을 한 번 더 눌러야 한다. 바로 카카오 로그인을 시작할지 기획에 확인한다.
 - **카톡 공유 미리보기(OG)**: 공개 API가 생긴 뒤 page의 `generateMetadata`에서 서버 조회로 만든다(`/share/[fundingId]`와 같은 상황).
-- **하단 카카오 CTA 중복 클릭 방지**: 랜딩과 같이 아직 없다. 처리 방향은 [double_click_prevention.md](double_click_prevention.md)를 따른다.
