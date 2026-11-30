@@ -2,7 +2,7 @@
 
 - 분류: 최적화
 - 날짜: 2026-11-30
-- 관련: 이슈 #257, 브랜치 `refactor/257-onboarding-performance`, `src/assets/fonts/Pretendard/build-subset.mjs`, `src/app/globals.css`
+- 관련: 이슈 #257, 브랜치 `refactor/257-onboarding-performance`, `src/assets/fonts/build-subset.mjs`, `src/app/globals.css`
 
 ## 문제 상황
 
