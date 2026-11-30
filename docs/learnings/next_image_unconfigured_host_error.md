@@ -4,6 +4,8 @@
 > 브랜치: `feat/75-open-funding-bottom-sheet`
 > 결론: **`next.config`에 `images.remotePatterns`가 없는 동안, 외부 URL을 렌더링하는 `<Image>`에는 `unoptimized`를 붙인다**
 
+> 2026-11-30 갱신: S3 `botem-images`의 `product/` 경로만 `remotePatterns`에 등록해 `WishCard`에서 최적화한다. 그 밖의 주소는 위 결론대로 `unoptimized`다. 근거는 [product_image_optimization.md](../decisions/product_image_optimization.md)
+
 ## 증상 / 문제
 
 펀딩 열기 바텀시트에서 위시 목록이 스켈레톤으로 보이다가, 데이터가 도착하는 순간 `error.tsx`로 이동했다.

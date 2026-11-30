@@ -28,6 +28,9 @@
 | [hero_motion_css_animation.md](hero_motion_css_animation.md) | 최적화 | 랜딩 중앙 애니메이션을 CSS 애니메이션으로 옮겨 framer-motion을 빼고 TBT 358 → 140ms, Performance 0.75 → 0.85 |
 | [payout_account_transition_prefetch.md](payout_account_transition_prefetch.md) | 최적화 | 계좌 입력 화면을 미리 받아 "다음으로"를 누른 뒤의 화면 전환을 611 → 57ms로 단축 |
 | [home_lcp_image_priority_lazy_sheets.md](home_lcp_image_priority_lazy_sheets.md) | 최적화 | 홈 첫 카드 사진 우선 로딩과 닫힌 시트·다이얼로그 지연 로딩으로 첫 화면 JS 687 → 592KB, LCP 7.3s → 6.6s (MSW 빌드) |
+| [recommended_wish_static_title_first.md](recommended_wish_static_title_first.md) | 최적화 | 추천 위시의 제목·칩을 목록 응답 전에 보여줘 제목 글꼴 요청을 1.44 → 0.36s로 앞당김(점수·LCP는 그대로) |
+| [recommended_wish_image_priority_revert.md](recommended_wish_image_priority_revert.md) | 최적화 | 첫 6장 이미지 즉시 로딩을 적용했으나 반복 측정에서 LCP 개선이 없고 `simulate`는 5.39 → 6.27s로 나빠져 되돌림 |
+| [recommended_wish_product_image_optimization.md](recommended_wish_product_image_optimization.md) | 최적화 | 추천 위시의 720px PNG 상품 이미지를 S3 경로에 한해 Next 이미지 최적화로 바꿔 LCP 15.07 → 5.05s, Performance 71 → 80 |
 
 ## 새 기록 추가
 
