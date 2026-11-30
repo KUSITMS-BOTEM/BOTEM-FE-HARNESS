@@ -53,6 +53,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 보태기 송금 안내에서 이전을 누르면 직전 시트(편지·금액)로 돌아가게 하면 안 되나 / 금액 시트에서 다음을 누를 때 왜 "이 금액으로 확정할까요?"를 묻나 | [contribution_no_back_after_submit.md](contribution_no_back_after_submit.md) |
 | 펀딩 상세 달성률을 WebSocket/SSE 대신 폴링으로 갱신해도 되나 / 폴링 실패를 폴링 요청만 골라 조용히 넘기면 안 되나 / 값이 있으면 모든 에러를 삼키면 안 되나 | [funding_progress_polling.md](funding_progress_polling.md) |
 | 선물 인증 안내를 홈 카드 대신 배너·바텀시트로 띄우면 안 되나 / 인증 대기 카드를 인증 대상 API로 그리면 안 되나 / 구매 확인 모달에서 ESC가 왜 '아니오'가 아닌가 | [gift_verification_home_card.md](gift_verification_home_card.md) |
+| production 빌드에서 MSW를 켜면 안 되지 않나 / 로그인 뒤 페이지 Lighthouse를 실서버나 Playwright로 재면 안 되나 / MSW 빌드 점수를 실제 성능으로 봐도 되나 | [lighthouse_msw_production_build.md](lighthouse_msw_production_build.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 

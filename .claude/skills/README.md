@@ -22,6 +22,7 @@
 | [quality-review](quality-review/SKILL.md)       | **PR 작성 직전(필수)**                                           | `dev` 대비 변경분을 `code-reviewer`에 위임해 위험도별(높음/중간/낮음) 보고. 집중 포인트 우선, 접근성·비동기 3상태·성능도 점검. 수정은 사용자 확인 후. 없이 `/pr`·`gh pr create` 하면 훅이 차단 |
 | [security-review](security-review/SKILL.md)     | `src/apis/`·인증·`.env` 수정 후                                  | OWASP 기준 읽기 전용 보안 감사 리포트 출력. 해당 변경 시 훅이 턴 종료 때 호출을 지시                                                                                                           |
 | [coderabbit-review](coderabbit-review/SKILL.md) | PR에 CodeRabbit 리뷰가 달렸을 때                                 | 미해결 코멘트를 가져와 현재 코드로 검증한 뒤 반영/보류를 정리                                                                                                                                  |
+| [eval-score](eval-score/SKILL.md)               | 큐시즘 평가 기준 대비 현재 수준을 점검할 때                      | [evaluation_criteria.md](../../docs/evaluation_criteria.md)의 19개 세부 항목을 레포 근거(파일·CI·Lighthouse 결과)로 0~5점 채점해 영역별 점수·총점·등급(S~D)·부족 항목 Top 5를 출력. 읽기 전용  |
 
 ## Git · 협업
 

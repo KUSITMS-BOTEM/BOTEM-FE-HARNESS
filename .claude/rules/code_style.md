@@ -62,7 +62,7 @@ paths:
 - **`stories/`**: Storybook 문서화 파일(`*.stories.tsx`). 대상 컴포넌트와 co-location하지 않고 `src/stories/` 바로 아래 모은다 (예: `src/stories/Button.stories.tsx`)
 - **타입 관리**: 도메인 타입은 `src/types/{domain}/`에서 도메인별로 관리한다. 여러 도메인에서 공통으로 사용하는 타입은 `src/types/` 바로 아래에 정의한다. 컴포넌트·hooks·api 등 개별 파일 내부에서만 사용하는 타입은 해당 파일에 직접 정의할 수 있다. API 요청/응답을 그대로 표현하는 타입은 프론트 도메인명이 아니라 백엔드 리소스명을 따른다(`src/types/{백엔드 리소스}/`, 폴더명은 kebab-case로 표기)
 
-의존성 금지: `apis → widgets/components/hooks`, `hooks → widgets/components`, `components → apis`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직.
+의존성 금지: `apis → widgets/components/hooks`, `hooks → widgets/components`, `components → apis`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직. `utils`를 뺀 나머지는 `eslint.config.mjs`의 `no-restricted-imports`가 error로 막는다(`pnpm lint`·CI `lint` job).
 
 ## TanStack Query
 

@@ -42,10 +42,10 @@
 
 원문 아래에 덧붙인 작업용 매핑이다(원문 아님).
 
-| 항목                | 반영 위치                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| UI/UX 30%           | [design.md](design.md), `.claude/rules/mobile_first.md`(반응형), `.claude/rules/accessibility.md`(접근성), `.claude/rules/async_states.md`(로딩·오류 피드백) |
-| 코드 품질 25%       | `.claude/rules/code_style.md`, [decisions/](decisions/README.md)(기술 선택 근거), `.claude/rules/testing_guide.md`                                           |
-| API 신뢰성 15%      | `.claude/rules/async_states.md`, `.claude/skills/api-connect`, `.claude/skills/skeleton`                                                                     |
-| 워크플로우·협업 15% | `.claude/skills/{commit,pr,coderabbit-review}`, `.github/workflows/`, Husky·ESLint·Prettier                                                                  |
-| 성능·최적화 15%     | `.claude/rules/performance.md`, [troubleShootings/](troubleShootings/README.md)(전후 수치 기록), `lighthouserc.json`                                         |
+| 항목                | 반영 위치                                                                                                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI/UX 30%           | [design.md](design.md), `.claude/rules/mobile_first.md`(반응형), `.claude/rules/accessibility.md`(접근성), `.claude/rules/async_states.md`(로딩·오류 피드백)                                         |
+| 코드 품질 25%       | `.claude/rules/code_style.md`, [decisions/](decisions/README.md)(기술 선택 근거), `.claude/rules/testing_guide.md`                                                                                   |
+| API 신뢰성 15%      | `.claude/rules/async_states.md`, `.claude/skills/api-connect`, `.claude/skills/skeleton`                                                                                                             |
+| 워크플로우·협업 15% | `.claude/skills/{commit,pr,coderabbit-review}`, `.claude/skills/eval-score`(기준 대비 자가 채점), `.github/workflows/`, Husky·ESLint(계층 import 규칙)·Prettier, CI `lint` job                       |
+| 성능·최적화 15%     | `.claude/rules/performance.md`, [troubleShootings/](troubleShootings/README.md)(전후 수치 기록), `lighthouserc.json`(실제 빌드 `/`)·`lighthouserc.mock.json`(MSW 빌드 로그인 뒤 페이지, 전후 비교용) |
