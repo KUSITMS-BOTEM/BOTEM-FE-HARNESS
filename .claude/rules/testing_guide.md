@@ -63,6 +63,7 @@ paths:
 - Playwright 공식 docker 이미지 태그를 `@playwright/test` 패키지 버전과 정확히 일치시킨다 (다르면 브라우저 실행 파일을 못 찾아 실패한다).
 - 브라우저 설치 전에 typecheck를 먼저 실행한다.
 - report·trace 아티팩트는 실패했을 때만 업로드한다.
+- 실행이 끝나면(취소 제외) `.github/scripts/notifyE2eResult.mjs`가 Actions 요약과 디스코드(`BOTEM_DISCORD_PR_ISSUE_WEBHOOK_URL`)로 통과·실패·재시도 후 통과 개수와 실패 테스트를 보낸다. 결과는 `playwright.config.ts`의 CI 전용 JSON 리포터(`e2e-results.json`)에서 읽는다.
 
 ## 금지
 
