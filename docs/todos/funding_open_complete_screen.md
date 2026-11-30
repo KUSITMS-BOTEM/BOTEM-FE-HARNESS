@@ -8,7 +8,7 @@
 
 ## 할 일
 
-- 일반 펀딩 개설 완료 화면 Figma가 확정되면 `FundingOpenCompleteSheet`에 일반 variant를 추가하고, [FundingOpenSheet.tsx](../../src/widgets/funding/FundingOpenSheet.tsx)의 `handleConfirm`에서 `router.push("/home")`을 완료 시트 오픈으로 교체한다 (코드에 `TODO(디자인)` 주석이 있다).
+- 일반 펀딩 개설 완료 화면 Figma가 확정되면 `FundingOpenCompleteSheet`에 일반 variant를 추가하고, [FundingOpenSheet.tsx](../../src/widgets/funding/FundingOpenSheet.tsx)의 `handleConfirm`에서 `router.push("/home")`을 완료 시트 오픈으로 교체한다.
 - 응답의 `fundingId`·`shareUrl`을 활용한다 (공유 버튼, 닫을 때 `/funding/{fundingId}` 이동 등 — 디자인에 따라 결정).
 - 서프라이즈 개설은 `POST /api/fundings/surprise`로 별도 작업이라 이 문서 범위가 아니다. `MOCK_FUNDING_ID`와 서프라이즈 쪽 `TODO(API)`는 그때 정리한다.
 
