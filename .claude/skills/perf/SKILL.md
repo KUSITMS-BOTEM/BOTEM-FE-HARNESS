@@ -20,8 +20,8 @@ description: 화면 하나의 성능을 로컬 Lighthouse로 측정하고, 병�
 | 로그인 전 페이지 (`/` 등)                           | 실제 빌드: `pnpm build`                                                                                                         | 쿠키 없이 측정한다 (`--config` 없이 아래 옵션을 직접 준다)     |
 | 화면 전환·클릭 뒤 대기                              | Lighthouse로 안 잡힌다. 클릭 기준 시간 측정 (방법: `docs/troubleShootings/payout_account_transition_prefetch.md` 「측정 조건」) | -                                                              |
 
-- 측정 수치는 **같은 기계·같은 조건의 전후 비교**에만 쓴다. MSW 빌드는 목 지연과 MSW 라이브러리 때문에 절대값이 실제보다 나쁘다(`docs/decisions/lighthouse_msw_production_build.md`). CI 리포트 값과 로컬 값을 섞어 비교하지 않는다.
-- 로컬 CPU는 CI보다 빨라 TBT가 작게 나온다. TBT 개선은 PR의 Lighthouse 워크플로 결과로 확인한다.
+- 측정 수치는 **같은 기계·같은 조건의 전후 비교**에만 쓴다. MSW 빌드는 목 지연과 MSW 라이브러리 때문에 절대값이 실제보다 나쁘다(`docs/decisions/lighthouse_msw_production_build.md`). CI 리포트 값과 로컬 값은 근사치로만 맞대 본다.
+- CI는 CPU 감속 배율을 1.1로 낮춰 로컬(4배)과 비슷하게 맞춰 두었다(`docs/decisions/lighthouse_ci_cpu_throttling_local_match.md`). 러너마다 CPU가 달라 몇 점 차이는 정상이고, CI 점수는 표준 모바일 조건보다 높게 나온다.
 
 ## 1단계 — 기준 측정
 
@@ -85,5 +85,5 @@ description: 화면 하나의 성능을 로컬 Lighthouse로 측정하고, 병�
 - 측정 없이 기법 적용, 수치 지어내기
 - 사용자 승인 없이 기법 적용
 - 빌드·측정 중 소스 파일 수정
-- 서로 다른 기계·빌드 종류(MSW / 실제)의 수치 비교
+- 서로 다른 빌드 종류(MSW / 실제)의 수치 비교
 - 사용자의 dev 서버 종료 (`kill`)

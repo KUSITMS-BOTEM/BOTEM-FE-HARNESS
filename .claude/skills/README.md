@@ -12,7 +12,7 @@
 | [figma-to-page](figma-to-page/SKILL.md)           | Figma 페이지 링크 하나를 페이지로 만들 때  | 섹션 조합과 모션 구현. 모션 유무는 Figma MCP로 자동 판별, 디바이스 프레임 장식(StatusBar 등)은 무시. 승인 후 구현                                                                         |
 | [api-connect](api-connect/SKILL.md)               | 백엔드 API를 화면에 연결할 때              | 백엔드 레포에서 스펙을 조회해 `{domain}Service.ts`·`useQuery/useMutation` 훅·MSW mock·타입을 만들고 컴포넌트에 연결. 로딩·에러·빈 상태는 [async_states.md](../rules/async_states.md) 기준 |
 | [skeleton](skeleton/SKILL.md)                     | 로딩 중 UI가 필요할 때                     | 대상 컴포넌트의 shimmer 스켈레톤을 같은 폴더 `skeleton/`에 만들고 `isLoading` 분기를 추가 (MSW 지연 처리는 제외)                                                                          |
-| [perf](perf/SKILL.md)                             | 화면 하나의 성능을 개선할 때               | 로컬 Lighthouse 3회 측정(`scripts/`) → 병목 진단 → [techniques.md](perf/techniques.md)에서 증상에 맞는 기법 선택(승인 후 적용) → 같은 조건 재측정 → troubleShootings 기록·기법 목록 갱신 |
+| [perf](perf/SKILL.md)                             | 화면 하나의 성능을 개선할 때               | 로컬 Lighthouse 3회 측정(`scripts/`) → 병목 진단 → [techniques.md](perf/techniques.md)에서 증상에 맞는 기법 선택(승인 후 적용) → 같은 조건 재측정 → troubleShootings 기록·기법 목록 갱신. CI는 CPU 배율 1.1로 로컬과 근사하게 맞춰져 있어 CI 결과로 교차 확인 가능 |
 
 ## 테스트 · 리뷰
 

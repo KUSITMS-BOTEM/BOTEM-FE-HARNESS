@@ -54,6 +54,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 펀딩 상세 달성률을 WebSocket/SSE 대신 폴링으로 갱신해도 되나 / 폴링 실패를 폴링 요청만 골라 조용히 넘기면 안 되나 / 값이 있으면 모든 에러를 삼키면 안 되나 | [funding_progress_polling.md](funding_progress_polling.md) |
 | 선물 인증 안내를 홈 카드 대신 배너·바텀시트로 띄우면 안 되나 / 인증 대기 카드를 인증 대상 API로 그리면 안 되나 / 구매 확인 모달에서 ESC가 왜 '아니오'가 아닌가 | [gift_verification_home_card.md](gift_verification_home_card.md) |
 | production 빌드에서 MSW를 켜면 안 되지 않나 / 로그인 뒤 페이지 Lighthouse를 실서버나 Playwright로 재면 안 되나 / MSW 빌드 점수를 실제 성능으로 봐도 되나 | [lighthouse_msw_production_build.md](lighthouse_msw_production_build.md) |
+| 로컬 Lighthouse와 CI 점수가 왜 다른가 / CI CPU 감속을 1.1배로 낮추면 점수가 부풀려지지 않나 / 배율은 어떻게 다시 계산하나 | [lighthouse_ci_cpu_throttling_local_match.md](lighthouse_ci_cpu_throttling_local_match.md) |
 | 평가 기준에 반응형이 있는데 태블릿·PC breakpoint 레이아웃을 만들어야 하지 않나 / 넓은 화면에서 앱을 왜 440px 한 열로 가두나 | [mobile_web_only_layout.md](mobile_web_only_layout.md) |
 | 외부 이미지는 `unoptimized`가 관례인데 상품 이미지만 최적화해도 되나 / 캐시를 왜 31일이나 두나 / Vercel 무료 한도는 괜찮나 | [product_image_optimization.md](product_image_optimization.md) |
 
