@@ -31,6 +31,7 @@
 | [recommended_wish_static_title_first.md](recommended_wish_static_title_first.md) | 최적화 | 추천 위시의 제목·칩을 목록 응답 전에 보여줘 제목 글꼴 요청을 1.44 → 0.36s로 앞당김(점수·LCP는 그대로) |
 | [recommended_wish_image_priority_revert.md](recommended_wish_image_priority_revert.md) | 최적화 | 첫 6장 이미지 즉시 로딩을 적용했으나 반복 측정에서 LCP 개선이 없고 `simulate`는 5.39 → 6.27s로 나빠져 되돌림 |
 | [recommended_wish_product_image_optimization.md](recommended_wish_product_image_optimization.md) | 최적화 | 추천 위시의 720px PNG 상품 이미지를 S3 경로에 한해 Next 이미지 최적화로 바꿔 LCP 15.07 → 5.05s, Performance 71 → 80 |
+| [my_profile_initial_js_widget_import.md](my_profile_initial_js_widget_import.md) | 최적화 | 내 프로필이 상수 때문에 회원가입 컨테이너를 import해 날짜 선택까지 싣던 것을 끊어 첫 화면 JS 462 → 405KB (LazyMotion 전환은 실험 후 보류) |
 
 ## 새 기록 추가
 
