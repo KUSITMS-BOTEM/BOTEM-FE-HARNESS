@@ -45,6 +45,18 @@ const handleAddWish = (recommendedProductId: number) => {
 
 - 브라우저 DevTools Network 탭에서 `POST /api/wishes` 건수를 센다. Slow 4G로 고정하고, 잠금 코드를 주석 처리한 빌드와 비교해 버튼을 20회 이상 더블클릭한 결과를 기록한다.
 
+## 이후 변경 (2026-11-30)
+
+`useRef` 잠금을 컴포넌트 state 잠금으로 바꿨다([tanstack_query.md](../../.claude/rules/tanstack_query.md) 「중복 클릭 방지」). 버튼의 로딩 상태는 `isAdding || isPending`이고, 실패(`onError`)할 때만 풀린다.
+
+| 시나리오 (각 10회)               | 회당 `POST /api/wishes` | 측정 도구              |
+| -------------------------------- | ----------------------- | ---------------------- |
+| 간격 0ms 더블클릭, 응답 300ms    | 1건                     | Playwright 마우스 입력 |
+| 20ms 간격 100회 클릭, 응답 즉시  | 1건                     | Playwright 마우스 입력 |
+| 20ms 간격 100회 클릭, 응답 500ms | 1건                     | Playwright 마우스 입력 |
+
+측정 조건: 데스크탑 Chromium, 로컬 `next dev`, API 응답은 브라우저에서 가로챈 가짜 응답. 모바일 실기기·Safari는 미측정이고, 잠금을 뺀 대조군은 측정하지 않았다.
+
 ## 남은 한계
 
 - 잠금은 컨테이너 인스턴스 단위라, 같은 상품을 여러 탭이나 다른 경로로 담는 중복은 막지 못한다. 근본적으로 막으려면 백엔드의 중복 담기 방어(또는 멱등 키)가 필요하다.

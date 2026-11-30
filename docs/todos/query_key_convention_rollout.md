@@ -24,7 +24,7 @@
 | `usePayoutAccountsQuery`          | `["users", "me", "payout-accounts"]`                  | `GET /api/users/me/payout-accounts`                   | ✅   | ✅      |
 | `useMyProfileQuery`               | `["users", "me", "profile"]`                          | `GET /api/users/me/profile`                           | ✅   | ❌      |
 | `useRecommendedProductsQuery`     | `["recommended-products", category]`                  | `GET /api/recommended-products?category=`             | ✅   | ✅      |
-| `useRecommendedProductQuery`      | `["recommended-products", productId]`                 | `GET /api/recommended-products/{productId}`           | ✅   | ❌      |
+| `useRecommendedProductQuery`      | `["recommended-products", productId]`                 | `GET /api/recommended-products/{productId}`           | ✅   | ✅      |
 | `useWishesQuery`                  | `["wishes"]`                                          | `GET /api/wishes`                                     | ✅   | ✅      |
 | `useHomeWishesQuery`              | `["wishes", { size }]`                                | `GET /api/wishes?page&size`                           | ✅   | ✅      |
 | `useWishQuery`                    | `["wishes", wishId]`                                  | `GET /api/wishes/{wishId}`                            | ✅   | ✅      |
@@ -32,7 +32,7 @@
 ## 할 일
 
 - `useFundingRevealQuery`: Swagger에 없는 `GET /api/fundings/{id}/reveal`을 부른다. 대체 API `GET /api/fundings/{id}/result`에 참여자 이름이 없어 교체를 보류했다(BE 요청 중). 교체할 때 키도 `["fundings", fundingId, "result"]`로 바꾸고 `prefetchQuery` 호출부(`HomeFundingTab.tsx`)도 같이 바꾼다.
-- 키 헬퍼가 없는 훅(`useFriendsQuery`, `useFriendProfileQuery`, `useMyProfileQuery`, `useRecommendedProductQuery`)에 헬퍼를 도입해 `useQuery`와 `invalidateQueries`/`setQueryData`가 같이 쓰게 한다.
+- 키 헬퍼가 없는 훅(`useFriendsQuery`, `useFriendProfileQuery`, `useMyProfileQuery`)에 헬퍼를 도입해 `useQuery`와 `invalidateQueries`/`setQueryData`가 같이 쓰게 한다.
 - 문자열 배열을 직접 쓰는 무효화·삭제 호출을 헬퍼로 바꾼다.
   - `["users", "me"]`, `["friends"]`: `useLogoutMutation.ts`, `useWithdrawMutation.ts`, `useCompleteOnboardingMutation.ts`, `ProfileCheckContainer.tsx` (도메인 접두사 전체를 지우는 용도라 접두사 헬퍼가 필요)
 - 로그아웃·탈퇴 시 `["wish-profiles"]` 캐시는 지우지 않는다. 위시 프로필 응답은 로그인 여부에 따라 달라지므로(`wishesVisible`), 로그인 상태가 바뀔 때 이 캐시도 지울지 정한다.
@@ -41,6 +41,7 @@
 
 ## 완료
 
+- **추천 상품 도메인 (2026-11-30)**: `recommendedProductQueryKey` 헬퍼를 추가해 `recommendedProductsQueryKey` 접두사에서 상세 키를 만든다. 키 값은 그대로라 담기·삭제의 접두사 무효화에 영향이 없다.
 - **홈 도메인 (2026-11-20)**: `homeFundingsQueryKey`·`homeNoFundingQueryKey` 헬퍼를 추가하고, 입금 확인·선물 인증 완료 mutation의 `["home", "fundings"]` 직접 사용을 헬퍼로 바꿨다. 위시 담기·삭제 시 `homeNoFundingQueryKey`도 무효화한다(펀딩 없는 홈 응답에 위시 목록이 들어 있음).
 
 ## 확인 사항

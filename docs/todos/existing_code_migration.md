@@ -8,10 +8,13 @@
 
 `useRef` 잠금을 쓰는 mutation 버튼을 새 방식으로 전환한다. 확인된 후보:
 
-- `src/widgets/recommended-product/RecommendedProductDetailContainer.tsx` (`isAddWishLockedRef`, 기존 규칙의 예시 구현)
 - 연출 없는 경로의 연타 잠금: [learnings/prefetch_before_navigation_no_loading.md](../learnings/prefetch_before_navigation_no_loading.md) 해당 화면
 
 위 목록은 `useRef` grep으로 추린 후보다. 모두가 mutation 버튼 잠금은 아니므로(예: `HomeFundingTab`의 `revealLockRef`) 전환 전에 파일별로 확인한다.
+
+## 완료
+
+- **위시 담기 버튼 (2026-11-30)**: `RecommendedProductDetailContainer`의 `isAddWishLockedRef`를 컴포넌트 state 잠금(`isAdding || isPending`)으로 바꿨다. 데스크탑 Chromium 연타에서 중복 요청은 재현되지 않았다([wish_add_double_submit.md](../troubleShootings/wish_add_double_submit.md)).
 
 ## 확인 사항
 
