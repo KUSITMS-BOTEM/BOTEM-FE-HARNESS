@@ -23,6 +23,7 @@
 | [share_image_product_photo_missing_webkit.md](share_image_product_photo_missing_webkit.md) | 트러블슈팅 | WebKit에서 저장한 카드에 상품 사진이 빠지던 것을 캔버스에 한 번 그리고 0.5초 뒤 다시 그려 해결(실기기 미검증) |
 | [render_blocking_css_unused_font.md](render_blocking_css_unused_font.md) | 최적화 | 쓰지 않는 Geist 폰트가 만들던 렌더 차단 CSS와 preload를 제거 (LCP 6.9s → 6.6s, 전송량 -53KB) |
 | [pretendard_two_tier_subset.md](pretendard_two_tier_subset.md) | 최적화 | Pretendard를 화면 문구 글자와 나머지로 나눠 랜딩 폰트 전송량을 621KB → 209KB로 감소 |
+| [kakao_callback_blank_screen_waterfall.md](kakao_callback_blank_screen_waterfall.md) | 최적화 | 로그인 콜백의 빈 화면과 순차 로딩을 Suspense fallback과 프로필 확인 화면 prefetch로 개선 (스피너 약 2.1s → 0.9s) |
 
 ## 새 기록 추가
 
