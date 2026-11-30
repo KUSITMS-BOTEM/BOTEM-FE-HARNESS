@@ -29,15 +29,15 @@ CSS에서 `rest`를 먼저, `core`를 나중에 선언한다. 범위가 겹치�
 | ---------- | ------- | ------- | --------- |
 | 전송량 | 967KB | 557KB | Lighthouse 12.8 |
 | 폰트 전송량 | 621KB | 209KB | Lighthouse 12.8 |
-| FCP (중앙값) | 4357ms | 2262ms | Lighthouse 12.8 |
-| LCP (중앙값) | 6607ms | 4643ms | Lighthouse 12.8 |
-| Performance (중앙값) | 0.56 | 0.70 | Lighthouse 12.8 |
-| TBT (중앙값, 범위) | 414ms (400~419) | 442ms (326~1209) | Lighthouse 12.8 |
-| 렌더 차단 CSS 전송량 | 약 21.8KB | 약 23.8KB | Lighthouse 12.8 |
+| FCP (중앙값, 범위) | 4358ms (4358~4365) | 2260ms (2259~2265) | Lighthouse 12.8 |
+| LCP (중앙값, 범위) | 6608ms (6461~6615) | 4595ms (4508~4799) | Lighthouse 12.8 |
+| Performance (중앙값, 범위) | 0.55 (0.48~0.55) | 0.70 (0.65~0.74) | Lighthouse 12.8 |
+| TBT (중앙값, 범위) | 464ms (449~735) | 442ms (347~596) | Lighthouse 12.8 |
+| CSS 전송량 | 21KB | 23KB | Lighthouse 12.8 |
 
-측정 조건: `pnpm build` → `next start` → Lighthouse 모바일 기본값 5회. 전후 모두 `local('Pretendard …')` 항목을 지워 미설치 기기를 재현했다.
+측정 조건: 같은 코드에서 `globals.css`의 Pretendard import만 바꿔 전·후를 각각 `pnpm build`하고, 빌드를 따로 복사해 `next start`(전 3000, 후 3001 포트)로 띄운 뒤 Lighthouse 모바일 기본값으로 번갈아 7회씩 쟀다. 전후 모두 `local('Pretendard …')` 항목을 지워 미설치 기기를 재현했다.
 
-- 개선 후 측정은 같은 PC에서 다른 작업이 함께 돌던 상태이고, 빌드를 복사해 3300 포트에서 쟀다(개선 전은 3000 포트). `benchmarkIndex`가 약 3,500에서 2,200~3,300으로 낮아져 TBT와 Performance는 같은 조건의 비교가 아니다. 한가한 상태의 재측정은 `미측정`.
+- PC 속도 지표(`benchmarkIndex`)는 전 2,792~3,430, 후 2,710~3,393으로 비슷했다. TBT는 두 범위가 겹쳐 차이가 있다고 보기 어렵다.
 
 브라우저 확인(Chromium): 문구 글자와 이모지만 있으면 `rest`를 받지 않고, 문구에 없는 한글이 나오면 받는다. 두 파일에 걸친 문장의 렌더링은 기존 서브셋과 픽셀이 같았고 `html-to-image` 저장도 정상이었다.
 
