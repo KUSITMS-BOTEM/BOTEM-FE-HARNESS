@@ -5,6 +5,8 @@
 > 결론: **`next.config`에 `images.remotePatterns`가 없는 동안, 외부 URL을 렌더링하는 `<Image>`에는 `unoptimized`를 붙인다**
 
 > 2026-11-30 갱신: S3 `botem-images`의 `product/` 경로만 `remotePatterns`에 등록해 `WishCard`에서 최적화한다. 그 밖의 주소는 위 결론대로 `unoptimized`다. 근거는 [product_image_optimization.md](../decisions/product_image_optimization.md)
+>
+> 2026-12-02 갱신: 원본이 WebP로 바뀌어 위 `remotePatterns`를 삭제했다. 다시 위 결론대로 모든 외부 이미지에 `unoptimized`를 붙인다
 
 ## 증상 / 문제
 

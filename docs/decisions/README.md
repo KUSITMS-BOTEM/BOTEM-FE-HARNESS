@@ -57,7 +57,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | React 렌더 측정 도구를 왜 webpack 진입점이 아니라 instrumentation-client에서 등록하나 / 운영 번들에 들어가지 않나                                                                                                  | [react_devtools_mcp_instrumentation_client.md](react_devtools_mcp_instrumentation_client.md) |
 | 로컬 Lighthouse와 CI 점수가 왜 다른가 / CI CPU 감속을 1.1배로 낮추면 점수가 부풀려지지 않나 / 배율은 어떻게 다시 계산하나                                                                                          | [lighthouse_ci_cpu_throttling_local_match.md](lighthouse_ci_cpu_throttling_local_match.md)   |
 | 평가 기준에 반응형이 있는데 태블릿·PC breakpoint 레이아웃을 만들어야 하지 않나 / 넓은 화면에서 앱을 왜 440px 한 열로 가두나                                                                                        | [mobile_web_only_layout.md](mobile_web_only_layout.md)                                       |
-| 외부 이미지는 `unoptimized`가 관례인데 상품 이미지만 최적화해도 되나 / 캐시를 왜 31일이나 두나 / Vercel 무료 한도는 괜찮나                                                                                         | [product_image_optimization.md](product_image_optimization.md)                               |
+| 상품 이미지를 다시 Next 이미지 최적화로 받으면 안 되나 / 왜 원복했나(2026-12-02) / Vercel 무료 한도는 괜찮나                                                                                                       | [product_image_optimization.md](product_image_optimization.md)                               |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 
