@@ -62,6 +62,7 @@ accessToken은 API 호출마다 쓰는 단명 토큰(60분)이고, refreshToken(
 - `authService.postKakaoLogin` 응답 바디에는 accessToken만 있다고 가정한다(실제 스키마는 배포 후 재확인). `authService.postReissue`는 body 없이 호출한다 — refreshToken은 쿠키로 자동 전송되므로 `ReissueRequest`의 body 필드도 백엔드 쪽에서 제거/옵셔널화돼야 한다.
 - `src/proxy.ts`는 (원안 refreshToken → 현재 `isLoggedIn`) 쿠키 존재 여부만으로 가드하고, 서명/만료 검증을 추가하지 않는다. accessToken 존재 여부로 바꾸지 말 것.
 - 새로고침 시 accessToken이 메모리에서 사라지므로, 앱 진입 시 선제적으로 재발급을 시도하는 부트스트랩이 필요할 수 있다(구현 세션에서 `proxy.ts`의 서버 가드와 중복되지 않게 설계).
+  - (2026-12-01 구현) `(afterLogin)` 레이아웃이 렌더 중 `markSessionStarted()`로 표시하고, `client.ts`의 `beforeRequest`가 토큰이 없으면 첫 요청 전에 재발급을 기다린다. 게스트 화면과 로그아웃 뒤(`signedOut`)에는 하지 않는다. 경위와 수치는 [reload_token_reissue_before_first_request.md](../troubleShootings/reload_token_reissue_before_first_request.md).
 - 로그아웃 시 FE가 refreshToken 쿠키를 지울 수 없으므로, 백엔드에 로그아웃 API(쿠키를 만료시키는 `Set-Cookie` 응답)가 필요하다 — 아직 백엔드에 요청 전.
 - 관련 파일: `src/proxy.ts`, `src/store/authStore.ts`, `src/lib/client.ts`. (`src/utils/authCookie.ts`는 삭제 대상이라 더 이상 관련 파일 아님)
 - `.claude/rules/security.md` 「인증 토큰」 섹션에 이 갱신을 반영.
