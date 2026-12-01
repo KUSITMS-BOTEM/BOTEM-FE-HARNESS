@@ -6,7 +6,6 @@
 
 ## 할 일
 
-- '롤링페이퍼 보기' 버튼 동작 연결(`GET /api/fundings/{id}/rolling-paper`, 현재 onClick 없음. 생일 펀딩 마감 화면과 같이 다른 브랜치에서 작업).
 - 화면 제목·문구·선물 카드 구성을 Figma 기준으로 확정(현재는 SurpriseRevealSheet 문구를 따른 임시안).
 - 홈 공개 카드(`GET /api/home/surprise-reveals`)와 열기(`POST .../surprise/open`) 연결. 화면은 아직 없다.
 - 감사카드 발송 등 받는 사람 액션(`thankCardSent`, `GET .../surprise/thank-card-friends`) 배치.
