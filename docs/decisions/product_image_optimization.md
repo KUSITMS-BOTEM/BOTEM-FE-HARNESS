@@ -39,5 +39,6 @@
 
 - 최적화 대상 경로는 [productImage.ts](../../src/constants/productImage.ts) 한 곳에서 정한다. `next.config.ts`와 화면이 같은 값을 쓴다
 - 쿼리 문자열이 붙은 주소는 대상이 아니다. 대상이 아니면 원본을 그대로 보여준다
-- `WishCard`를 쓰는 홈 위시 목록에도 적용된다. 상품 상세·펀딩 화면은 그대로다
+- `WishCard`를 쓰는 홈 위시 목록에도 적용된다. 상품 상세 화면은 그대로다
+- 2026-12-01(이슈 #277): 펀딩 진행률 카드의 상품 썸네일에도 적용했다. 판단은 [useOptimizedImage.ts](../../src/hooks/useOptimizedImage.ts)에 모았다. 이미지로 저장하는 카드(`FundingBragCard`)는 원본 그대로다 ([share_page_hidden_card_lcp.md](../troubleShootings/share_page_hidden_card_lcp.md))
 - **다시 볼 때:** 새 WebP 이미지로 교체한 뒤에는 최적화로 줄어드는 양이 작아진다. 전후를 측정해 이 설정을 유지할지 정한다
