@@ -33,6 +33,8 @@ paths:
 | `OK`만 오고 변경된 값이 없다   | `invalidateQueries`로 다시 조회   |
 | 요청이 반영된 값이 응답에 온다 | `setQueryData`로 캐시에 바로 쓴다 |
 
+`onMutate`로 응답 전에 캐시를 바꾸는 낙관적 갱신은 목록에서 반복 처리하고 실행 취소가 있는 화면에만 쓴다. 실패하면 이전 값으로 되돌리고 `onSettled`에서 무효화한다. 사례: [useDecideContributionsMutation](../../src/hooks/mutations/contribution/useDecideContributionsMutation.ts).
+
 ### 등록·삭제는 연관 캐시를 함께 반영한다
 
 등록(POST)과 삭제(DELETE)는 대상 리소스의 목록·상세뿐 아니라 **그 리소스를 참조해 보여주는 다른 도메인의 캐시**도 바꾼다. mutation을 만들 때 "이 변경을 화면 어디에서 보여주는가"를 먼저 나열하고, 아래 기준으로 처리한다.
