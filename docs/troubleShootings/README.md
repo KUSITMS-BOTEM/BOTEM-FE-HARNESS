@@ -37,6 +37,7 @@
 | [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md) | 최적화 | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s, 홈 목 사진을 정적 파일로 바꿔 `/home` 75 → 79 (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림) |
 | [share_page_hidden_card_lcp.md](share_page_hidden_card_lcp.md) | 최적화 | 공유 페이지의 진행률 카드를 JS 전에 보여주고 상품 사진·닫힌 시트·장식 마스크를 손봐 LCP 4.25 → 0.62s(`devtools` 5.20 → 2.42s), 전송량 868 → 427KB |
 | [funding_detail_lazy_sheets.md](funding_detail_lazy_sheets.md) | 최적화 | 펀딩 상세의 닫힌 시트·플로우 12개를 지연 로딩해 첫 화면 JS 518 → 432KB, LCP 5,539 → 5,242ms (MSW 빌드) |
+| [rolling_paper_page_performance.md](rolling_paper_page_performance.md) | 최적화 | 롤링페이퍼 편지 사진을 원본으로 올리던 것을 업로드 때 긴 변 1080px로 줄여, 1.6Mbps에서 사진 2장 대기 54.6s → 6.4s (합성 사진, Lighthouse는 서비스워커 요청을 감속하지 않아 프록시로 측정) |
 
 ## 새 기록 추가
 
