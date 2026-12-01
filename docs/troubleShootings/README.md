@@ -33,7 +33,7 @@
 | [recommended_wish_product_image_optimization.md](recommended_wish_product_image_optimization.md) | 최적화 | 추천 위시의 720px PNG 상품 이미지를 S3 경로에 한해 Next 이미지 최적화로 바꿔 LCP 15.07 → 5.05s, Performance 71 → 80 |
 | [my_profile_initial_js_widget_import.md](my_profile_initial_js_widget_import.md) | 최적화 | 내 프로필이 상수 때문에 회원가입 컨테이너를 import해 날짜 선택까지 싣던 것을 끊어 첫 화면 JS 462 → 405KB (LazyMotion 전환은 실험 후 보류) |
 | [reload_token_reissue_before_first_request.md](reload_token_reissue_before_first_request.md) | 최적화 | 새로고침 직후 토큰 없이 보내 401 → 재발급 → 재시도하던 것을 로그인 화면에서 첫 요청 전 재발급으로 바꿔 401 0건, 데이터 도착 약 −310ms (401 재현 MSW 빌드, 운영은 미측정) |
-| [home_no_funding_parallel_request.md](home_no_funding_parallel_request.md) | 최적화 | 펀딩 목록 응답 뒤에 나가던 no-funding 요청을 동시에 보내 펀딩 없는 홈 LCP 2,284 → 1,482ms (펀딩 있는 홈은 409 요청 1건 증가, HOME_001 재시도 제외) |
+| [home_no_funding_parallel_request.md](home_no_funding_parallel_request.md) | 최적화 | 펀딩 목록 응답 뒤에 나가던 no-funding 요청을 동시에 보내 펀딩 없는 홈 LCP 2,284 → 1,482ms였으나, 펀딩 있는 홈의 409가 콘솔 에러로 잡혀 권장사항 100 → 96이 돼 되돌림(BE 응답 변경 요청) |
 | [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md) | 최적화 | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s, 홈 목 사진을 정적 파일로 바꿔 `/home` 75 → 79 (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림) |
 
 ## 새 기록 추가
