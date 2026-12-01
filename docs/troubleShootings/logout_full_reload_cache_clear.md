@@ -30,7 +30,10 @@ sessionStorage에 persist되는 선물 바꾸기 store(`botem-gift-change`)와 �
 - `clearSignedOutSession()`을 새로 만들어 로그아웃·탈퇴 mutation의 `onSuccess`가 함께 쓴다.
   - `markSignedOut()`: 새로고침 전에 끝나는 요청의 401을 인증 만료로 안내하지 않게 한다
   - 새로고침에도 남는 sessionStorage 3개(`botem-gift-change`, `shouldShowWishPrompt`, `signupFlow`)를 지운다
-- 호출부 세 곳(`handleLogoutClick`, `handleWithdrawClick`, 회원가입 뒤로가기)은 성공하면 `window.location.replace("/")`로 이동한다.
+- 성공하면 로그아웃·탈퇴 mutation의 `onSuccess`가 `clearSignedOutSession()` 뒤 `window.location.replace("/")`로 이동한다.
+  - 처음에는 호출부 세 곳(`handleLogoutClick`, `handleWithdrawClick`, 회원가입 뒤로가기)이 `mutate(…, { onSuccess })`로 이동했다.
+  - PR 리뷰(CodeRabbit)에서 문제가 나왔다. 응답 전에 화면을 떠나 언마운트되면 TanStack Query가 `mutate`에 넘긴 콜백을 실행하지 않는다. 예를 들어 탈퇴 중에도 내 프로필의 뒤로가기는 잠기지 않는다. 그러면 새로고침이 빠지고 캐시가 남는다.
+  - 그래서 언마운트와 관계없이 실행되는 훅의 `onSuccess`로 이동을 옮겼다. 호출부에는 실패 때 잠금을 푸는 처리만 남았다.
 - 새로고침이 대신하는 `removeQueries`·`guestBotemStore.reset()` 호출은 지웠다(비회원 비밀번호 store는 persist하지 않아 새로고침으로 사라진다).
 
 ## 개선 결과

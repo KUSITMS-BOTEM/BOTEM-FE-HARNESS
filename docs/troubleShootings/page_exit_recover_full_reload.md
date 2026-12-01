@@ -28,7 +28,10 @@
 ## 해결
 
 - `exitPage(type, onComplete, { recover = true } = {})`: 선택 인자를 추가했다. `recover: false`면 이동 콜백만 부르고 복구 타이머를 걸지 않는다. 인자를 넘기지 않는 기존 호출부 17곳은 동작이 그대로다.
-- 회원가입 뒤로가기는 `exitPage("slide", () => window.location.replace("/"), { recover: false })`로 이동한다.
+- 회원가입 뒤로가기는 `exitPage("slide", () => {}, { recover: false })`를 쓴다.
+  - 처음에는 이동 콜백에서 `window.location.replace("/")`를 불렀다.
+  - 이후 PR 리뷰 반영으로 새로고침을 로그아웃 훅의 `onSuccess`가 맡게 됐다([선행 사례](logout_full_reload_cache_clear.md) 「해결」).
+  - 그래서 이 화면은 새 문서가 올 때까지 밀려나기만 한다. 복구를 꺼야 하는 이유는 그대로다.
 - 단위 테스트를 추가했다(`src/hooks/__tests__/usePageExit.test.ts`). `recover: false`로 이동하면 걸린 타이머가 0개이고, 1.5초가 지나도 퇴장 상태가 유지되는지 검증한다.
 
 ## 개선 결과
