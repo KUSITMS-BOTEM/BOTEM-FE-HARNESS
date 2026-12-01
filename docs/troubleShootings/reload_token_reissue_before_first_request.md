@@ -27,7 +27,8 @@
 
 - `src/apis/client.ts`: 모듈 변수 `hasSession`과 `markSessionStarted()`를 추가했다. `beforeRequest`는 `accessToken ? isTokenExpired(accessToken) : hasSession && !signedOut`일 때 먼저 재발급을 기다린다. 동시에 나가는 요청은 기존 `refreshPromise` 하나를 같이 기다리므로 reissue는 한 번만 나간다.
 - `src/app/(afterLogin)/layout.tsx`: 렌더 중에 `markSessionStarted()`를 부른다. 자식 쿼리는 자식 effect에서 요청을 시작하는데, 자식 effect는 부모 effect보다 먼저 실행된다. 그래서 부모 effect에서 표시하면 이미 늦다. 렌더는 부모가 먼저이고, 값을 true로만 바꾸므로 여러 번 불려도 결과가 같다.
-- 로그아웃 뒤(`signedOut`)와 게스트 화면은 지금처럼 토큰 없이 보낸다. 선제 재발급이 거부되면 원요청을 보내지 않고 기존과 같이 AUTH_EXPIRED로 끝난다.
+- 로그아웃 뒤(`signedOut`)와 게스트 화면은 지금처럼 토큰 없이 보낸다.
+- (PR 리뷰 반영) 재발급이 인증 거부로 실패하면 `sessionRejected`를 켜서, 이후 요청은 예전처럼 토큰 없이 보낸다. 레이아웃이 다시 렌더되면서 세션 표시가 또 켜져도 이 값은 그대로 유지된다. 안 그러면 만료 뒤 앱 안에서 이동한 게스트 `/share` 요청까지 재발급에 막혀 `AUTH_EXPIRED`로 끝난다. 선제 재발급이 거부되면 원요청을 보내지 않고 기존과 같이 AUTH_EXPIRED로 끝난다.
 - `src/mocks/requireAccessTokenHandler.ts`, `src/mocks/browser.ts`: 측정 빌드 전용 401 재현.
 - 단위 테스트 4건(`src/apis/__tests__/client.test.ts`): 재발급을 한 번만 하고 401 없이 토큰을 싣는지, 게스트와 로그아웃 뒤에는 재발급하지 않는지, 선제 재발급이 거부되면 원요청을 보내지 않는지 확인한다.
 
