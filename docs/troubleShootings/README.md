@@ -38,6 +38,9 @@
 | [share_page_hidden_card_lcp.md](share_page_hidden_card_lcp.md)                                   | 최적화     | 공유 페이지의 진행률 카드를 JS 전에 보여주고 상품 사진·닫힌 시트·장식 마스크를 손봐 LCP 4.25 → 0.62s(`devtools` 5.20 → 2.42s), 전송량 868 → 427KB                                         |
 | [funding_detail_lazy_sheets.md](funding_detail_lazy_sheets.md)                                   | 최적화     | 펀딩 상세의 닫힌 시트·플로우 12개를 지연 로딩해 첫 화면 JS 518 → 432KB, LCP 5,539 → 5,242ms (MSW 빌드). 코드 로딩 실패는 재시도 후 그 시트만 안내                                         |
 | [rolling_paper_page_performance.md](rolling_paper_page_performance.md)                           | 최적화     | 롤링페이퍼 편지 사진을 원본으로 올리던 것을 업로드 때 긴 변 1080px로 줄여, 1.6Mbps에서 사진 2장 대기 54.6s → 6.4s (합성 사진, Lighthouse는 서비스워커 요청을 감속하지 않아 프록시로 측정) |
+| [logout_full_reload_cache_clear.md](logout_full_reload_cache_clear.md)                           | 트러블슈팅 | 로그아웃·탈퇴 뒤 이전 계정 캐시가 남던 것(지운 키도 남은 화면이 다시 채움)을 전체 새로고침으로 바꿔 남은 쿼리 9 → 0개, sessionStorage 2 → 0개                                             |
+| [recommended_funding_badge_in_progress.md](recommended_funding_badge_in_progress.md)             | 트러블슈팅 | 추천 상품 '펀딩 중' 뱃지를 `fundingId`로 판단해 마감된 펀딩에도 붙던 것을 BE 문서대로 `fundingInProgress`로 수정                                                                          |
+| [recommended_product_stale_time_hold.md](recommended_product_stale_time_hold.md)                 | 최적화     | 추천 상품 `staleTime`은 재진입 요청 4 → 2건(추정)이지만 화면 반응 차이가 없고 '펀딩 중' 표시가 틀릴 위험이 있어 측정 후 보류                                                              |
 
 ## 새 기록 추가
 

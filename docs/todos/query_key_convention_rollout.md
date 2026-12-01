@@ -34,8 +34,7 @@
 - `useFundingRevealQuery`: Swagger에 없는 `GET /api/fundings/{id}/reveal`을 부른다. 대체 API `GET /api/fundings/{id}/result`에 참여자 이름이 없어 교체를 보류했다(BE 요청 중). 교체할 때 키도 `["fundings", fundingId, "result"]`로 바꾸고 `prefetchQuery` 호출부(`HomeFundingTab.tsx`)도 같이 바꾼다.
 - 키 헬퍼가 없는 훅(`useFriendsQuery`, `useFriendProfileQuery`, `useMyProfileQuery`)에 헬퍼를 도입해 `useQuery`와 `invalidateQueries`/`setQueryData`가 같이 쓰게 한다.
 - 문자열 배열을 직접 쓰는 무효화·삭제 호출을 헬퍼로 바꾼다.
-  - `["users", "me"]`, `["friends"]`: `useLogoutMutation.ts`, `useWithdrawMutation.ts`, `useCompleteOnboardingMutation.ts`, `ProfileCheckContainer.tsx` (도메인 접두사 전체를 지우는 용도라 접두사 헬퍼가 필요)
-- 로그아웃·탈퇴 시 `["wish-profiles"]` 캐시는 지우지 않는다. 위시 프로필 응답은 로그인 여부에 따라 달라지므로(`wishesVisible`), 로그인 상태가 바뀔 때 이 캐시도 지울지 정한다.
+  - `["users", "me"]`: `useCompleteOnboardingMutation.ts` (도메인 접두사 전체를 지우는 용도라 접두사 헬퍼가 필요)
 - **도메인 단위로 한 번에 전환한다.** 키만 부분 전환하면 `invalidateQueries` 같은 호출이 prefix 불일치로 조용히 무효화에 실패한다.
 - 키를 단언하는 테스트(예: `useUpdateContributionStatusMutation.test.ts`)도 함께 수정한다.
 
@@ -47,4 +46,3 @@
 ## 확인 사항
 
 - mutation별로 응답 본문이 `OK`뿐인지(`invalidateQueries`) 반영된 값이 오는지(`setQueryData`)도 이번에 같이 점검할지 결정한다. 현재 호출부는 `invalidateQueries`·`setQueryData`를 규칙 신설 전 기준으로 골랐다.
-- 로그아웃 시 캐시 정리([logout_cache_clear.md](logout_cache_clear.md))가 키 이름에 의존하므로 전환 후에도 같은 범위를 지우는지 확인한다.
