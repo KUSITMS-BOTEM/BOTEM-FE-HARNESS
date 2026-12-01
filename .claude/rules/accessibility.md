@@ -27,12 +27,15 @@ paths:
 
 - 모든 상호작용 요소를 Tab으로 도달·Enter/Space로 조작할 수 있어야 한다. `tabIndex`는 `0`/`-1`만 쓴다(양수 금지).
 - 포커스 표시를 지우지 않는다(`outline-none` 단독 사용 금지 — 대체 `focus-visible:` 스타일을 함께 준다).
-- Dialog·BottomSheet 같은 오버레이는 열릴 때 포커스를 안으로 옮기고, Esc로 닫히며, 닫힌 뒤 트리거로 포커스를 돌려준다. 기존 `Dialog`·`BottomSheet`(`<dialog>` 기반)를 재사용하고 새로 만들지 않는다.
+- Dialog·BottomSheet 같은 오버레이는 열릴 때 포커스를 안으로 옮기고, Esc로 닫히며, 닫힌 뒤 트리거로 포커스를 돌려준다. 기존 `Dialog`·`BottomSheet`(`<dialog>` 기반)를 재사용하고 새로 만들지 않는다. 시트 위에 뜨는 팝오버의 Esc는 팝오버만 닫고 바깥 시트는 남긴다.
+  - 이 동선은 [e2e/keyboard/overlay-focus.spec.ts](../../e2e/keyboard/overlay-focus.spec.ts)가 검증한다. 새 오버레이(시트·확인 창·팝오버·펼침 메뉴)를 만들면 이 스펙의 `CASES`에 한 줄 추가한다.
 - 커스텀 위젯(Combobox·휠 선택 등)은 마우스·터치 경로만 만들지 말고 키보드 경로도 같이 구현한다.
 
 ## 검증
 
 - 작업 후 Tab만으로 핵심 동작이 끝까지 되는지 한 번 확인한다.
-- 자동 검사가 PR을 막는다: `pnpm lint`(jsx-a11y recommended), Storybook 스토리별 axe(CI `storybook-a11y` 잡), E2E 화면별 `expectNoA11yViolations`(`e2e/a11y.ts`). 색 대비만 디자인 결정으로 빼 두었다([decisions/a11y_color_contrast_excluded.md](../../docs/decisions/a11y_color_contrast_excluded.md)). 규칙을 끌 때는 줄·스토리 단위로 끄고 이유를 적는다.
+- 자동 검사가 PR마다 돈다: `pnpm lint`(jsx-a11y recommended), Storybook 스토리별 axe(CI `storybook-a11y` 잡), E2E 화면별 `expectNoA11yViolations`(`e2e/a11y.ts`)와 키보드 동선 스펙. `dev`의 필수 체크는 `unit-test`뿐이라 이 잡들이 실패해도 머지가 막히지는 않으니, 실패하면 머지 전에 고친다. 규칙을 끌 때는 줄·스토리 단위로 끄고 이유를 적는다.
+- 색 대비는 토큰 문제라 디자인 결정으로 넘겼다([decisions/a11y_color_contrast_excluded.md](../../docs/decisions/a11y_color_contrast_excluded.md)). Storybook에서는 끄고, E2E에서는 알려진 토큰 조합(`KNOWN_LOW_CONTRAST`)만 허용한다. 목록 밖 조합이 나오면 새 대비 문제이니 목록에 넣지 말고 색을 고친다.
+- `figma-to-component`·`figma-to-page`는 결과 보고 전에 `a11y-reviewer` 에이전트로 검토받는다. 그 밖의 UI 변경도 "접근성 리뷰해줘"로 같은 에이전트를 쓸 수 있다.
 - Lighthouse 접근성 점수는 `lighthouserc.json`에서 0.9 이상을 기준으로 둔다. 점수가 내려가면 원인 항목을 고친다.
 - 접근성 범위를 의도적으로 제외해야 하면 임의로 넘기지 말고 사용자에게 확인하고 [decisions/](../../docs/decisions/README.md)에 기록한다.
