@@ -43,9 +43,15 @@
 | `/friends` 401 응답 수 | 2 | 0 |
 | `/friends` 친구 목록 응답 완료 | 1,453ms | 1,145ms (−308ms) |
 | `/friends` observed LCP | 335ms | 334ms (데이터 전에 그리는 요소라 그대로) |
+| `/my/profile` 401 응답 수 | 1 | 0 |
+| `/my/profile` 프로필 응답 완료 | 951ms | 649ms (−302ms) |
+| `/my/profile` observed LCP | 957ms | 668ms (−289ms) |
+
+- `/my/profile`은 나중에 따로 쟀다. 개선 전은 `client.ts`·`(afterLogin)/layout.tsx`·`client.test.ts`만 커밋 `620ed70`(401 재현 목만 있는 상태)으로 잠시 되돌려 빌드했고, 개선 후는 `9502fda`로 빌드했다. 두 빌드 모두 Lighthouse 점수 84, simLCP 약 4.49s로 같았다. 시뮬레이션 LCP는 JS 실행 경로가 좌우해 이 변경이 반영되지 않는다.
+- 운영 `/my/profile` 개선 전(같은 MCP trace 조건, 3회): LCP 7,119 · 6,953 · 7,077ms. 프로필 API 401 → 재발급 → 다시 요청에 1,554 · 1,526 · 1,510ms가 걸렸고, LCP 요소가 프로필 응답 뒤에 그리는 문구라 이 시간이 LCP에 그대로 더해졌다.
 
 - 로컬은 왕복이 수 ms라 줄어든 시간 대부분이 재시도 backoff(300ms)다. 운영은 401 왕복(preflight 포함)이 약 600ms라 더 많이 줄 것으로 예상한다.
-- **운영 전후: 미측정.** 배포 뒤 같은 조건(Chrome DevTools MCP `performance_start_trace`, 모바일 412×823×1.75, CPU 4배, Slow 4G, `ignoreCache`, 페이지당 3회)으로 `/home`과 `/friends`를 다시 재서 LCP와 401 유무를 이 표에 더한다. 개선 전 운영 LCP는 `/home` 7,788 · 7,347 · 7,256ms, `/friends` 6,644 · 7,355 · 7,367ms다.
+- **운영 전후: 미측정.** 배포 뒤 같은 조건(Chrome DevTools MCP `performance_start_trace`, 모바일 412×823×1.75, CPU 4배, Slow 4G, `ignoreCache`, 페이지당 3회)으로 `/home`·`/friends`·`/my/profile`을 다시 재서 LCP와 401 유무를 이 표에 더한다. 개선 전 운영 LCP는 `/home` 7,788 · 7,347 · 7,256ms, `/friends` 6,644 · 7,355 · 7,367ms다.
 - Lighthouse 시뮬레이션 점수(80~83)와 simLCP는 실행마다 흔들리고 방향도 일정하지 않아 판단 근거로 쓰지 않았다.
 
 ## 남은 한계
