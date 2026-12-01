@@ -36,6 +36,7 @@
 | [home_no_funding_parallel_request.md](home_no_funding_parallel_request.md) | 최적화 | 펀딩 목록 응답 뒤에 나가던 no-funding 요청을 동시에 보내 펀딩 없는 홈 LCP 2,284 → 1,482ms였으나, 펀딩 있는 홈의 409가 콘솔 에러로 잡혀 권장사항 100 → 96이 돼 되돌림(BE 응답 변경 요청) |
 | [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md) | 최적화 | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s, 홈 목 사진을 정적 파일로 바꿔 `/home` 75 → 79 (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림) |
 | [share_page_hidden_card_lcp.md](share_page_hidden_card_lcp.md) | 최적화 | 공유 페이지의 진행률 카드를 JS 전에 보여주고 상품 사진·닫힌 시트·장식 마스크를 손봐 LCP 4.25 → 0.62s(`devtools` 5.20 → 2.42s), 전송량 868 → 427KB |
+| [funding_detail_lazy_sheets.md](funding_detail_lazy_sheets.md) | 최적화 | 펀딩 상세의 닫힌 시트·플로우 12개를 지연 로딩해 첫 화면 JS 518 → 432KB, LCP 5,539 → 5,242ms (MSW 빌드) |
 
 ## 새 기록 추가
 
