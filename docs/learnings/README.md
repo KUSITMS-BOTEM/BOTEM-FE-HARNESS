@@ -21,6 +21,8 @@
 | 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                       | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
 | 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김         | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
 | 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음                    | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md)               |
+| 임시 폴더에서 돌리려던 빌드가 레포 루트에서 실행돼 `.next/`가 덮이고, 떠 있던 `next start`의 JS가 404                   | [build_ran_in_repo_root_after_failed_cd.md](build_ran_in_repo_root_after_failed_cd.md)                       |
+| Playwright WebKit에서 `document.fonts.ready`를 기다리는 `page.evaluate`가 끝나지 않음                                   | [webkit_document_fonts_ready_pending.md](webkit_document_fonts_ready_pending.md)                             |
 
 ## 패턴 — 구현·설계 시 참고
 
@@ -35,6 +37,7 @@
 | 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md)             |
 | API 응답을 기다린 뒤 외부 링크를 새 탭으로 열어야 할 때 — 클릭 즉시 빈 탭을 열고 응답 후 이동, 새 탭이 막히면 지금 탭에서 이동 (`openPendingTab`)                                        | [open_tab_after_async_popup_blocked.md](open_tab_after_async_popup_blocked.md)           |
 | 리렌더·느린 상호작용을 Claude에게 측정시키는 법(Chrome DevTools MCP 설정·부탁 예시·결과 보는 곳)                                                                                         | [react_render_measurement_mcp_usage.md](react_render_measurement_mcp_usage.md)           |
+| DOM을 이미지로 저장하는 코드의 글꼴을 바꿀 때 — `local()` 제거 후 픽셀 비교와 대조군                                                                                                     | [captured_image_font_verification.md](captured_image_font_verification.md)               |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
