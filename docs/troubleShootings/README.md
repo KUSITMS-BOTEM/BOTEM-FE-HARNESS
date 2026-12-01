@@ -43,6 +43,7 @@
 | [recommended_funding_badge_in_progress.md](recommended_funding_badge_in_progress.md)             | 트러블슈팅 | 추천 상품 '펀딩 중' 뱃지를 `fundingId`로 판단해 마감된 펀딩에도 붙던 것을 BE 문서대로 `fundingInProgress`로 수정                                                                          |
 | [recommended_product_stale_time_hold.md](recommended_product_stale_time_hold.md)                 | 최적화     | 추천 상품 `staleTime`은 재진입 요청 4 → 2건(추정)이지만 화면 반응 차이가 없고 '펀딩 중' 표시가 틀릴 위험이 있어 측정 후 보류                                                              |
 | [share_image_font_embed_delay.md](share_image_font_embed_delay.md)                               | 최적화     | 공유 이미지를 만들며 글꼴 16개를 다시 받던 것을 카드 글자에 필요한 글꼴만 넣어, "공유하기" → 공유창 10.2 → 1.7s (제한 네트워크·CPU, 실기기 미측정)                                        |
+| [complete_page_transition_prefetch.md](complete_page_transition_prefetch.md)                     | 최적화     | 동적 라우트인 완료 화면을 마지막 입력 단계에서 `full` prefetch해 "완료하기" → URL 전환 1.03 → 0.51s (기본 `router.prefetch`는 효과 없음, 회원·실기기 미측정)                              |
 
 ## 새 기록 추가
 
