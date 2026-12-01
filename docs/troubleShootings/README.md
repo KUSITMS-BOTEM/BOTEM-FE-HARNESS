@@ -6,38 +6,38 @@
 
 ## 기록
 
-| 사례                                                                   | 분류       | 한 줄 요약                                                                                                           |
-| ---------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| [wish_add_cache_prefill.md](wish_add_cache_prefill.md)                 | 최적화     | 위시 담기 직후 상세 진입 시 스켈레톤이 뜨던 것을 캐시 프리필로 제거                                                  |
-| [wish_add_double_submit.md](wish_add_double_submit.md)                 | 트러블슈팅 | isPending 비활성화로도 새던 담기 버튼 연타 중복 요청을 ref 동기 잠금으로 차단 (이후 state 잠금으로 전환)             |
-| [funding_cta_keyboard_hide.md](funding_cta_keyboard_hide.md)           | 트러블슈팅 | 모바일 키보드 위에 뜨던 펀딩 정보 하단 CTA를 텍스트 필드 focus·blur로 숨김                                           |
-| [rolling_paper_card_click_area.md](rolling_paper_card_click_area.md)   | 트러블슈팅 | 겹쳐 쌓인 투명 래퍼가 클릭을 가로채 편지지 왼쪽 띠만 눌리던 것을 pointer-events로 해결                               |
-| [token_reissue_failure_handling.md](token_reissue_failure_handling.md) | 트러블슈팅 | 토큰 재발급 실패 시 약 7초 지연·이동 없음·일시 장애의 로그아웃 오인을 재시도 제외, 장애 구분, isLoggedIn 삭제로 해결 |
-| [user_input_xss_url_guard.md](user_input_xss_url_guard.md)             | 트러블슈팅 | 입력 컴포넌트 XSS 점검 결과 DOMPurify 대신 서버 productUrl의 window.open에 기존 isValidUrl 검증을 적용               |
-| [server_component_msw.md](server_component_msw.md)                     | 트러블슈팅 | 목 모드에서도 서버 컴포넌트 fetch가 MSW를 안 타 실서버 변경에 터지던 것을 msw/node + instrumentation으로 해결        |
-| [gift_choice_popup_blocked.md](gift_choice_popup_blocked.md)           | 트러블슈팅 | 선물 선택 API 응답 뒤 쿠팡 새 탭이 팝업 차단될 때를 대비해 빈 탭 선오픈 + 차단 시 지금 탭 이동으로 처리              |
-| [remaining_amount_client_estimate.md](remaining_amount_client_estimate.md) | 트러블슈팅 | 정수 달성률로 역산한 남은 금액이 서버 검증(FUNDING_022)과 어긋나던 것을 서버 `remainingAmount` 필드 사용으로 해결 |
-| [share_skeleton_hydrate_overwrite.md](share_skeleton_hydrate_overwrite.md) | 트러블슈팅 | 보태기 완료 후 공유 화면 스켈레톤이 안 풀리던 것을 회원에게 서버 hydrate를 건너뛰어 해결(dataUpdateCount 되감김) |
-| [home_error_dialog_loop.md](home_error_dialog_loop.md) | 트러블슈팅 | 서버 500·정상 409가 전역 다이얼로그로 반복되던 것을 메뉴 열 때만 조회 + 호출부 quiet 조회로 해결 |
-| [share_link_login_return_after_expiry.md](share_link_login_return_after_expiry.md) | 트러블슈팅 | 인앱에서 인증 만료 후 로그인하면 /home으로 가던 것을 만료 시 /share 경로 저장 + 랜딩 로그인 이어받기로 해결(실기기 미검증) |
-| [share_image_product_photo_missing_webkit.md](share_image_product_photo_missing_webkit.md) | 트러블슈팅 | WebKit에서 저장한 카드에 상품 사진이 빠지던 것을 캔버스에 한 번 그리고 0.5초 뒤 다시 그려 해결(실기기 미검증) |
-| [render_blocking_css_unused_font.md](render_blocking_css_unused_font.md) | 최적화 | 쓰지 않는 Geist 폰트가 만들던 렌더 차단 CSS와 preload를 제거 (LCP 6.9s → 6.6s, 전송량 -53KB) |
-| [pretendard_two_tier_subset.md](pretendard_two_tier_subset.md) | 최적화 | Pretendard를 화면 문구 글자와 나머지로 나눠 랜딩 폰트 전송량을 621KB → 209KB로 감소 |
-| [kakao_callback_blank_screen_waterfall.md](kakao_callback_blank_screen_waterfall.md) | 최적화 | 로그인 콜백의 빈 화면과 순차 로딩을 Suspense fallback과 프로필 확인 화면 prefetch로 개선 (스피너 약 2.1s → 0.9s) |
-| [a2z_two_tier_subset_kern.md](a2z_two_tier_subset_kern.md) | 최적화 | A2Z를 2단 서브셋으로 나눠 랜딩 폰트 전송량을 209KB → 141KB로 줄이고, 서브셋 도구가 버리던 글자 간격 보정(kern)을 복원 |
-| [hero_motion_css_animation.md](hero_motion_css_animation.md) | 최적화 | 랜딩 중앙 애니메이션을 CSS 애니메이션으로 옮겨 framer-motion을 빼고 TBT 358 → 140ms, Performance 0.75 → 0.85 |
-| [payout_account_transition_prefetch.md](payout_account_transition_prefetch.md) | 최적화 | 계좌 입력 화면을 미리 받아 "다음으로"를 누른 뒤의 화면 전환을 611 → 57ms로 단축 |
-| [home_lcp_image_priority_lazy_sheets.md](home_lcp_image_priority_lazy_sheets.md) | 최적화 | 홈 첫 카드 사진 우선 로딩과 닫힌 시트·다이얼로그 지연 로딩으로 첫 화면 JS 687 → 592KB, LCP 7.3s → 6.6s (MSW 빌드) |
-| [recommended_wish_static_title_first.md](recommended_wish_static_title_first.md) | 최적화 | 추천 위시의 제목·칩을 목록 응답 전에 보여줘 제목 글꼴 요청을 1.44 → 0.36s로 앞당김(점수·LCP는 그대로) |
-| [recommended_wish_image_priority_revert.md](recommended_wish_image_priority_revert.md) | 최적화 | 첫 6장 이미지 즉시 로딩을 적용했으나 반복 측정에서 LCP 개선이 없고 `simulate`는 5.39 → 6.27s로 나빠져 되돌림 |
-| [recommended_wish_product_image_optimization.md](recommended_wish_product_image_optimization.md) | 최적화 | 추천 위시의 720px PNG 상품 이미지를 S3 경로에 한해 Next 이미지 최적화로 바꿔 LCP 15.07 → 5.05s, Performance 71 → 80 |
-| [my_profile_initial_js_widget_import.md](my_profile_initial_js_widget_import.md) | 최적화 | 내 프로필이 상수 때문에 회원가입 컨테이너를 import해 날짜 선택까지 싣던 것을 끊어 첫 화면 JS 462 → 405KB (LazyMotion 전환은 실험 후 보류) |
-| [reload_token_reissue_before_first_request.md](reload_token_reissue_before_first_request.md) | 최적화 | 새로고침 직후 토큰 없이 보내 401 → 재발급 → 재시도하던 것을 로그인 화면에서 첫 요청 전 재발급으로 바꿔 401 0건, 데이터 도착 약 −310ms (401 재현 MSW 빌드, 운영은 미측정) |
-| [home_no_funding_parallel_request.md](home_no_funding_parallel_request.md) | 최적화 | 펀딩 목록 응답 뒤에 나가던 no-funding 요청을 동시에 보내 펀딩 없는 홈 LCP 2,284 → 1,482ms였으나, 펀딩 있는 홈의 409가 콘솔 에러로 잡혀 권장사항 100 → 96이 돼 되돌림(BE 응답 변경 요청) |
-| [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md) | 최적화 | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s, 홈 목 사진을 정적 파일로 바꿔 `/home` 75 → 79 (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림) |
-| [share_page_hidden_card_lcp.md](share_page_hidden_card_lcp.md) | 최적화 | 공유 페이지의 진행률 카드를 JS 전에 보여주고 상품 사진·닫힌 시트·장식 마스크를 손봐 LCP 4.25 → 0.62s(`devtools` 5.20 → 2.42s), 전송량 868 → 427KB |
-| [funding_detail_lazy_sheets.md](funding_detail_lazy_sheets.md) | 최적화 | 펀딩 상세의 닫힌 시트·플로우 12개를 지연 로딩해 첫 화면 JS 518 → 432KB, LCP 5,539 → 5,242ms (MSW 빌드) |
-| [rolling_paper_page_performance.md](rolling_paper_page_performance.md) | 최적화 | 롤링페이퍼 편지 사진을 원본으로 올리던 것을 업로드 때 긴 변 1080px로 줄여, 1.6Mbps에서 사진 2장 대기 54.6s → 6.4s (합성 사진, Lighthouse는 서비스워커 요청을 감속하지 않아 프록시로 측정) |
+| 사례                                                                                             | 분류       | 한 줄 요약                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [wish_add_cache_prefill.md](wish_add_cache_prefill.md)                                           | 최적화     | 위시 담기 직후 상세 진입 시 스켈레톤이 뜨던 것을 캐시 프리필로 제거                                                                                                                       |
+| [wish_add_double_submit.md](wish_add_double_submit.md)                                           | 트러블슈팅 | isPending 비활성화로도 새던 담기 버튼 연타 중복 요청을 ref 동기 잠금으로 차단 (이후 state 잠금으로 전환)                                                                                  |
+| [funding_cta_keyboard_hide.md](funding_cta_keyboard_hide.md)                                     | 트러블슈팅 | 모바일 키보드 위에 뜨던 펀딩 정보 하단 CTA를 텍스트 필드 focus·blur로 숨김                                                                                                                |
+| [rolling_paper_card_click_area.md](rolling_paper_card_click_area.md)                             | 트러블슈팅 | 겹쳐 쌓인 투명 래퍼가 클릭을 가로채 편지지 왼쪽 띠만 눌리던 것을 pointer-events로 해결                                                                                                    |
+| [token_reissue_failure_handling.md](token_reissue_failure_handling.md)                           | 트러블슈팅 | 토큰 재발급 실패 시 약 7초 지연·이동 없음·일시 장애의 로그아웃 오인을 재시도 제외, 장애 구분, isLoggedIn 삭제로 해결                                                                      |
+| [user_input_xss_url_guard.md](user_input_xss_url_guard.md)                                       | 트러블슈팅 | 입력 컴포넌트 XSS 점검 결과 DOMPurify 대신 서버 productUrl의 window.open에 기존 isValidUrl 검증을 적용                                                                                    |
+| [server_component_msw.md](server_component_msw.md)                                               | 트러블슈팅 | 목 모드에서도 서버 컴포넌트 fetch가 MSW를 안 타 실서버 변경에 터지던 것을 msw/node + instrumentation으로 해결                                                                             |
+| [gift_choice_popup_blocked.md](gift_choice_popup_blocked.md)                                     | 트러블슈팅 | 선물 선택 API 응답 뒤 쿠팡 새 탭이 팝업 차단될 때를 대비해 빈 탭 선오픈 + 차단 시 지금 탭 이동으로 처리                                                                                   |
+| [remaining_amount_client_estimate.md](remaining_amount_client_estimate.md)                       | 트러블슈팅 | 정수 달성률로 역산한 남은 금액이 서버 검증(FUNDING_022)과 어긋나던 것을 서버 `remainingAmount` 필드 사용으로 해결                                                                         |
+| [share_skeleton_hydrate_overwrite.md](share_skeleton_hydrate_overwrite.md)                       | 트러블슈팅 | 보태기 완료 후 공유 화면 스켈레톤이 안 풀리던 것을 회원에게 서버 hydrate를 건너뛰어 해결(dataUpdateCount 되감김)                                                                          |
+| [home_error_dialog_loop.md](home_error_dialog_loop.md)                                           | 트러블슈팅 | 서버 500·정상 409가 전역 다이얼로그로 반복되던 것을 메뉴 열 때만 조회 + 호출부 quiet 조회로 해결                                                                                          |
+| [share_link_login_return_after_expiry.md](share_link_login_return_after_expiry.md)               | 트러블슈팅 | 인앱에서 인증 만료 후 로그인하면 /home으로 가던 것을 만료 시 /share 경로 저장 + 랜딩 로그인 이어받기로 해결(실기기 미검증)                                                                |
+| [share_image_product_photo_missing_webkit.md](share_image_product_photo_missing_webkit.md)       | 트러블슈팅 | WebKit에서 저장한 카드에 상품 사진이 빠지던 것을 캔버스에 한 번 그리고 0.5초 뒤 다시 그려 해결(실기기 미검증)                                                                             |
+| [render_blocking_css_unused_font.md](render_blocking_css_unused_font.md)                         | 최적화     | 쓰지 않는 Geist 폰트가 만들던 렌더 차단 CSS와 preload를 제거 (LCP 6.9s → 6.6s, 전송량 -53KB)                                                                                              |
+| [pretendard_two_tier_subset.md](pretendard_two_tier_subset.md)                                   | 최적화     | Pretendard를 화면 문구 글자와 나머지로 나눠 랜딩 폰트 전송량을 621KB → 209KB로 감소                                                                                                       |
+| [kakao_callback_blank_screen_waterfall.md](kakao_callback_blank_screen_waterfall.md)             | 최적화     | 로그인 콜백의 빈 화면과 순차 로딩을 Suspense fallback과 프로필 확인 화면 prefetch로 개선 (스피너 약 2.1s → 0.9s)                                                                          |
+| [a2z_two_tier_subset_kern.md](a2z_two_tier_subset_kern.md)                                       | 최적화     | A2Z를 2단 서브셋으로 나눠 랜딩 폰트 전송량을 209KB → 141KB로 줄이고, 서브셋 도구가 버리던 글자 간격 보정(kern)을 복원                                                                     |
+| [hero_motion_css_animation.md](hero_motion_css_animation.md)                                     | 최적화     | 랜딩 중앙 애니메이션을 CSS 애니메이션으로 옮겨 framer-motion을 빼고 TBT 358 → 140ms, Performance 0.75 → 0.85                                                                              |
+| [payout_account_transition_prefetch.md](payout_account_transition_prefetch.md)                   | 최적화     | 계좌 입력 화면을 미리 받아 "다음으로"를 누른 뒤의 화면 전환을 611 → 57ms로 단축                                                                                                           |
+| [home_lcp_image_priority_lazy_sheets.md](home_lcp_image_priority_lazy_sheets.md)                 | 최적화     | 홈 첫 카드 사진 우선 로딩과 닫힌 시트·다이얼로그 지연 로딩으로 첫 화면 JS 687 → 592KB, LCP 7.3s → 6.6s (MSW 빌드)                                                                         |
+| [recommended_wish_static_title_first.md](recommended_wish_static_title_first.md)                 | 최적화     | 추천 위시의 제목·칩을 목록 응답 전에 보여줘 제목 글꼴 요청을 1.44 → 0.36s로 앞당김(점수·LCP는 그대로)                                                                                     |
+| [recommended_wish_image_priority_revert.md](recommended_wish_image_priority_revert.md)           | 최적화     | 첫 6장 이미지 즉시 로딩을 적용했으나 반복 측정에서 LCP 개선이 없고 `simulate`는 5.39 → 6.27s로 나빠져 되돌림                                                                              |
+| [recommended_wish_product_image_optimization.md](recommended_wish_product_image_optimization.md) | 최적화     | 추천 위시의 720px PNG 상품 이미지를 S3 경로에 한해 Next 이미지 최적화로 바꿔 LCP 15.07 → 5.05s, Performance 71 → 80                                                                       |
+| [my_profile_initial_js_widget_import.md](my_profile_initial_js_widget_import.md)                 | 최적화     | 내 프로필이 상수 때문에 회원가입 컨테이너를 import해 날짜 선택까지 싣던 것을 끊어 첫 화면 JS 462 → 405KB (LazyMotion 전환은 실험 후 보류)                                                 |
+| [reload_token_reissue_before_first_request.md](reload_token_reissue_before_first_request.md)     | 최적화     | 새로고침 직후 토큰 없이 보내 401 → 재발급 → 재시도하던 것을 로그인 화면에서 첫 요청 전 재발급으로 바꿔 401 0건, 데이터 도착 약 −310ms (401 재현 MSW 빌드, 운영은 미측정)                  |
+| [home_no_funding_parallel_request.md](home_no_funding_parallel_request.md)                       | 최적화     | 펀딩 목록 응답 뒤에 나가던 no-funding 요청을 동시에 보내 펀딩 없는 홈 LCP 2,284 → 1,482ms였으나, 펀딩 있는 홈의 409가 콘솔 에러로 잡혀 권장사항 100 → 96이 돼 되돌림(BE 응답 변경 요청)   |
+| [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md)                               | 최적화     | 측정 빌드 목 청크에서 faker를 빼 첫 화면 JS -158KB, `/my/profile` LCP 5.1 → 4.3s, 홈 목 사진을 정적 파일로 바꿔 `/home` 75 → 79 (inlineCss는 HTML 3 → 74KB로 FCP가 늦어져 되돌림)         |
+| [share_page_hidden_card_lcp.md](share_page_hidden_card_lcp.md)                                   | 최적화     | 공유 페이지의 진행률 카드를 JS 전에 보여주고 상품 사진·닫힌 시트·장식 마스크를 손봐 LCP 4.25 → 0.62s(`devtools` 5.20 → 2.42s), 전송량 868 → 427KB                                         |
+| [funding_detail_lazy_sheets.md](funding_detail_lazy_sheets.md)                                   | 최적화     | 펀딩 상세의 닫힌 시트·플로우 12개를 지연 로딩해 첫 화면 JS 518 → 432KB, LCP 5,539 → 5,242ms (MSW 빌드). 코드 로딩 실패는 재시도 후 그 시트만 안내                                         |
+| [rolling_paper_page_performance.md](rolling_paper_page_performance.md)                           | 최적화     | 롤링페이퍼 편지 사진을 원본으로 올리던 것을 업로드 때 긴 변 1080px로 줄여, 1.6Mbps에서 사진 2장 대기 54.6s → 6.4s (합성 사진, Lighthouse는 서비스워커 요청을 감속하지 않아 프록시로 측정) |
 
 ## 새 기록 추가
 
