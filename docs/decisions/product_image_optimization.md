@@ -14,18 +14,18 @@
 
 ## 결정
 
-`WishCard`에서 **S3 `botem-images`의 `product/` 이미지만** `next/image` 최적화를 적용하고, `minimumCacheTTL`을 31일(`2678400`)로 둔다. 그 밖의 외부 이미지는 기존처럼 `unoptimized`다.
+`WishCard`와 펀딩 진행 카드의 상품 썸네일(`ProductInfo`, 2026-12-01 이슈 #277에서 추가)에서 **S3 `botem-images`의 `product/` 이미지만** `next/image` 최적화를 적용하고, `minimumCacheTTL`을 31일(`2678400`)로 둔다. 그 밖의 외부 이미지는 기존처럼 `unoptimized`다.
 
 ## 근거
 
 - FE만으로 지금 적용할 수 있다. 교체 일정이나 백엔드 작업을 기다리지 않는다
 - 도메인이 한 곳이라 `remotePatterns`를 경로까지 좁힐 수 있다. 목 데이터의 외부 샘플처럼 설정하지 않은 주소를 최적화하면 렌더 중 에러가 나므로([next_image_unconfigured_host_error.md](../learnings/next_image_unconfigured_host_error.md)) 대상을 주소로 가른다
-- 원본에 `Cache-Control`이 없어 `minimumCacheTTL`이 만료 주기가 된다. 만료 뒤 재변환도 사용량에 잡힌다. 상품 70개 × 폭 약 4종을 가정하면 월 변환이 기본값(4시간)에서는 최악 약 50,000회, 31일에서는 약 280회다(계산). Hobby 한도는 월 5,000회([Vercel 문서](https://vercel.com/docs/image-optimization/limits-and-pricing), 2026-11-12 갱신본)
+- 원본에 `Cache-Control`이 없어 `minimumCacheTTL`이 만료 주기가 된다. 만료 뒤 재변환도 사용량에 잡힌다. 상품 70개 × 폭 약 8종(`WishCard` 약 4종 + 60px 썸네일의 64·96·128·256, 겹치지 않는다고 가정)이면 월 변환이 기본값(4시간)에서는 최악 약 100,000회, 31일에서는 약 560회다(계산). Hobby 한도는 월 5,000회([Vercel 문서](https://vercel.com/docs/image-optimization/limits-and-pricing), 2026-11-12 갱신본)
 
 ### 감수하는 것
 
 - 같은 URL의 원본을 바꾸면 최대 31일 동안 이전 이미지가 보인다. Next에는 캐시 무효화 수단이 없다. **이미지를 바꿀 때는 URL(파일 이름)을 바꾼다**
-- Hobby 한도는 계정 전체가 함께 쓴다. 넘으면 요금은 없지만 새로 변환해야 하는 이미지가 402로 실패하고, 대개 30일을 기다려야 한다. `WishCard`는 이미지 `onError`에서 원본(`unoptimized`)으로 다시 받는다. 이때는 최적화 전처럼 큰 원본이 내려가고 실패한 요청이 한 번 더 생긴다
+- Hobby 한도는 계정 전체가 함께 쓴다. 넘으면 요금은 없지만 새로 변환해야 하는 이미지가 402로 실패하고, 대개 30일을 기다려야 한다. 두 화면 모두 이미지 `onError`에서 원본(`unoptimized`)으로 다시 받는다([useOptimizedImage.ts](../../src/hooks/useOptimizedImage.ts)). 이때는 최적화 전처럼 큰 원본이 내려가고 실패한 요청이 한 번 더 생긴다
 - 캐시에 없는 이미지의 첫 요청은 변환 시간만큼 느리다
 
 ## 버린 대안
@@ -40,5 +40,5 @@
 - 최적화 대상 경로는 [productImage.ts](../../src/constants/productImage.ts) 한 곳에서 정한다. `next.config.ts`와 화면이 같은 값을 쓴다
 - 쿼리 문자열이 붙은 주소는 대상이 아니다. 대상이 아니면 원본을 그대로 보여준다
 - `WishCard`를 쓰는 홈 위시 목록에도 적용된다. 상품 상세 화면은 그대로다
-- 2026-12-01(이슈 #277): 펀딩 진행률 카드의 상품 썸네일에도 적용했다. 판단은 [useOptimizedImage.ts](../../src/hooks/useOptimizedImage.ts)에 모았다. 이미지로 저장하는 카드(`FundingBragCard`)는 원본 그대로다 ([share_page_hidden_card_lcp.md](../troubleShootings/share_page_hidden_card_lcp.md))
+- 최적화 여부 판단은 [useOptimizedImage.ts](../../src/hooks/useOptimizedImage.ts)에 모았다. 이미지로 저장하는 카드(`FundingBragCard`)는 원본 그대로다 ([share_page_hidden_card_lcp.md](../troubleShootings/share_page_hidden_card_lcp.md))
 - **다시 볼 때:** 새 WebP 이미지로 교체한 뒤에는 최적화로 줄어드는 양이 작아진다. 전후를 측정해 이 설정을 유지할지 정한다
