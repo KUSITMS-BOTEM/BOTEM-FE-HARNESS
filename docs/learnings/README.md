@@ -6,23 +6,25 @@
 
 ## 증상 — 다시 마주칠 수 있는 문제
 
-| 증상                                                                                                                    | 기록                                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                  | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                       |
-| 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                       | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당        |
-| 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                          | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀         |
-| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                          | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                       |
-| Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함 | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md)       |
-| 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                    | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                         |
-| 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                   | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                               |
-| 홈 캐러셀 첫 카드의 무한 루프 모션이 처음 진입할 때만 멈춰 있고, 탭하거나 다음 카드로 넘긴 뒤에는 돈다                  | [animate_presence_initial_false_blocks_child_loops.md](animate_presence_initial_false_blocks_child_loops.md) |
-| 하단 고정 버튼(BottomCTA)·시트를 motion으로 감싸 등장 모션을 주면 화면 하단이 아닌 엉뚱한 위치에 붙는다                 | [fixed_element_inside_transform_ancestor.md](fixed_element_inside_transform_ancestor.md)                     |
-| 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                      | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
-| 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                       | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
-| 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김         | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
-| 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음                    | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md)               |
-| 임시 폴더에서 돌리려던 빌드가 레포 루트에서 실행돼 `.next/`가 덮이고, 떠 있던 `next start`의 JS가 404                   | [build_ran_in_repo_root_after_failed_cd.md](build_ran_in_repo_root_after_failed_cd.md)                       |
-| Playwright WebKit에서 `document.fonts.ready`를 기다리는 `page.evaluate`가 끝나지 않음                                   | [webkit_document_fonts_ready_pending.md](webkit_document_fonts_ready_pending.md)                             |
+| 증상                                                                                                                           | 기록                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                         | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                       |
+| 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                              | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당        |
+| 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                                 | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀         |
+| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                                 | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                       |
+| Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함        | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md)       |
+| 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                           | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                         |
+| 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                          | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                               |
+| 홈 캐러셀 첫 카드의 무한 루프 모션이 처음 진입할 때만 멈춰 있고, 탭하거나 다음 카드로 넘긴 뒤에는 돈다                         | [animate_presence_initial_false_blocks_child_loops.md](animate_presence_initial_false_blocks_child_loops.md) |
+| 하단 고정 버튼(BottomCTA)·시트를 motion으로 감싸 등장 모션을 주면 화면 하단이 아닌 엉뚱한 위치에 붙는다                        | [fixed_element_inside_transform_ancestor.md](fixed_element_inside_transform_ancestor.md)                     |
+| 시트(`<dialog>`) 안에서 파일 선택창을 열었다가 파일 없이 취소하면 시트 전체가 닫힘                                             | [dialog_file_input_cancel_bubbles.md](dialog_file_input_cancel_bubbles.md)                                   |
+| 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                              | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
+| 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김                | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
+| 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음                           | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md)               |
+| 임시 폴더에서 돌리려던 빌드가 레포 루트에서 실행돼 `.next/`가 덮이고, 떠 있던 `next start`의 JS가 404                          | [build_ran_in_repo_root_after_failed_cd.md](build_ran_in_repo_root_after_failed_cd.md)                       |
+| Playwright WebKit에서 `document.fonts.ready`를 기다리는 `page.evaluate`가 끝나지 않음                                          | [webkit_document_fonts_ready_pending.md](webkit_document_fonts_ready_pending.md)                             |
+| VoiceOver를 켜고 페이지를 이동해도(송금 완료 화면 포함) 아무것도 읽지 않음                                                     | [route_change_not_announced_same_title.md](route_change_not_announced_same_title.md)                         |
+| 날짜 휠·캐러셀처럼 transform으로 움직이는 요소에 Tab으로 포커스하면 내용이 위로 밀려 선택 위치가 어긋남 (jsdom에선 재현 안 됨) | [focus_scrolls_overflow_hidden_container.md](focus_scrolls_overflow_hidden_container.md)                     |
 
 ## 패턴 — 구현·설계 시 참고
 

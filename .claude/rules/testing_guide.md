@@ -32,6 +32,7 @@ paths:
 - 구현 세부사항(내부 state, 훅 호출 순서)이 아니라 **실제 동작과 결과**를 검증한다.
 - `describe` / `it` 설명 문구는 **한국어**로 작성한다.
 - E2E 스펙은 `e2e/{도메인}/{기능}.spec.ts`, 도메인별 공통 setup은 `e2e/{도메인}/{도메인}.setup.ts`에 둔다 (예: `e2e/auth/onboarding.spec.ts`, `e2e/auth/auth.setup.ts`). 기능 흐름이 완성된 뒤에 추가한다.
+- 새 화면(페이지·시트)을 거치는 E2E 스펙은 화면이 다 그려진 뒤 `expectNoA11yViolations(page, "화면 이름")`(`e2e/a11y.ts`)을 호출한다. soft 단언이라 흐름은 끝까지 가고 위반은 화면별로 모아 보고된다.
 
 ## 우선순위 (평가: 주요 기능 테스트)
 
@@ -60,7 +61,7 @@ paths:
 
 `.github/workflows/e2e.yml`이 PR마다 실행된다. 수정할 때는:
 
-- Playwright 공식 docker 이미지 태그를 `@playwright/test` 패키지 버전과 정확히 일치시킨다 (다르면 브라우저 실행 파일을 못 찾아 실패한다).
+- Playwright 공식 docker 이미지 태그를 `@playwright/test` 패키지 버전과 정확히 일치시킨다 (다르면 브라우저 실행 파일을 못 찾아 실패한다). 같은 이미지를 `ci.yml`의 `storybook-a11y` 잡도 쓰므로 함께 올린다.
 - 브라우저 설치 전에 typecheck를 먼저 실행한다.
 - HTML 리포트(`playwright-report`)는 통과해도 항상 업로드하고(보관 7일), 영상·trace(`test-results`)는 실패했을 때만 업로드한다.
 - 실행이 끝나면(취소 제외) `.github/scripts/notifyE2eResult.mjs`가 Actions 요약(테스트별 결과 표 포함)과 디스코드(`BOTEM_DISCORD_PR_ISSUE_WEBHOOK_URL`)로 통과·실패·재시도 후 통과 개수와 실패 테스트를 보낸다. 결과는 `playwright.config.ts`의 CI 전용 JSON 리포터(`e2e-results.json`)에서 읽는다.

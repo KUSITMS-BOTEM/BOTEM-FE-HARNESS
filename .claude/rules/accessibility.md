@@ -14,6 +14,7 @@ paths:
 
 - 클릭 가능한 요소는 `<button>`(동작) / `<a>`·`next/link`(이동)로 만든다. `div`·`span`에 `onClick`만 달지 않는다.
 - 페이지당 `<h1>` 하나, 제목 레벨을 건너뛰지 않는다. 영역은 `main`/`nav`/`header`/`section` 등 의미 있는 태그로 나눈다.
+  - 페이지를 이동하면 [RouteAnnouncer](../../src/lib/RouteAnnouncer.tsx)가 새 페이지의 `h1`(시트 밖)을 스크린리더에 읽어 준다. `h1`이 없으면 이동이 안내되지 않는다. 공통 `Header`에 `title`을 주면 `h1`이 되고, 화면에 제목 글자가 없으면 `sr-only` `h1`을 둔다. 근거: [learnings/route_change_not_announced_same_title.md](../../docs/learnings/route_change_not_announced_same_title.md)
 - 목록은 `ul/ol > li`. 장식용 구분선·배경은 `aria-hidden`.
 
 ## 대체 텍스트·레이블
@@ -32,5 +33,6 @@ paths:
 ## 검증
 
 - 작업 후 Tab만으로 핵심 동작이 끝까지 되는지 한 번 확인한다.
+- 자동 검사가 PR을 막는다: `pnpm lint`(jsx-a11y recommended), Storybook 스토리별 axe(CI `storybook-a11y` 잡), E2E 화면별 `expectNoA11yViolations`(`e2e/a11y.ts`). 색 대비만 디자인 결정으로 빼 두었다([decisions/a11y_color_contrast_excluded.md](../../docs/decisions/a11y_color_contrast_excluded.md)). 규칙을 끌 때는 줄·스토리 단위로 끄고 이유를 적는다.
 - Lighthouse 접근성 점수는 `lighthouserc.json`에서 0.9 이상을 기준으로 둔다. 점수가 내려가면 원인 항목을 고친다.
 - 접근성 범위를 의도적으로 제외해야 하면 임의로 넘기지 말고 사용자에게 확인하고 [decisions/](../../docs/decisions/README.md)에 기록한다.

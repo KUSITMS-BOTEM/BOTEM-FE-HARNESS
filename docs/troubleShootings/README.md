@@ -46,6 +46,7 @@
 | [complete_page_transition_prefetch.md](complete_page_transition_prefetch.md)                     | 최적화     | 동적 라우트인 완료 화면을 마지막 입력 단계에서 `full` prefetch해 "완료하기" → URL 전환 1.03 → 0.51s (기본 `router.prefetch`는 효과 없음, 회원·실기기 미측정)                              |
 | [deposit_confirm_optimistic_update.md](deposit_confirm_optimistic_update.md)                     | 최적화     | 입금 확인 처리 시 확인 대기 목록을 낙관적으로 갱신해 재조회 대기를 제거 (시간 미측정)                                                                                                     |
 | [deposit_undo_optimistic_update.md](deposit_undo_optimistic_update.md)                           | 최적화     | 입금 확인 "실행 취소"도 응답 전에 항목을 서버 순서(참여 시각 오름차순)로 되살려 대기를 제거 (시간 미측정)                                                                                 |
+| [a11y_gate_baseline_and_fixes.md](a11y_gate_baseline_and_fixes.md)                               | 트러블슈팅 | 확대 허용·날짜 휠 키보드·페이지 이동 안내를 고치고 jsx-a11y·Storybook axe·E2E axe를 PR 게이트로 묶음 (E2E 위반 화면 24 → 0, Lighthouse 접근성 89~94 → 95~100, 색 대비는 디자인 결정으로 제외) |
 
 ## 새 기록 추가
 
