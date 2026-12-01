@@ -38,6 +38,7 @@
 | API 응답을 기다린 뒤 외부 링크를 새 탭으로 열어야 할 때 — 클릭 즉시 빈 탭을 열고 응답 후 이동, 새 탭이 막히면 지금 탭에서 이동 (`openPendingTab`)                                        | [open_tab_after_async_popup_blocked.md](open_tab_after_async_popup_blocked.md)           |
 | 리렌더·느린 상호작용을 Claude에게 측정시키는 법(Chrome DevTools MCP 설정·부탁 예시·결과 보는 곳)                                                                                         | [react_render_measurement_mcp_usage.md](react_render_measurement_mcp_usage.md)           |
 | DOM을 이미지로 저장하는 코드의 글꼴을 바꿀 때 — `local()` 제거 후 픽셀 비교와 대조군                                                                                                     | [captured_image_font_verification.md](captured_image_font_verification.md)               |
+| 마감 시각이 지나면 화면을 저절로 마감 상태로 바꾸기 — `refetchInterval` 함수 + `getDeadlineRefetchInterval`(서울 시각 해석·타이머 상한), 폴링과는 `shorterRefetchInterval`로 합치기      | [deadline_refetch_interval.md](deadline_refetch_interval.md)                             |
 
 ## 보관 — 이 프로젝트에 해당 없음
 
