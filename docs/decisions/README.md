@@ -58,6 +58,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 로컬 Lighthouse와 CI 점수가 왜 다른가 / CI CPU 감속을 1.1배로 낮추면 점수가 부풀려지지 않나 / 배율은 어떻게 다시 계산하나                                                                                          | [lighthouse_ci_cpu_throttling_local_match.md](lighthouse_ci_cpu_throttling_local_match.md)   |
 | 평가 기준에 반응형이 있는데 태블릿·PC breakpoint 레이아웃을 만들어야 하지 않나 / 넓은 화면에서 앱을 왜 440px 한 열로 가두나                                                                                        | [mobile_web_only_layout.md](mobile_web_only_layout.md)                                       |
 | 상품 이미지를 다시 Next 이미지 최적화로 받으면 안 되나 / 왜 원복했나(2026-12-02) / Vercel 무료 한도는 괜찮나                                                                                                       | [product_image_optimization.md](product_image_optimization.md)                               |
+| 서버 컴포넌트 요청 목을 핸들러 두 벌이나 page.route로 하면 안 되나 / E2E에서 공유 페이지 첫 렌더는 어떻게 목으로 받나 / 서버 목은 왜 localStorage·쿠키 기반 목 상태를 못 보나 | [server_component_msw_node.md](server_component_msw_node.md) |
 | 접근성 자동 검사에서 색 대비는 왜 끄나(E2E는 왜 알려진 조합만 허용하나) / 주 버튼 대비가 AA 미달인데 그냥 두나 / 확대 제한을 풀면 이름 입력칸이 iOS에서 확대되는데 왜 16px로 안 키우나                             | [a11y_color_contrast_excluded.md](a11y_color_contrast_excluded.md)                           |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
