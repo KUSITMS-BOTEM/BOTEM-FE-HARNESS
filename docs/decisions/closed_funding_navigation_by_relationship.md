@@ -30,7 +30,7 @@
 
 ## 버린 대안
 
-- `RECEIVED`도 상세로 보내기: 개설자용 API가 실패하고, 받는 사람 상세 연동이 별도 작업이라 범위가 커진다. 팀원 작업 후 연결한다(→ [closed_funding_received_navigation.md](../todos/closed_funding_received_navigation.md)).
+- `RECEIVED`도 상세로 보내기: 개설자용 API가 실패하고, 받는 사람 상세 연동이 별도 작업이라 범위가 커진다. 이후 서프라이즈 `RECEIVED`는 `/surprised/{fundingId}`로 연결했다(→ [received_surprise_detail_route.md](received_surprise_detail_route.md)).
 - `PARTICIPATED`를 share로 보내기: 목록에 `shareKey`가 없다. 백엔드가 추가하면 다시 검토한다.
 - 목록의 `type`·`relationship`을 쿼리로 넘겨 상세 분기에 쓰기: 직접 진입과 새로고침에서 값이 사라지고, URL로 우회할 수 있다.
 
@@ -38,4 +38,4 @@
 
 - `ClosedFundingList`는 `relationship`이 `OPENED`인 행만 링크로 만든다. 나머지 행은 chevron 없이 클릭을 막는다.
 - 마감 상세 분기는 상세 응답 기준으로 한다. 분기 값을 URL에 싣지 않는다.
-- 관련 문서: [closed_funding_received_navigation.md](../todos/closed_funding_received_navigation.md), [funding_detail_route_split.md](funding_detail_route_split.md)
+- 관련 문서: [received_surprise_detail_route.md](received_surprise_detail_route.md), [funding_detail_route_split.md](funding_detail_route_split.md)

@@ -26,5 +26,5 @@
 ## 영향
 
 - `src/proxy.ts` matcher에 `/surprised/:path*`를 추가했다.
-- `RECEIVED`가 서프라이즈 받는 사람만 가리키는지는 BE 확인 전이라 `fundingType`으로 한 번 더 거른다.
-- '롤링페이퍼 보기' 버튼 동작은 아직 없다([closed_funding_received_navigation.md](../todos/closed_funding_received_navigation.md)).
+- `RECEIVED`는 서프라이즈 받는 사람만 가리킨다. BE 확인(2026-12-02, `develop` 3a9b356): `FundingArchiveService`가 `recipientId == userId`일 때만 `RECEIVED`를 주고, `recipientId`는 서프라이즈에만 값이 있다(생일 펀딩은 null, 자기 자신에게 여는 것도 금지). `fundingType`으로 한 번 더 거르는 검사는 방어용 중복이다.
+- '롤링페이퍼 보기' 버튼은 롤링페이퍼를 연다. 화면 제목·문구·구성은 디자인팀이 현재 구현으로 확정했고, 감사카드 발송 액션과 열기 전(`openedAt: null`) 진입 안내는 두지 않는다(이슈 #318).
