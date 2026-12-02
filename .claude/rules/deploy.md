@@ -22,6 +22,20 @@ paths:
 - 빌드 명령 `pnpm build` (= `next build`), 결과는 `.next/`.
 - `vitest.config.ts`는 빌드 설정(`next.config.ts`)과 분리된 별도 파일이다. 둘은 서로 독립적이므로 한쪽을 고쳤다고 다른 쪽을 같이 확인할 필요는 없다 — 단 `vitest.config.ts`를 고치면 `pnpm test`, `next.config.ts`를 고치면 `pnpm build`만 확인한다.
 
+## Lighthouse CI (`lighthouse.yml`)
+
+PR마다 matrix로 세 설정을 재고, 설정별로 PR 코멘트를 남긴다. 점수 기준은 `warn`이라 PR을 막지 않는다.
+
+| 설정 | 빌드 | 방문자 | 측정 대상 |
+| --- | --- | --- | --- |
+| `lighthouserc.json` | 실제 | 비회원 | `/` |
+| `lighthouserc.mock.json` | MSW | 회원(`Cookie: isLoggedIn=true` 헤더) | `/home`, `/friends`, `/wish/request`, `/wish/recommended`, `/my/profile`, `/funding/12`, `/share/12`, `/share/92`(→ `/gift`) |
+| `lighthouserc.guest.json` | MSW | 비회원(쿠키 없음) | `/share/profile/2`, `/share/92`(→ `/gift`) |
+
+- 측정 전에 `.github/scripts/calibrateLighthouseCpu.mjs`가 러너 CPU를 재서 감속 배율을 정한다. `lighthouserc*.json`에 `cpuSlowdownMultiplier`를 적어도 덮어쓴다([근거](../../docs/decisions/lighthouse_ci_cpu_calibration_per_run.md)).
+- MSW 빌드에는 `NEXT_PUBLIC_API_BASE_URL`을 절대 주소로 넣는다. 빼면 공유 페이지가 오류 화면으로 측정되는데 점수는 높게 나온다.
+- 측정 URL을 추가하면 점수만 보지 말고 리포트의 LCP 요소로 실제 화면인지 확인한다.
+
 ## 참고
 
 - 빌드·테스트·lint 명령 → [CLAUDE.md](../../CLAUDE.md)의 「산출물 / 검증」

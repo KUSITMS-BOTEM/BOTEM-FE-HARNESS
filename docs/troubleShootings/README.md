@@ -49,6 +49,8 @@
 | [a11y_gate_baseline_and_fixes.md](a11y_gate_baseline_and_fixes.md)                               | 트러블슈팅 | 확대 허용·날짜 휠 키보드·페이지 이동 안내를 고치고 jsx-a11y·Storybook axe·E2E axe를 PR 게이트로 묶음 (E2E 위반 화면 24 → 0, Lighthouse 접근성 89~94 → 95~100, 색 대비는 디자인 결정으로 제외) |
 | [surprise_gift_verify_share_forbidden.md](surprise_gift_verify_share_forbidden.md) | 트러블슈팅 | 서프라이즈 받는 사람의 인증 공유 시트가 개설자 전용 API(403)를 불러 약 7.9초 뒤 실패하던 것을 받는 사람용 API로 나눠 해결 (원인은 운영 응답으로 확인, 수정 후 운영 미검증) |
 | [query_cache_strategy.md](query_cache_strategy.md) | 최적화 | 쿼리 26개 중 4개만 있던 캐시 시간을 변경 원인 기준 3등급 상수로 정리해 24개에 적용 (대표 흐름의 API 요청 40건 → 10건, MSW dev 측정) |
+| [lighthouse_ci_share_error_page.md](lighthouse_ci_share_error_page.md) | 트러블슈팅 | API 주소가 없어 CI Lighthouse가 `/share/12` 대신 오류 화면을 재던 것을 고치고, 추천 위시·인증 결과·위시 프로필의 로컬 기준값을 기록 (수정 후 CI 미측정) |
+| [lighthouse_ci_score_variance.md](lighthouse_ci_score_variance.md) | 트러블슈팅 | CI마다 달라지던 Lighthouse 점수의 원인을 PR 7개 리포트로 좁히고, 고정 1.1배 대신 러너 CPU를 재서 감속 배율을 계산하고 측정을 3회로 늘림 (CI 흔들림 감소는 미측정) |
 
 ## 새 기록 추가
 

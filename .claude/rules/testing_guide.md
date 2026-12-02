@@ -76,6 +76,15 @@ paths:
 - HTML 리포트(`playwright-report`)는 통과해도 항상 업로드하고(보관 7일), 영상·trace(`test-results`)는 실패했을 때만 업로드한다.
 - 실행이 끝나면(취소 제외) `.github/scripts/notifyE2eResult.mjs`가 Actions 요약(테스트별 결과 표 포함)과 디스코드(`BOTEM_DISCORD_PR_ISSUE_WEBHOOK_URL`)로 통과·실패·재시도 후 통과 개수와 실패 테스트를 보낸다. 결과는 `playwright.config.ts`의 CI 전용 JSON 리포터(`e2e-results.json`)에서 읽는다.
 
+## Lighthouse 측정용 목 (목 수정 시 참고)
+
+Lighthouse CI는 목 데이터로 화면을 잰다. 아래 값을 바꾸거나 지우면 오류·스켈레톤 화면이 측정된다. 측정 대상 전체는 [deploy.md](deploy.md) 「Lighthouse CI」에 있다.
+
+- 펀딩 12: `/funding/12`, `/share/12`
+- 펀딩 92(`MOCK_GIFT_VERIFIED_FUNDING_ID`): 처음부터 선물 인증이 끝난 펀딩. `/share/92`가 `/gift`로 이동한다
+- 친구 2: `/share/profile/2`
+- `src/mocks/requireAccessTokenHandler.ts`: 측정 빌드에서 토큰 없는 요청에 401을 준다. 비회원 화면이 브라우저에서 부르는 공개 API는 여기서 예외로 둔다
+
 ## 금지
 
 - 실제 백엔드 호출 금지 — MSW로 모킹한다.

@@ -57,7 +57,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 선물 인증 안내를 홈 카드 대신 배너·바텀시트로 띄우면 안 되나 / 인증 대기 카드를 인증 대상 API로 그리면 안 되나 / 구매 확인 모달에서 ESC가 왜 '아니오'가 아닌가                                                     | [gift_verification_home_card.md](gift_verification_home_card.md)                             |
 | production 빌드에서 MSW를 켜면 안 되지 않나 / 로그인 뒤 페이지 Lighthouse를 실서버나 Playwright로 재면 안 되나 / MSW 빌드 점수를 실제 성능으로 봐도 되나                                                           | [lighthouse_msw_production_build.md](lighthouse_msw_production_build.md)                     |
 | React 렌더 측정 도구를 왜 webpack 진입점이 아니라 instrumentation-client에서 등록하나 / 운영 번들에 들어가지 않나                                                                                                  | [react_devtools_mcp_instrumentation_client.md](react_devtools_mcp_instrumentation_client.md) |
-| 로컬 Lighthouse와 CI 점수가 왜 다른가 / CI CPU 감속을 1.1배로 낮추면 점수가 부풀려지지 않나 / 배율은 어떻게 다시 계산하나                                                                                          | [lighthouse_ci_cpu_throttling_local_match.md](lighthouse_ci_cpu_throttling_local_match.md)   |
+| 로컬 Lighthouse와 CI 점수가 왜 다른가 / CI를 돌릴 때마다 점수가 왜 달라지나 / CI CPU 감속 배율을 고정하면 안 되나 | [lighthouse_ci_cpu_calibration_per_run.md](lighthouse_ci_cpu_calibration_per_run.md) |
 | 평가 기준에 반응형이 있는데 태블릿·PC breakpoint 레이아웃을 만들어야 하지 않나 / 넓은 화면에서 앱을 왜 440px 한 열로 가두나                                                                                        | [mobile_web_only_layout.md](mobile_web_only_layout.md)                                       |
 | 상품 이미지를 다시 Next 이미지 최적화로 받으면 안 되나 / 왜 원복했나(2026-12-02) / Vercel 무료 한도는 괜찮나                                                                                                       | [product_image_optimization.md](product_image_optimization.md)                               |
 | 서버 컴포넌트 요청 목을 핸들러 두 벌이나 page.route로 하면 안 되나 / E2E에서 공유 페이지 첫 렌더는 어떻게 목으로 받나 / 서버 목은 왜 localStorage·쿠키 기반 목 상태를 못 보나 | [server_component_msw_node.md](server_component_msw_node.md) |
@@ -72,6 +72,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | [kakao_oauth_state_deferred.md](kakao_oauth_state_deferred.md)                                     | "FE가 state를 카카오 인가 요청에 실어 보낼 방법이 없다"는 전제가 틀림 — FE가 `loginUri`로 이동하는 코드를 쥐고 있어 쿼리를 덧붙일 수 있었음. [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)로 대체 |
 | [orval_auth_dedup_deferred.md](orval_auth_dedup_deferred.md)                                       | orval 도입 자체가 [orval_adoption_rejected.md](orval_adoption_rejected.md)로 철회돼 전제가 사라짐                                                                                                                        |
 | [gift_verification_banner_session_and_refetch.md](gift_verification_banner_session_and_refetch.md) | 배너(카드형·고정형)·바텀시트가 홈 인증 대기 카드로 대체돼 배너 형태·세션 기록 결정이 무효. 인증 완료 시 목록을 오래됨 표시만 하는 부분은 [gift_verification_home_card.md](gift_verification_home_card.md)에서 유지       |
+| [lighthouse_ci_cpu_throttling_local_match.md](lighthouse_ci_cpu_throttling_local_match.md) | 러너 CPU 지표가 1250이라는 전제가 맞지 않고(실제 2,404~4,449) 실행마다 달라 고정 1.1배가 무효. [lighthouse_ci_cpu_calibration_per_run.md](lighthouse_ci_cpu_calibration_per_run.md)로 대체 |
 
 ## 새 기록 추가
 

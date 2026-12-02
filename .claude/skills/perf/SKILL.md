@@ -28,12 +28,13 @@ description: 화면 하나의 성능을 로컬 Lighthouse로 측정하고, 병�
 
 | 대상                                                | 빌드                                                                                                                            | 쿠키                                                           |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 로그인 뒤 페이지 (`lighthouserc.mock.json`의 URL들) | MSW production 빌드: `NEXT_PUBLIC_MSW_ENABLED=1 NEXT_PUBLIC_MSW_LIGHTHOUSE=1 pnpm build`                                        | `scripts/lhci.local.json`이 `Cookie: isLoggedIn=true`를 보낸다 |
+| 로그인 뒤 페이지 (`lighthouserc.mock.json`의 URL들) | MSW production 빌드: `NEXT_PUBLIC_MSW_ENABLED=1 NEXT_PUBLIC_MSW_LIGHTHOUSE=1 NEXT_PUBLIC_API_BASE_URL=https://api.botem.test pnpm build`                                        | `scripts/lhci.local.json`이 `Cookie: isLoggedIn=true`를 보낸다 |
+| 비회원 공유 화면 (`lighthouserc.guest.json`의 URL들) | 위와 같은 MSW production 빌드 | 쿠키 없이 측정한다 (1단계의 「로그인 전 페이지」 명령) |
 | 로그인 전 페이지 (`/` 등)                           | 실제 빌드: `pnpm build`                                                                                                         | 쿠키 없이 측정한다 (`--config` 없이 아래 옵션을 직접 준다)     |
 | 화면 전환·클릭 뒤 대기                              | Lighthouse로 안 잡힌다. 클릭 기준 시간 측정 (방법: `docs/troubleShootings/payout_account_transition_prefetch.md` 「측정 조건」) | -                                                              |
 
 - 측정 수치는 **같은 기계·같은 조건의 전후 비교**에만 쓴다. MSW 빌드는 목 지연과 MSW 라이브러리 때문에 절대값이 실제보다 나쁘다(`docs/decisions/lighthouse_msw_production_build.md`). CI 리포트 값과 로컬 값은 근사치로만 맞대 본다.
-- CI는 CPU 감속 배율을 1.1로 낮춰 로컬(4배)과 비슷하게 맞춰 두었다(`docs/decisions/lighthouse_ci_cpu_throttling_local_match.md`). 러너마다 CPU가 달라 몇 점 차이는 정상이고, CI 점수는 표준 모바일 조건보다 높게 나온다.
+- CI는 측정 전에 러너의 CPU를 재서 로컬(4배)과 비슷한 조건이 되도록 감속 배율을 실행마다 계산한다(`docs/decisions/lighthouse_ci_cpu_calibration_per_run.md`). 쓴 배율은 PR 코멘트에 나온다. CPU와 무관한 흔들림은 남아 1~3점 차이는 오차로 본다.
 
 ## 1단계 — 기준 측정
 

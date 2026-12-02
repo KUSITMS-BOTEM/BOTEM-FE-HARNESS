@@ -34,6 +34,6 @@ paths:
 
 화면 단위 최적화 작업은 `/perf` 스킬로 한다. 로컬 측정 절차와 증상별 기법 목록(`.claude/skills/perf/techniques.md`)이 거기 있다.
 
-1. **측정**: Lighthouse(`lighthouserc.json`·로그인 뒤 페이지는 `lighthouserc.mock.json`(MSW 빌드라 전후 비교용), CI `lighthouse.yml`), 번들(`next build` 출력·분석기), React DevTools Profiler. 개선 전 수치를 먼저 남긴다.
+1. **측정**: Lighthouse(`lighthouserc.json`·로그인 뒤 페이지는 `lighthouserc.mock.json`, 비회원 공유 화면은 `lighthouserc.guest.json`(둘 다 MSW 빌드라 전후 비교용), CI `lighthouse.yml`), 번들(`next build` 출력·분석기), React DevTools Profiler. 개선 전 수치를 먼저 남긴다.
 2. **개선**: 위 기법 중 측정으로 확인된 병목에만 적용한다.
 3. **기록**: 개선 후 같은 도구로 다시 측정해 [troubleShootings/](../../docs/troubleShootings/README.md)에 `문제 → 과정 → 해결 → 전후 수치(+측정 도구)`로 남긴다. 측정하지 않았다면 수치를 지어내지 말고 `미측정`과 측정 방법을 적는다.
