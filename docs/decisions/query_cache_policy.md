@@ -8,32 +8,9 @@
 
 ## 결정
 
-`src/constants/queryCache.ts`의 `QUERY_CACHE` 등급 상수를 쿼리 훅에서 펼쳐 쓴다. 전역 기본값은 두지 않아 새 쿼리가 의도 없이 캐시되지 않는다. 등급은 아래 두 질문으로 정한다.
+`src/constants/queryCache.ts`의 `QUERY_CACHE` 등급 상수(STATIC·SEMI_STATIC·DYNAMIC)를 쿼리 훅에서 펼쳐 쓴다. 전역 기본값은 두지 않아 새 쿼리가 의도 없이 캐시되지 않는다. 달성률·입금 대기처럼 틀리면 안 되는 값은 등급 없이 `staleTime` 0과 `refetchInterval`로 갱신한다.
 
-1. 이 값을 바꾸는 주체가 본인 mutation뿐이고, 그 mutation이 모두 무효화·`setQueryData`로 반영하는가
-2. 아니라면(타인 행동·시간 경과로도 바뀐다면) 잠깐 낡은 값이 금액·마감 판단에 영향을 주는가
-
-| 등급        | staleTime | gcTime | 기준                                                                  |
-| ----------- | --------- | ------ | --------------------------------------------------------------------- |
-| STATIC      | 무한      | 무한   | 명시적 액션으로만 바뀌고 mutation이 캐시를 직접 갱신                  |
-| SEMI_STATIC | 5분       | 10분   | 본인 mutation만 바꾸고 모두 반영됨                                    |
-| DYNAMIC     | 60초      | 5분    | 타인·시간 경과로도 바뀌지만 1분 낡아도 판단에 영향 없음               |
-| 실시간      | 0         | 기본   | 달성률·마감·입금 대기처럼 틀리면 안 되는 값. `refetchInterval`로 갱신 |
-
-## 쿼리별 분류
-
-| 쿼리                                                                    | 등급        | 근거                                                                     |
-| ----------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------ |
-| 내 프로필                                                               | STATIC      | 온보딩·수정 mutation이 `setQueryData`로 반영 (기존 값 유지)              |
-| 대표 계좌 목록, 홈 위시 카드, 보낸 감사카드                             | SEMI_STATIC | 본인 mutation만 바꾸고 모두 무효화·`setQueryData` 대상                   |
-| 위시 목록·상세                                                          | DYNAMIC     | `status`·`fundingId`가 펀딩 마감 같은 시간 경과로도 바뀜                 |
-| 친구 목록·프로필·위시, 위시 프로필                                      | DYNAMIC     | 친구의 펀딩 개설·마감은 내 mutation으로 알 수 없음                       |
-| 마감 펀딩 목록, 홈 서프라이즈 공개 카드, 선물 인증 대상                 | DYNAMIC     | 마감·공개 시각이 지나면 mutation 없이 바뀜                               |
-| 홈 펀딩 카드, 홈 펀딩 없음                                              | DYNAMIC     | 친구가 보탠 달성률은 mutation으로 알 수 없음. 내 변경은 홈 접두사 무효화 |
-| 내 보탬(공유 화면), 롤링페이퍼, 서프라이즈 공개·선물 준비·감사카드 친구 | DYNAMIC     | 개설자·시간 경과 행동으로 상태가 바뀜                                    |
-| 추천 상품 상세, 펀딩 결과                                               | DYNAMIC     | 펀딩 진행 상태는 시간 경과로 바뀜 (결과는 기존 60초 유지)                |
-| 추천 상품 목록                                                          | 기존 유지   | 마감 시각이 지나면 0으로 내리는 함수형 `staleTime`이 이미 있음           |
-| 펀딩 상세(회원/비회원), 개설자 관리, 입금 대기                          | 실시간      | 달성률·입금 확인 값. 20초 폴링과 마감 시각 재조회가 갱신 (기존 유지)     |
+등급은 "이 값을 누가 바꾸는가(본인 mutation / 타인·시간 경과)"와 "낡은 값이 금액·마감 판단에 영향을 주는가" 두 질문으로 고른다. 등급표와 쿼리별 분류는 살아있는 참고표라 [query_cache.md](../query_cache.md)에 둔다.
 
 ## 근거
 
@@ -50,7 +27,7 @@
 
 ## 영향
 
-- 새 쿼리는 위 두 질문으로 등급을 고르고 `...QUERY_CACHE.{등급}`과 이유 한 줄 주석을 남긴다. 실시간이면 `staleTime`을 지정하지 않는다.
+- 새 쿼리는 [query_cache.md](../query_cache.md)의 두 질문으로 등급을 고르고 `...QUERY_CACHE.{등급}`과 이유 한 줄 주석을 남긴다. 실시간이면 `staleTime`을 지정하지 않는다.
 - 새 mutation은 [tanstack_query.md](../../.claude/rules/tanstack_query.md)의 무효화 기준을 따른다. 무효화가 빠지면 이 등급 시간만큼 낡은 값이 보인다.
 - 구현: `src/constants/queryCache.ts`, `src/hooks/queries/**`
 - 관련: [funding_progress_polling.md](funding_progress_polling.md), [추천 상품 staleTime 보류](../troubleShootings/recommended_product_stale_time_hold.md)

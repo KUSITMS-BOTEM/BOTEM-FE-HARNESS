@@ -52,7 +52,7 @@ paths:
 
 ## 캐싱 (staleTime · gcTime)
 
-기준·등급·쿼리별 분류는 [query_cache_policy.md](../../docs/decisions/query_cache_policy.md)가 원본이다. 여기에는 훅을 만들 때 지킬 것만 둔다.
+기준·등급표·쿼리별 분류는 [query_cache.md](../../docs/query_cache.md)가 원본이고, 이렇게 나눈 이유는 [query_cache_policy.md](../../docs/decisions/query_cache_policy.md)에 있다. 여기에는 훅을 만들 때 지킬 것만 둔다.
 
 - 새 조회 훅은 시간을 직접 쓰지 않고 `...QUERY_CACHE.{등급}`([queryCache.ts](../../src/constants/queryCache.ts))을 펼치고, 그 등급을 고른 이유를 한 줄로 남긴다. 전역 기본값은 없다.
 - 등급은 두 질문으로 고른다. 이 값을 바꾸는 주체가 본인 mutation뿐이고 그 mutation이 모두 반영하는가(맞으면 STATIC·SEMI_STATIC), 아니라면 타인·시간 경과로 바뀐 값이 잠깐 낡아도 금액·마감 판단에 영향이 없는가(맞으면 DYNAMIC).
