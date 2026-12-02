@@ -48,6 +48,8 @@
 
 ## 남은 한계
 
+> 이슈 #314에서 캐시 기준을 정리했다. 위의 무효화는 이미 반영돼 있다: [query_cache_strategy.md](query_cache_strategy.md)
+
 - 다시 검토할 때: 실서버에서 추천 목록 요청이 느리거나 많다는 측정이 나올 때.
 - 적용한다면 두 가지가 필요하다.
   - 펀딩 개설(`useCreateFundingMutation`)·마감(`useCloseFundingMutation`)·결과 열기(`useOpenFundingResultMutation`)·상품 변경(`useChangeFundingProductMutation`)에 `recommendedProductsQueryKey` 무효화를 추가한다.
