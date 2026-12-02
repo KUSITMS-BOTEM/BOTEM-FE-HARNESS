@@ -22,7 +22,7 @@
 | `useGiftVerificationBannerQuery`  | `["home", "gift-verifications", "banner"]`            | `GET /api/home/gift-verifications/banner`             | ✅   | ✅      |
 | `useGiftVerificationTargetsQuery` | `["home", "gift-verifications"]`                      | `GET /api/home/gift-verifications`                    | ✅   | ✅      |
 | `usePayoutAccountsQuery`          | `["users", "me", "payout-accounts"]`                  | `GET /api/users/me/payout-accounts`                   | ✅   | ✅      |
-| `useMyProfileQuery`               | `["users", "me", "profile"]`                          | `GET /api/users/me/profile`                           | ✅   | ❌      |
+| `useMyProfileQuery`               | `["users", "me", "profile"]`                          | `GET /api/users/me/profile`                           | ✅   | ✅      |
 | `useRecommendedProductsQuery`     | `["recommended-products", category]`                  | `GET /api/recommended-products?category=`             | ✅   | ✅      |
 | `useRecommendedProductQuery`      | `["recommended-products", productId]`                 | `GET /api/recommended-products/{productId}`           | ✅   | ✅      |
 | `useWishesQuery`                  | `["wishes"]`                                          | `GET /api/wishes`                                     | ✅   | ✅      |
@@ -32,9 +32,6 @@
 ## 할 일
 
 - `useFundingRevealQuery`: Swagger에 없는 `GET /api/fundings/{id}/reveal`을 부른다. 대체 API `GET /api/fundings/{id}/result`에 참여자 이름이 없어 교체를 보류했다(BE 요청 중). 교체할 때 키도 `["fundings", fundingId, "result"]`로 바꾸고 `prefetchQuery` 호출부(`HomeFundingTab.tsx`)도 같이 바꾼다.
-- 키 헬퍼가 없는 `useMyProfileQuery`에 헬퍼를 도입해 `useQuery`와 `invalidateQueries`/`setQueryData`가 같이 쓰게 한다.
-- 문자열 배열을 직접 쓰는 무효화·삭제 호출을 헬퍼로 바꾼다.
-  - `["users", "me"]`: `useCompleteOnboardingMutation.ts` (도메인 접두사 전체를 지우는 용도라 접두사 헬퍼가 필요)
 - **도메인 단위로 한 번에 전환한다.** 키만 부분 전환하면 `invalidateQueries` 같은 호출이 prefix 불일치로 조용히 무효화에 실패한다.
 - 키를 단언하는 테스트(예: `useUpdateContributionStatusMutation.test.ts`)도 함께 수정한다.
 
