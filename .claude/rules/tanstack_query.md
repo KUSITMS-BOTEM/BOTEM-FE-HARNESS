@@ -50,6 +50,17 @@ paths:
 - 삭제 응답엔 값이 없어 `setQueryData` 대상이 아니다. 목록에서 항목을 바로 빼 보이고 싶을 때만 `setQueryData`(또는 optimistic update)를 쓰고, 그래도 마지막엔 `invalidateQueries`로 서버 값과 맞춘다.
 - 사례: [useAddWishMutation](../../src/hooks/mutations/wish/useAddWishMutation.ts) / [useDeleteWishMutation](../../src/hooks/mutations/wish/useDeleteWishMutation.ts).
 
+## 캐싱 (staleTime · gcTime)
+
+기준·등급·쿼리별 분류는 [query_cache_policy.md](../../docs/decisions/query_cache_policy.md)가 원본이다. 여기에는 훅을 만들 때 지킬 것만 둔다.
+
+- 새 조회 훅은 시간을 직접 쓰지 않고 `...QUERY_CACHE.{등급}`([queryCache.ts](../../src/constants/queryCache.ts))을 펼치고, 그 등급을 고른 이유를 한 줄로 남긴다. 전역 기본값은 없다.
+- 등급은 두 질문으로 고른다. 이 값을 바꾸는 주체가 본인 mutation뿐이고 그 mutation이 모두 반영하는가(맞으면 STATIC·SEMI_STATIC), 아니라면 타인·시간 경과로 바뀐 값이 잠깐 낡아도 금액·마감 판단에 영향이 없는가(맞으면 DYNAMIC).
+- 달성률·입금 대기처럼 틀리면 안 되는 값은 `staleTime`을 두지 않고(0) `refetchInterval`로 갱신한다.
+- `staleTime`을 올리기 전에, 그 값을 바꾸는 mutation이 같은 키 헬퍼로 무효화·`setQueryData`하는지 먼저 확인하고 빠진 곳을 채운다. `invalidateQueries`는 `staleTime`을 무시하고 바로 stale로 만들어, 무효화가 갖춰져 있으면 캐시를 길게 줘도 안전하다.
+- 등급 수치(5분·60초)는 실서버 측정이 아니라 변경 원인·stale 비용으로 정한 값이다. 바꿀 때는 훅이 아니라 `queryCache.ts`와 기준표를 함께 고친다.
+- 사례: [query_cache_strategy.md](../../docs/troubleShootings/query_cache_strategy.md) (대표 흐름의 요청 40건 → 10건).
+
 ## 중복 클릭 방지
 
 클릭으로 요청을 보내는 버튼은 두 겹으로 막는다.

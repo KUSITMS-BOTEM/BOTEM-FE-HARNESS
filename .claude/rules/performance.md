@@ -26,7 +26,7 @@ paths:
 ## 요청·캐싱 (TanStack Query)
 
 - 자주 안 바뀌는 데이터는 `staleTime`을 둬 불필요한 재요청을 줄인다. 값은 데이터 성격에 맞춰 정하고 이유를 한 줄로 남긴다.
-  - 등급(STATIC/SEMI_STATIC/DYNAMIC)과 고르는 기준은 [query_cache_policy.md](../../docs/decisions/query_cache_policy.md). `...QUERY_CACHE.{등급}`으로 쓴다.
+  - 등급 선택 기준과 사용법은 [tanstack_query.md](tanstack_query.md) 「캐싱」.
 - 다음 화면에서 쓸 데이터는 `prefetchQuery` 또는 mutation 성공 시 `setQueryData`로 캐시를 채워 스켈레톤 깜빡임을 없앤다. 사례: [wish_add_cache_prefill.md](../../docs/troubleShootings/wish_add_cache_prefill.md).
 - 같은 데이터를 여러 곳에서 쓰면 같은 `queryKey`로 공유한다. 중복 요청을 만들지 않는다.
 
