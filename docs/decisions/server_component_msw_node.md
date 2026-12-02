@@ -25,4 +25,5 @@
 
 - 서버 핸들러는 `document.cookie`·localStorage를 읽지 못한다. 쿠키·localStorage로 상태를 바꾸는 목(홈 시나리오 쿠키, 선물 인증 완료 기록 `src/mocks/mockGiftVerifications.ts`)은 브라우저 요청에만 적용된다
   - 예: 비회원 `/share/{shareKey}`는 서버가 받은 값을 hydrate하고(`staleTime` 60초) 다시 조회하지 않아, localStorage의 인증 완료 기록이 반영되지 않는다. E2E에서 인증 결과 리다이렉트를 볼 때는 마운트 때 다시 조회하는 로그인 상태로 들어간다(`e2e/share/participation.spec.ts`)
+- 같은 이유로 E2E의 조회 실패 쿠키(`botem-mock-failure`, `src/mocks/mockFailure.ts`)도 브라우저 요청에만 적용된다. 서버 컴포넌트 조회 실패는 정해 둔 id(`MOCK_SERVER_ERROR_FUNDING_ID`)의 공유 키로 만든다
 - 서버 컴포넌트가 새 API를 부르면 `src/mocks/` 핸들러도 함께 추가해야 목 모드에서 열린다
