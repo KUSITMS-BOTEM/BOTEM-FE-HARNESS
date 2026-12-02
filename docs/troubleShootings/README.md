@@ -48,7 +48,7 @@
 | [deposit_undo_optimistic_update.md](deposit_undo_optimistic_update.md)                           | 최적화     | 입금 확인 "실행 취소"도 응답 전에 항목을 서버 순서(참여 시각 오름차순)로 되살려 대기를 제거 (시간 미측정)                                                                                 |
 | [a11y_gate_baseline_and_fixes.md](a11y_gate_baseline_and_fixes.md)                               | 트러블슈팅 | 확대 허용·날짜 휠 키보드·페이지 이동 안내를 고치고 jsx-a11y·Storybook axe·E2E axe를 PR 게이트로 묶음 (E2E 위반 화면 24 → 0, Lighthouse 접근성 89~94 → 95~100, 색 대비는 디자인 결정으로 제외) |
 | [surprise_gift_verify_share_forbidden.md](surprise_gift_verify_share_forbidden.md) | 트러블슈팅 | 서프라이즈 받는 사람의 인증 공유 시트가 개설자 전용 API(403)를 불러 약 7.9초 뒤 실패하던 것을 받는 사람용 API로 나눠 해결 (원인은 운영 응답으로 확인, 수정 후 운영 미검증) |
-| [query_cache_strategy.md](query_cache_strategy.md) | 최적화 | 쿼리 26개 중 4개만 있던 캐시 시간을 변경 원인 기준 3등급 상수로 정리해 24개에 적용 (요청 수 전후는 미측정) |
+| [query_cache_strategy.md](query_cache_strategy.md) | 최적화 | 쿼리 26개 중 4개만 있던 캐시 시간을 변경 원인 기준 3등급 상수로 정리해 24개에 적용 (대표 흐름의 API 요청 40건 → 10건, MSW dev 측정) |
 
 ## 새 기록 추가
 
