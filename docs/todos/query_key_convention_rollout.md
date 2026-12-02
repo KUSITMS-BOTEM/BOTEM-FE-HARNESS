@@ -37,6 +37,7 @@
 
 ## 완료
 
+- **user 도메인 (2026-12-02)**: `userMeQueryKey`·`myProfileQueryKey` 헬퍼를 추가해 `useMyProfileQuery`와 `useUpdateMyProfileMutation`·`useCompleteOnboardingMutation`이 같이 쓴다. `["users", "me"]` 직접 사용을 없애 무효화 prefix 불일치를 막았다. 키 값은 그대로다.
 - **추천 상품 도메인 (2026-11-30)**: `recommendedProductQueryKey` 헬퍼를 추가해 `recommendedProductsQueryKey` 접두사에서 상세 키를 만든다. 키 값은 그대로라 담기·삭제의 접두사 무효화에 영향이 없다.
 - **홈 도메인 (2026-11-20)**: `homeFundingsQueryKey`·`homeNoFundingQueryKey` 헬퍼를 추가하고, 입금 확인·선물 인증 완료 mutation의 `["home", "fundings"]` 직접 사용을 헬퍼로 바꿨다. 위시 담기·삭제 시 `homeNoFundingQueryKey`도 무효화한다(펀딩 없는 홈 응답에 위시 목록이 들어 있음).
 
