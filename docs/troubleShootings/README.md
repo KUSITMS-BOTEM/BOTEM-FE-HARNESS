@@ -88,3 +88,4 @@
 
 해결로도 남는 것, 후속 과제.
 ```
+| [unit_test_parallel_flaky.md](unit_test_parallel_flaky.md) | 트러블슈팅 | 병렬 실행 시 간헐 시간 초과를 지연 로딩 시트 선행 import·붙여넣기 대체로 해결하고 임시 타임아웃을 낮춤 |
