@@ -14,12 +14,9 @@
 
 ## 할 일
 
-- 프론트: 참여자 0명 경로가 `canExtend`를 보지 않고 연장 버튼·시트를 항상 노출한다. `FundingRevealContainer`(`participantCount === 0` 분기)에서 management의 `actions.canExtend`로 연장 버튼 노출을 제한한다. 목표 미달 결과 화면(`FundingResultView`)은 이미 같은 방식이다.
 - 백엔드 확인: 조기 마감한 펀딩(마감일 전)도 연장할 수 있어야 하는지 정책을 확인한다. 허용해야 하면 백엔드가 `canExtend`를 `true`로 주도록 수정을 요청한다.
-- 프론트를 수정하면 `FundingRevealContainer.test.tsx`에 `canExtend: false`일 때 연장 버튼이 없는 케이스를 추가한다.
 
 ## 확인 사항
 
-- 적용 위치: `src/widgets/funding/FundingRevealContainer.tsx`, `src/widgets/funding/FundingRevealEmptyView.tsx`(`canExtend`를 따로 받는지는 미확인)
-- 같은 파일에 스테이징된 미커밋 변경이 있다(브랜치 `fix/210-deploy-qa-fixes`). 수정 시 그 위에서 작업한다.
-- 정책 확인 전에는 연장 버튼을 숨기면 조기 마감한 사용자가 연장할 방법이 없어진다.
+- 프론트 쪽은 끝났다. `FundingRevealContainer`가 management의 `actions.canExtend`로 연장 버튼을 제한하고, `FundingRevealContainer.test.tsx`에 `canExtend: false` 케이스가 있다.
+- 정책 확인 전에는 조기 마감한 사용자가 연장할 방법이 없다. 정책이 확정되면 이 파일을 지운다.
