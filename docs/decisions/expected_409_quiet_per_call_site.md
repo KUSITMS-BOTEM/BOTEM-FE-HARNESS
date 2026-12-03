@@ -1,6 +1,7 @@
 # 결정: 정상 흐름인 409를 쿼리 훅이 아니라 호출부에서 조용히 처리한다
 
 > 작성일: 2026-11-23
+> 갱신일: 2026-12-03 — `quiet` 인자가 `quietCodes`(조용히 넘길 에러 코드 목록)로 바뀌었고, 409는 전역 `retry`가 재시도하지 않아 `retry: false`를 뺐다(이슈 #337). 아래 본문의 `quiet`는 결정 당시 이름이다
 
 ## 맥락
 
@@ -23,6 +24,6 @@
 
 ## 영향
 
-- 정상 흐름인 4xx를 받는 새 화면은 훅을 고치지 말고 호출부에서 `quiet`(또는 `meta.skipGlobalError`)를 쓴다.
+- 정상 흐름인 4xx를 받는 새 화면은 훅을 고치지 말고 호출부에서 `quietCodes`(또는 `meta.skipGlobalError`)를 쓴다.
 - 구현: `src/hooks/queries/funding/useFundingResultQuery.ts`, `src/widgets/funding/FundingDetailContainer.tsx`
 - 관련 트러블슈팅: [home_error_dialog_loop.md](../troubleShootings/home_error_dialog_loop.md)

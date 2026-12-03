@@ -20,7 +20,7 @@
 1. **로컬 측정에서는 보이지 않았다.** MSW 측정 빌드(커밋 `de594ae`)는 `/home` 시나리오 8개가 79~80점, `/friends`가 100점이었다. MSW 목은 Authorization을 검사하지 않아서 401 흐름이 없었다. 운영을 trace로 재서야 401 4건이 보였다.
 2. **원인은 `beforeRequest`의 조건이었다.** accessToken은 메모리(Zustand)에만 있다([auth_token_storage_dual.md](../decisions/auth_token_storage_dual.md)). 그래서 새로고침하면 토큰이 사라진다. 그런데 `beforeRequest`는 토큰이 *있고 만료됐을 때만* 미리 재발급했다. 토큰이 아예 없으면 Authorization 없이 보내고, `afterResponse`가 401을 받은 뒤에야 재발급해 `ky.retry`로 다시 보냈다. 이 결정 문서의 「영향」에도 "앱 진입 시 선제적으로 재발급을 시도하는 부트스트랩이 필요할 수 있다"고 적혀 있었다.
 3. **3번의 300ms 빈 시간은 ky 재시도 backoff였다.** 기본 지연이 `0.3 × 2^0`초다. 측정 빌드에서도 reissue가 끝나고(665ms) 다시 요청하기까지(967ms) 같은 간격이 보였다.
-4. **로그인 여부를 클라이언트가 직접 알 수 없었다.** `isLoggedIn` 쿠키는 httpOnly라 JS가 읽지 못한다. 그래서 토큰이 없을 때마다 무조건 재발급하면, 게스트가 쓰는 `/share` 화면이 재발급 실패(AUTH_EXPIRED)로 깨진다. proxy가 로그인을 보장하는 `(afterLogin)` 화면에서만 표시하기로 했다.
+4. **토큰이 없다는 것만으로는 로그인 여부를 알 수 없었다.** 게스트도 토큰이 없다. 토큰이 없을 때마다 무조건 재발급하면, 게스트가 쓰는 `/share` 화면이 재발급 실패(AUTH_EXPIRED)로 깨진다. proxy가 로그인을 보장하는 `(afterLogin)` 화면에서만 표시하기로 했다. (2026-12-03 정정: 처음에는 `isLoggedIn` 쿠키가 httpOnly라 JS가 읽지 못한다고 적었으나, 이 쿠키는 HttpOnly가 아니다. [auth_token_storage_dual.md](../decisions/auth_token_storage_dual.md))
 5. **전후 비교가 가능하게 측정 빌드에 401을 재현했다.** 선례는 [msw_mock_chunk_faker_removal.md](msw_mock_chunk_faker_removal.md)다. `NEXT_PUBLIC_MSW_LIGHTHOUSE` 빌드의 브라우저 worker에만, 맨 앞에 핸들러를 하나 둔다. 이 핸들러는 Authorization 없는 `/api/*`(`/api/auth/*` 제외)에 401을 돌려주고, 나머지는 다음 핸들러로 넘긴다. 서버 컴포넌트 목(`mocks/server.ts`)은 원래 토큰 없이 요청하므로 건드리지 않았다.
 
 ## 해결

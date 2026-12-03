@@ -14,7 +14,9 @@ paths:
 
 - `queryFn`/`mutationFn`은 `apis` service 함수를 직접 참조한다 (예: `mutationFn: authService.postLogin`). 훅 내부에서 ky를 직접 호출하지 않는다.
 - 훅은 API(엔드포인트) 단위로 1파일 1훅. `src/hooks/queries/{도메인}/use{Name}.ts`, `src/hooks/mutations/{도메인}/use{Name}.ts`에 위치한다.
-- `QueryClient`는 `src/lib/queryClient.ts`에서 생성한다. 전역 에러 처리는 `QueryCache`/`MutationCache`의 `onError`에서 처리하고, 화면별 예외가 필요하면 `meta: { skipGlobalError: true }` + 훅 자체 `onError`로 우회한다.
+- `QueryClient`는 `src/lib/queryClient.ts`에서 생성한다. 서버는 요청마다 새로 만들고 브라우저만 하나를 재사용하므로(`getQueryClient`), 모듈 전역 인스턴스를 만들어 import하지 않고 훅에서는 `useQueryClient()`를 쓴다.
+- 전역 `retry`는 일시 장애 코드(`RETRYABLE_CODES`)와 `ApiError`가 아닌 에러만 3회 재시도한다. 403·404·409를 막으려고 훅마다 `retry: false`를 두지 않는다. 일시 장애도 기다리지 않아야 할 때만 이유를 적고 쓴다.
+- 전역 에러 처리는 `QueryCache`/`MutationCache`의 `onError`에서 처리하고, 화면별 예외가 필요하면 `meta: { skipGlobalError: true }` + 훅 자체 `onError`로 우회한다.
 
 ## 쿼리 키
 
