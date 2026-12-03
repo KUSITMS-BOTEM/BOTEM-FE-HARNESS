@@ -29,4 +29,4 @@
 ## 영향
 
 - 홈 카드 타입 매핑은 [toFundingCardData.ts](../../src/utils/home/toFundingCardData.ts)의 `verify`, 카드 연출은 [FundingCardCompleteFx.tsx](../../src/widgets/home/FundingCardCompleteFx.tsx)의 `tooltip` 분기, 모달은 [HomeFundingTab.tsx](../../src/widgets/home/HomeFundingTab.tsx)에 있다.
-- 서프라이즈는 선물 인증을 거치지 않으므로([surprise_gift_flow_without_verification.md](surprise_gift_flow_without_verification.md)) 이 카드는 생일 펀딩에만 해당한다.
+- 서프라이즈도 받는 사람이 선물을 정하면 인증 대기가 되어 받는 사람 홈에 이 카드가 뜬다([surprise_gift_proof_share_link.md](surprise_gift_proof_share_link.md)). 결과·인증 화면 경로만 `/surprised/{fundingId}`로 다르다.

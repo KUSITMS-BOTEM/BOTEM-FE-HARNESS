@@ -2,13 +2,7 @@
 
 ## 배경
 
-서프라이즈 흐름의 API 연동이 끝났다. 주최자 쪽은 선물 준비(쿠팡 구매·송금)까지, 받는 사람 쪽은 공개 → 결과(차액으로 구매·다른 선물 고르기) → 고마운 친구·감사카드까지다. 남은 것은 백엔드 반영 확인과 실서버 확인이다. 결정한 내용은 [decisions/surprise_gift_flow_without_verification.md](../decisions/surprise_gift_flow_without_verification.md)에 있다.
-
-## 백엔드 반영 확인
-
-백엔드가 2026-11-24에 아래처럼 정리했다. 받는 사람이 `gift-choice`로 선물을 고르는 시점에 서프라이즈 펀딩이 완료된다.
-
-- **서프라이즈 `gift-choice` 후 인증 대기 제외:** 서프라이즈만 `giftVerificationId: null`로 응답하고, 홈 "인증할 선물" 배너·인증 목록·`pendingCount`에서 뺀다. 생일 펀딩은 기존 인증 대기 흐름 그대로다. 프론트는 이미 `number | null`로 받는다. 남은 일: Swagger로 응답을 다시 확인하고, 이미 인증 대기로 들어간 서프라이즈 데이터가 정리됐는지 본다.
+서프라이즈 흐름의 API 연동이 끝났다. 주최자 쪽은 선물 준비(쿠팡 구매·송금)까지, 받는 사람 쪽은 공개 → 결과(차액으로 구매·다른 선물 고르기) → 고마운 친구·감사카드까지다. 받는 사람은 선물을 정한 뒤 인증까지 한다([decisions/surprise_gift_proof_share_link.md](../decisions/surprise_gift_proof_share_link.md)). 남은 것은 실서버 확인이다. 결정한 내용은 [decisions/surprise_gift_flow_without_verification.md](../decisions/surprise_gift_flow_without_verification.md)에 있다.
 
 ## 확인이 필요한 것
 
