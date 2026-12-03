@@ -38,6 +38,14 @@
 | Vitest                     | 단위 테스트                                          |
 | Playwright                 | E2E 테스트                                           |
 | Storybook                  | 컴포넌트 단위 개발·시각 테스트                       |
+| Chromatic                  | Storybook 기반 시각 회귀 테스트·UI 리뷰              |
+| Testing Library + axe-core | 사용자 관점 컴포넌트 테스트, 접근성 자동 검사        |
+| Lighthouse CI              | 페이지 성능 측정·회귀 감시                           |
+| React Compiler             | 자동 메모이제이션으로 수동 memo 최소화               |
+| Framer Motion · Lottie     | 화면 전환·인터랙션 모션, 로티 애니메이션             |
+| Sentry                     | 런타임 에러 수집·알림                                |
+| Style Dictionary           | 디자인 토큰을 CSS 변수로 변환 (`build:tokens`)       |
+| GitHub Actions             | CI, E2E, Lighthouse, Chromatic 등 자동화 워크플로    |
 
 ## 읽기 규칙
 
