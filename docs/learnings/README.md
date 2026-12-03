@@ -47,8 +47,7 @@
 | 기록                                     | 무효 사유                                                                                                                                        |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | vitest_emfile_phosphor_icons.md          | 원문에서 이미 Windows 로컬 한정으로 판정 + phosphor-icons 스택 교체                                                                              |
-| tsc_root_tsconfig_solution_file_noop.md  | Vite React-TS 템플릿의 `tsconfig.app.json`/`tsconfig.node.json` 분리 구조 전용 — 이 프로젝트는 단일 `tsconfig.json`(Next.js 기본)이라 재현 안 됨 |
-| svgr_currentcolor_icon_pipeline.md       | `vite-plugin-svgr` 전용 — 현재 Next.js 프로젝트엔 아이콘 파이프라인 미도입                                                                       |
+| svgr_currentcolor_icon_pipeline.md       | Vite 프로젝트 시절의 설정 기록(`.svg?react` + SVGO currentColor). 지금은 Next(`@svgr/webpack`)·Vitest(`vite-plugin-svgr`) 양쪽에 svgr이 설정돼 있어 설정 절차는 [svg_icon_pipeline_turbopack_vite.md](../decisions/svg_icon_pipeline_turbopack_vite.md)를 따르고, 이 문서는 단색·다색 아이콘 분리 아이디어만 참고 |
 
 ## 새 기록 추가
 

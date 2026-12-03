@@ -18,7 +18,7 @@ paths:
 ## hover 전용 UI 금지
 
 - `:hover`로만 노출되는 요소는 터치 기기에 없거나(hover 없음) 탭 후 계속 활성 상태로 남을 수 있다. 터치 전용 분기가 필요하면 `pointer-coarse:` Tailwind variant를 쓴다.
-  - 근거: [펀딩 CTA 키보드 숨김 처리](../../../docs/troubleShootings/funding_cta_keyboard_hide.md)에서 이미 쓰인 패턴
+  - 근거: [펀딩 CTA 키보드 숨김 처리](../../docs/troubleShootings/funding_cta_keyboard_hide.md)에서 이미 쓰인 패턴
 
 ## 뷰포트·안전 영역
 
