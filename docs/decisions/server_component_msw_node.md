@@ -4,7 +4,11 @@
 
 ## 맥락
 
-목 모드(`NEXT_PUBLIC_MSW_ENABLED=1`)에서도 서버 컴포넌트의 `fetch`(`src/apis/server.ts`)는 Node에서 실행돼 브라우저 서비스 워커를 거치지 않는다. 그래서 `/share/{shareKey}` 첫 렌더(`getShareFunding`)가 실서버 상태에 좌우됐고, E2E도 공유 페이지를 목 데이터로 열 수 없었다. 경위는 [server_component_msw.md](../troubleShootings/server_component_msw.md).
+목 모드(`NEXT_PUBLIC_MSW_ENABLED=1`)에서도 서버 컴포넌트의 `fetch`(`src/apis/server.ts`)는 Node에서 실행돼 브라우저 서비스 워커를 거치지 않는다. 그래서 `/share/{shareKey}` 첫 렌더(`getShareFunding`)가 실서버 상태에 좌우됐고, E2E도 공유 페이지를 목 데이터로 열 수 없었다. 
+
+## 경위 (2026-11-20, `feat/200-share-funding-cta-flow`)
+
+목 모드인데도 `/share/1` 접속 때 서버 컴포넌트가 `인증이 필요합니다.`(`src/apis/server.ts`의 unwrap)로 터졌다. 프론트 변경은 없었고, 백엔드가 숫자 ID 상세 조회(`GET /api/fundings/{fundingId}`)를 공유 키 경로로 옮겨 숫자 ID 호출이 공개로 열려 있지 않게 된 것이 원인이었다. 목 모드에서도 이 호출은 실서버로 나가고 있었다. 수정 뒤 `/share/mock-share-key-12`가 목 데이터로 열리는 것을 dev 서버 재시작 후 브라우저에서 직접 확인했다(수치 측정은 하지 않음). 목 공유 키는 `mock-share-key-{fundingId}`(`src/mocks/mockShareKey.ts`)이고 `mock-share-key-99`는 개설자 화면 확인용이다.
 
 ## 결정
 
@@ -14,7 +18,8 @@
 
 - 핸들러가 한 벌이라 브라우저 요청과 서버 요청의 목 응답이 어긋나지 않는다
 - Playwright webServer가 이미 `NEXT_PUBLIC_MSW_ENABLED=1`로 서버를 띄우므로 E2E 설정을 바꿀 필요가 없다
-- 감수한 것: `instrumentation`은 서버 기동 때만 실행돼 핸들러를 바꾸면 dev 서버를 재시작해야 한다
+- 감수한 것: `instrumentation`은 서버 기동 때만 실행돼 `NEXT_PUBLIC_MSW_ENABLED`를 켜거나 핸들러를 바꾸면 dev 서버를 재시작해야 한다
+- 주의: msw 3.x는 미처리 요청 옵션 이름이 `onUnhandledRequest`가 아니라 `onUnhandledFrame`이다(`server.listen({ onUnhandledFrame: "bypass" })`). 개발 서버가 `register()`를 다시 불러도 `listen`이 겹치지 않게 `globalThis.__mswServerStarted`로 막는다. 조건별 동작은 `src/__tests__/instrumentation.test.ts`로 검증한다
 
 ## 버린 대안
 

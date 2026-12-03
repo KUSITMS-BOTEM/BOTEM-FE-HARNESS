@@ -68,10 +68,7 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 
 | 기록                                                                                               | 무효 사유                                                                                                                                                                                                                |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [kakao_oauth_state_deferred.md](kakao_oauth_state_deferred.md)                                     | "FE가 state를 카카오 인가 요청에 실어 보낼 방법이 없다"는 전제가 틀림 — FE가 `loginUri`로 이동하는 코드를 쥐고 있어 쿼리를 덧붙일 수 있었음. [kakao_oauth_state_client_side.md](kakao_oauth_state_client_side.md)로 대체 |
-| [orval_auth_dedup_deferred.md](orval_auth_dedup_deferred.md)                                       | orval 도입 자체가 [orval_adoption_rejected.md](orval_adoption_rejected.md)로 철회돼 전제가 사라짐                                                                                                                        |
 | [gift_verification_banner_session_and_refetch.md](gift_verification_banner_session_and_refetch.md) | 배너(카드형·고정형)·바텀시트가 홈 인증 대기 카드로 대체돼 배너 형태·세션 기록 결정이 무효. 인증 완료 시 목록을 오래됨 표시만 하는 부분은 [gift_verification_home_card.md](gift_verification_home_card.md)에서 유지       |
-| [lighthouse_ci_cpu_throttling_local_match.md](lighthouse_ci_cpu_throttling_local_match.md) | 러너 CPU 지표가 1250이라는 전제가 맞지 않고(실제 2,404~4,449) 실행마다 달라 고정 1.1배가 무효. [lighthouse_ci_cpu_calibration_per_run.md](lighthouse_ci_cpu_calibration_per_run.md)로 대체 |
 
 ## 새 기록 추가
 

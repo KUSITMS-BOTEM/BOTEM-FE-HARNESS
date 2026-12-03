@@ -22,7 +22,6 @@
 
 - **공개 시각 판단:** [FundingDetailContainer.tsx](../../src/widgets/funding/FundingDetailContainer.tsx)는 화면에 들어온 순간에만 공개 시각 경과를 판단한다. 화면을 켜 둔 채 공개 시각이 지나면 새로고침 전까지 버튼이 비활성이다.
 - **구매 버튼 연타:** [SurpriseResultContainer.tsx](../../src/widgets/funding/SurpriseResultContainer.tsx)와 [FundingGiftChangeWishContainer.tsx](../../src/widgets/funding/FundingGiftChangeWishContainer.tsx)의 구매 버튼은 클릭 즉시 잠그지 않는다. 같은 프레임 연타면 빈 탭이 두 개 열릴 수 있다. 화면에 남는 버튼이라 [tanstack_query.md](../../.claude/rules/tanstack_query.md) 「중복 클릭 방지」대로 요청이 끝나면 푼다.
-- **다운로드 아이콘 문서:** [download_icon_image_save_rollout.md](download_icon_image_save_rollout.md)는 `SurpriseReadySheet`가 다운로드 아이콘을 쓴다고 적고 있다. 이번 변경으로 빠졌으니 문서를 고친다.
 
 ## 관련 코드
 

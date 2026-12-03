@@ -1,6 +1,6 @@
 ---
 name: 이슈 템플릿 양식
-description: Trend Scout 이슈 폼 — 브랜치 유형/작업 내용/상세 설명/작업한 내용 4필드, 간결한 한국어
+description: Botem 이슈 폼 — 브랜치 유형/작업 내용/상세 설명/작업한 내용 4필드, 간결한 한국어
 ---
 
 이 레포의 이슈는 마크다운 본문이 아니라 **GitHub 이슈 폼**이다 ([.github/ISSUE_TEMPLATE/issue.yml](../../../.github/ISSUE_TEMPLATE/issue.yml)). 이슈가 열리면 [create-branch.yml](../../../.github/workflows/create-branch.yml)이 앞 두 필드를 파싱해 `{브랜치 유형}/{이슈번호}-{작업 내용}` 브랜치를 자동 생성한다. **앞 두 필드 형식이 어긋나면 워크플로가 실패한다.**

@@ -1,6 +1,6 @@
 ---
 name: PR 템플릿 양식
-description: Trend Scout PR 템플릿 — 관련 이슈번호 / 작업 세부 내용 / 스크린샷 / 기타 공유 사항 4섹션
+description: Botem PR 템플릿 — 관련 이슈번호 / 작업 세부 내용 / 스크린샷 / 기타 공유 사항 4섹션
 ---
 
 PR 본문 작성 시 아래 양식을 지킨다. 원본은 [.github/PULL_REQUEST_TEMPLATE.md](../../../.github/PULL_REQUEST_TEMPLATE.md) — 섹션 헤더(`###`)와 이모지는 원본을 그대로 쓴다.

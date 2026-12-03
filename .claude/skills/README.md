@@ -42,7 +42,6 @@
 | [branchlog](branchlog/SKILL.md)   | PR 전후                                     | 브랜치 작업 내용을 work-log md로 정리해 BOTEM-PLAN `FE/branch-log/`에 기록·push |
 | [sessionlog](sessionlog/SKILL.md) | 자동 업로드가 실패했을 때만                 | 세션 로그 md를 BOTEM-PLAN에 수동 재업로드(Windows 폴백 포함)                    |
 | [handoff](handoff/SKILL.md)       | 다음 세션에 이어갈 때                       | 현재 세션 맥락을 `HANDOFF.md`로 정리하고 확인 후 저장                           |
-| [wiki](wiki/SKILL.md)             | 세션을 넘는 지식 베이스가 필요할 때         | LLM Wiki — 세션 간에 쌓이는 markdown 지식 베이스                                |
 
 ## 훅이 자동으로 호출을 지시하는 스킬
 

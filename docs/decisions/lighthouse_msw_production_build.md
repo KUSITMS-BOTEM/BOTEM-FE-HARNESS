@@ -28,6 +28,6 @@
 
 - 인증 MSW 핸들러(`authService.msw.ts`)는 상대경로가 아니라 `*/api/auth/...`로 등록한다. production 빌드에서는 `getAuthUrl`이 절대 URL을 만들어서, 상대경로 핸들러는 매칭되지 않는다.
 - 측정 URL의 동적 ID는 목 데이터에 있는 값(펀딩 12)을 쓴다. 목에 없는 ID를 쓰면 스켈레톤이나 에러 화면을 재게 된다.
-- MSW 빌드에는 `NEXT_PUBLIC_API_BASE_URL`(절대 주소)도 넣는다. 없으면 서버 컴포넌트가 있는 공유 페이지가 오류 화면으로 측정된다([경위](../troubleShootings/lighthouse_ci_share_error_page.md)).
+- MSW 빌드에는 `NEXT_PUBLIC_API_BASE_URL`(절대 주소)도 넣는다. 없으면 서버 컴포넌트가 있는 공유 페이지가 오류 화면으로 측정된다([경위](../troubleShootings/lighthouse_ci_measurement.md)).
 - 2026-12-03: 로그인 뒤 설정에 `/wish/recommended`·`/share/92`를 추가하고, 쿠키를 보내지 않는 비회원 설정(`lighthouserc.guest.json`)을 matrix에 더했다.
 - 관련: [lighthouse.yml](../../.github/workflows/lighthouse.yml), [lighthouserc.mock.json](../../lighthouserc.mock.json), [MswProvider.tsx](../../src/lib/MswProvider.tsx), [instrumentation.ts](../../src/instrumentation.ts)

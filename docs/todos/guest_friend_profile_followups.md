@@ -2,7 +2,7 @@
 
 ## 배경
 
-`ui/144-friend-profile-guest`에서 공유 링크로 들어온 비로그인 사용자용 친구 프로필을 MSW 기준 UI로 먼저 구현했다(임시 라우트 `/share/profile/[userId]`, 임시 API `GET /api/friends/{userId}/public`). 이후 BE와 아래 내용을 정했고, API 연동은 다음 작업에서 진행한다.
+`ui/144-friend-profile-guest`에서 공유 링크로 들어온 비로그인 사용자용 친구 프로필을 MSW 기준 UI로 먼저 구현했다(임시 라우트 `/share/profile/[userId]`, 임시 API `GET /api/friends/{userId}/public`). 이후 BE와 아래 내용을 정했고, API 연동까지 마쳤다.
 
 ## 결정 사항 (2026-11-18, BE 협의)
 
@@ -25,36 +25,9 @@ POST /api/friends
 
 ## 할 일
 
-### 1. 라우트를 `/@{key}`로 변경 (완료)
+라우트 `/@{key}` 전환(`next.config`의 `rewrites`), 공개 프로필 조회 API 연동(`GET /api/wish-profiles/{wishProfileKey}`), 로그인 뒤 친구 맺기 흐름은 구현을 마쳤다. 남은 것은 하나다.
 
-`next.config`의 `rewrites`가 `/@{key}`를 `/share/profile/{key}`로 연결하고, proxy의 리다이렉트는 없앴다. 아래는 당시 계획이다.
-
-- App Router에서 `@`로 시작하는 폴더는 parallel route 슬롯이라 `app/@[key]`처럼 만들 수 없다. `/@:key` 요청을 내부 페이지로 rewrite한다(`next.config`의 `rewrites` 또는 `src/proxy.ts`).
-- 지금 만든 `src/app/share/profile/[userId]`, `src/proxy.ts`의 경로 매칭, 관련 테스트를 키 기준으로 바꾼다.
-- 로그인 사용자를 `/friends/{userId}`로 보내던 proxy 리다이렉트는 키로는 만들 수 없으니 제거하고, 아래 3번 흐름으로 대체한다.
-
-### 2. 공개 프로필 조회 API 연동 (완료, 2026-11-20)
-
-- `GET /api/wish-profiles/{wishProfileKey}`로 교체했다. 응답은 친구 프로필과 같은 `FriendProfileResponse`(`wishesVisible`·`wishCount`·`wishes` 포함)라 `GuestFriendProfileResponse` 타입은 없앴다.
-- 서비스는 `wishProfileService.getWishProfile`(`src/apis/wish-profile/`), 훅은 `useWishProfileQuery`·`wishProfileQueryKey`(`src/hooks/queries/wish-profile/`), MSW는 `friendService.msw.ts`의 `wish-profiles` 핸들러다.
-- 키가 틀렸거나 탈퇴한 사용자면 404(`FRIEND_003`)가 오고 기존 에러 화면을 보여준다.
-
-### 3. 친구 맺기 흐름 구현 (완료, 남은 경로 1개)
-
-`GuestFriendProfileContainer`가 아래 계획과 다르게 구현했다. 카카오 버튼은 돌아올 주소를 저장해 로그인(신규 회원은 온보딩 완료) 뒤 이 화면으로 돌아오고, 로그인 상태면 여기서 친구를 맺은 뒤 `/friends/{userId}`로 보낸다.
-
-- **남은 일**: 「나도 위시 만들기」(→ `/`)로 가입하면 돌아올 주소가 없어 친구가 맺어지지 않는다. 아래 「그 밖의 남은 작업」의 기획 확인과 함께 처리한다.
-
-아래는 당시 계획이다.
-
-1. `/@{key}` 화면에 들어오는 즉시 키를 sessionStorage에 저장한다. 「카카오로 시작하기」와 「나도 위시 만들기」(→ `/`) 두 경로로 로그인하므로, 버튼을 누를 때가 아니라 페이지에 들어올 때 저장해야 둘 다 잡힌다.
-   - `utils/auth/`에 `{domain}Storage.ts` 헬퍼로 둔다(`signupFlowStorage`와 같은 방식).
-   - 저장 전에 키 형식(32자리 hex)을 확인한다.
-   - sessionStorage는 같은 탭 안에서 이동하는 카카오 로그인 리다이렉트를 거쳐도 유지된다.
-2. 로그인이 끝나면(또는 원래 로그인 상태였다면) 저장된 키로 `POST /api/friends`를 호출하고, 결과와 상관없이 키를 지운다(404도 조용히 넘김).
-   - 호출 위치는 기존 회원과 신규 회원(온보딩 완료)이 모두 도착하는 `/home` 첫 진입 한 곳이 안전하다. 원래 로그인 상태였던 사용자도 키 저장 → `/home` 이동으로 같은 길을 타게 한다.
-   - 응답에 userId가 없으므로 친구 맺기 뒤에는 `/home`에 머문다(Figma 메모도 `/home`).
-3. mutation 훅, MSW 핸들러, 테스트를 함께 추가한다.
+- **「나도 위시 만들기」(→ `/`)로 가입하면 돌아올 주소가 없어 친구가 맺어지지 않는다.** 아래 「그 밖의 남은 작업」의 기획 확인과 함께 처리한다. (카카오 버튼 경로는 돌아올 주소를 저장해 로그인 뒤 이 화면으로 돌아오고, 로그인 상태면 여기서 친구를 맺은 뒤 `/friends/{userId}`로 보낸다.)
 
 ## BE 확인 대기
 
@@ -66,7 +39,6 @@ BE 질문(생일 표시 여부, 로그인한 친구에게 위시를 보여줄지
 - [ ] (선택) `POST /api/friends` 응답에 친구 userId 추가. 있으면 친구 맺기 뒤 `/friends/{userId}`로 바로 보낼 수 있다
 - [ ] 운영 `WISH_PROFILE_BASE_URL`이 FE 도메인과 같은지. 서버 기본값은 `https://botem.me`라, FE 배포 도메인과 다르면 링크가 FE 라우트로 오지 않는다
 - [ ] 친구 목록(`GET /api/friends`)의 `FriendResponse`에 펀딩 상태 필드 추가. FRND-PG-001 Figma에 「펀딩 중」·「서프라이즈 펀딩중」 배지가 있어서, FE는 `fundingStatus: "NONE" | "FUNDING" | "SURPRISE_FUNDING"`(optional, `TODO(API)`)를 가정해 MSW로 구현해 두었다. 확정되면 이름·값을 맞춘다
-- [x] `GET /api/friends/{friendId}`(친구 프로필 조회)가 Swagger에 없다 → `GET /api/friends/{friendId}/profile`로 추가돼 FE도 교체했다(2026-11-20)
 
 ## 그 밖의 남은 작업
 

@@ -8,10 +8,10 @@
 
 | 증상                                                                                                                           | 기록                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                         | [github_folder_recursive_delete.md](github_folder_recursive_delete.md)                                       |
-| 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                              | [powershell_utf8_file_edit.md](powershell_utf8_file_edit.md) — 「git checkout 복원 범위」 항목만 해당        |
+| 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                         | [dev_environment_pitfalls.md](dev_environment_pitfalls.md)                                       |
+| 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                              | [dev_environment_pitfalls.md](dev_environment_pitfalls.md) — 「2. 복원」 항목        |
 | 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                                 | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀         |
-| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                                 | [askuserquestion_long_korean_corruption.md](askuserquestion_long_korean_corruption.md)                       |
+| 세션이 길어진 뒤 AskUserQuestion 객관식에 넣은 긴 한글 문구가 다른 음절로 깨짐                                                 | [dev_environment_pitfalls.md](dev_environment_pitfalls.md)                       |
 | Figma get_design_context가 variant 많은(100개↑) 컴포넌트 시트의 개별 노드에서 재시도해도 계속 unexpected error로 실패함        | [figma_get_design_context_variant_sheet_failure.md](figma_get_design_context_variant_sheet_failure.md)       |
 | 로딩 중 버튼을 `disabled`로 막았는데도 빠른 더블클릭·성공 직후 재클릭으로 mutation 요청이 두 번 나감                           | [mutation_button_double_submit.md](mutation_button_double_submit.md)                                         |
 | 외부 이미지 URL이 든 목록이 스켈레톤 다음 순간 `error.tsx`로 이동함 (API는 정상 응답)                                          | [next_image_unconfigured_host_error.md](next_image_unconfigured_host_error.md)                               |
@@ -21,7 +21,7 @@
 | 데스크탑 Safari에서 한글을 입력한 채 버튼을 누르면 첫 클릭은 무반응이고 두 번째 클릭에서야 동작함                              | [safari_ime_first_click_swallowed.md](safari_ime_first_click_swallowed.md)                                   |
 | 로컬 MSW에서 공유 링크(`/share/...`)를 주소창에 붙여넣으면 결과·상세 화면 대신 `/home`(비로그인은 `/`)으로 튕김                | [msw_share_link_redirects_home.md](msw_share_link_redirects_home.md)                                         |
 | 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음                           | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md)               |
-| 임시 폴더에서 돌리려던 빌드가 레포 루트에서 실행돼 `.next/`가 덮이고, 떠 있던 `next start`의 JS가 404                          | [build_ran_in_repo_root_after_failed_cd.md](build_ran_in_repo_root_after_failed_cd.md)                       |
+| 임시 폴더에서 돌리려던 빌드가 레포 루트에서 실행돼 `.next/`가 덮이고, 떠 있던 `next start`의 JS가 404                          | [dev_environment_pitfalls.md](dev_environment_pitfalls.md)                       |
 | Playwright WebKit에서 `document.fonts.ready`를 기다리는 `page.evaluate`가 끝나지 않음                                          | [webkit_document_fonts_ready_pending.md](webkit_document_fonts_ready_pending.md)                             |
 | VoiceOver를 켜고 페이지를 이동해도(송금 완료 화면 포함) 아무것도 읽지 않음                                                     | [route_change_not_announced_same_title.md](route_change_not_announced_same_title.md)                         |
 | 날짜 휠·캐러셀처럼 transform으로 움직이는 요소에 Tab으로 포커스하면 내용이 위로 밀려 선택 위치가 어긋남 (jsdom에선 재현 안 됨) | [focus_scrolls_overflow_hidden_container.md](focus_scrolls_overflow_hidden_container.md)                     |
@@ -30,16 +30,14 @@
 
 | 주제                                                                                                                                                                                     | 기록                                                                                     |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 스킬에서 에이전트를 단계마다 호출해 토큰이 두 배 이상 드는 구조                                                                                                                          | [skill_agent_call_optimization.md](skill_agent_call_optimization.md)                     |
 | `@modal` parallel routes 슬롯이 미매칭 라우트에서 이전 상태를 유지할 때 catch-all로 닫기                                                                                                 | [modal_slot_catchall_route.md](modal_slot_catchall_route.md)                             |
-| 외부 API를 Route Handler로 프록시 + 연관 엔드포인트 공유 레이트리밋                                                                                                                      | [places_proxy_ratelimit_pattern.md](places_proxy_ratelimit_pattern.md)                   |
 | 여러 비동기 출처(재조회·타이머 등)가 겹쳐 정해지는 완료 상태를 부모 콜백으로 알릴 때 effect + `useEffectEvent`                                                                           | [effect_parent_callback_use_effect_event.md](effect_parent_callback_use_effect_event.md) |
 | 시트 위에 띄운 페이지에서 뒤로 오면 시트가 닫혀 있거나, 복원 후 시트가 다시 슬라이드해 "두 번 닫히는" 것처럼 보일 때 — URL 쿼리 복원 + 등장 애니메이션 끄기                              | [sheet_state_restore_via_url_query.md](sheet_state_restore_via_url_query.md)             |
 | 연출 끝에 화면을 이동할 때 다음 화면의 로딩 상태 없애기 — 이동 전 prefetchQuery + 공유 queryOptions·staleTime, 연출 없는 경로의 연타 잠금                                                | [prefetch_before_navigation_no_loading.md](prefetch_before_navigation_no_loading.md)     |
 | 파일 미리보기 objectURL을 effect 안 setState(eslint-disable) 없이 만들기 — `useMemo` 생성 + img `onLoad`/`onError`에서 해제 (effect cleanup에서 해제하면 StrictMode에서 미리보기가 깨짐) | [object_url_preview_revoke_on_load.md](object_url_preview_revoke_on_load.md)             |
 | API 응답을 기다린 뒤 외부 링크를 새 탭으로 열어야 할 때 — 클릭 즉시 빈 탭을 열고 응답 후 이동, 새 탭이 막히면 지금 탭에서 이동 (`openPendingTab`)                                        | [open_tab_after_async_popup_blocked.md](open_tab_after_async_popup_blocked.md)           |
 | 리렌더·느린 상호작용을 Claude에게 측정시키는 법(Chrome DevTools MCP 설정·부탁 예시·결과 보는 곳)                                                                                         | [react_render_measurement_mcp_usage.md](react_render_measurement_mcp_usage.md)           |
-| DOM을 이미지로 저장하는 코드의 글꼴을 바꿀 때 — `local()` 제거 후 픽셀 비교와 대조군                                                                                                     | [captured_image_font_verification.md](captured_image_font_verification.md)               |
+| DOM을 이미지로 저장하는 코드의 글꼴을 바꿀 때 — `local()` 제거 후 픽셀 비교와 대조군                                                                                                     | [share_image_save.md](../troubleShootings/share_image_save.md)               |
 | 마감 시각이 지나면 화면을 저절로 마감 상태로 바꾸기 — `refetchInterval` 함수 + `getDeadlineRefetchInterval`(서울 시각 해석·타이머 상한), 폴링과는 `shorterRefetchInterval`로 합치기      | [deadline_refetch_interval.md](deadline_refetch_interval.md)                             |
 
 ## 보관 — 이 프로젝트에 해당 없음
@@ -48,10 +46,7 @@
 
 | 기록                                     | 무효 사유                                                                                                                                        |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| powershell_utf8_file_edit.md             | BOM 부분은 PowerShell 전용. git 복원 항목만 위 「증상」 표에서 유효                                                                              |
 | vitest_emfile_phosphor_icons.md          | 원문에서 이미 Windows 로컬 한정으로 판정 + phosphor-icons 스택 교체                                                                              |
-| powershell_heredoc_git_commit.md         | POSIX 셸에서 PowerShell here-string을 쓸 일이 없어 재현 불가. 올바른 heredoc 패턴은 `/commit` 스킬 7단계에 있음                                  |
-| powershell_hook_stdin_utf8_corruption.md | 훅이 전부 Node `.mjs`로 교체됨 (`readFileSync(0, "utf8")`로 이미 UTF-8 명시)                                                                     |
 | tsc_root_tsconfig_solution_file_noop.md  | Vite React-TS 템플릿의 `tsconfig.app.json`/`tsconfig.node.json` 분리 구조 전용 — 이 프로젝트는 단일 `tsconfig.json`(Next.js 기본)이라 재현 안 됨 |
 | svgr_currentcolor_icon_pipeline.md       | `vite-plugin-svgr` 전용 — 현재 Next.js 프로젝트엔 아이콘 파이프라인 미도입                                                                       |
 

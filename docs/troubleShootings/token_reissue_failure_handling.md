@@ -53,10 +53,7 @@
 
 측정 조건: Safari + MSW(`MOCK_REISSUE_SCENARIO`를 `REJECTED_401`/`TIMEOUT`/`SERVER_ERROR`로 전환), 새로고침으로 accessToken이 비는 상황. 개선 후는 사용자가 세 시나리오를 모두 확인하고 문제없다고 했으나 횟수·시간은 기록하지 않았다. **iOS Safari 실기기(Web Inspector)는 미측정**이다. 실제 증상(약 10초 무반응)은 MSW 값(401 약 7초, timeout 약 50초)과 정확히 일치하지 않아, 실기기에서 reissue가 느리게 401을 받고 재시도가 겹쳤을 가능성이 있다.
 
-### 측정 방법 (후속)
-
-- 개선 후 수치: 같은 시나리오를 전환하고 Safari 콘솔의 `[MSW]` 로그에서 reissue·profile 요청 횟수와 Dialog 표시까지의 시간을 기록한다. 기대값은 `AUTH_EXPIRED`는 요청 1회·재시도 없음, 일시 장애는 reissue 최대 2회다.
-- 실기기: iOS Safari를 Mac에 연결해 Web Inspector Network 탭에서 복귀 직후 `POST /api/auth/reissue`가 빨리 401인지 10초 timeout인지 확인한다.
+후속 측정: 같은 시나리오에서 Safari 콘솔 `[MSW]` 로그로 reissue·profile 요청 횟수와 Dialog까지의 시간을 기록하고(기대값: `AUTH_EXPIRED`는 요청 1회, 일시 장애는 reissue 최대 2회), iOS Safari 실기기는 Web Inspector로 복귀 직후 reissue가 빠른 401인지 10초 timeout인지 확인한다. 이 문서와 [reload_token_reissue_before_first_request.md](reload_token_reissue_before_first_request.md)는 같은 reissue 흐름의 다른 문제(실패 처리 / 새로고침 직후 선제 재발급)다.
 
 ## 남은 한계
 

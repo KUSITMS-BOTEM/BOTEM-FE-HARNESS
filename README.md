@@ -167,7 +167,6 @@ flowchart TD
 | [branchlog](.claude/skills/branchlog/SKILL.md)       | 브랜치별 작업 내용을 work-log 형식으로 정리해 기획 레포에 기록                  |
 | [sessionlog](.claude/skills/sessionlog/SKILL.md)     | 자동 업로드가 실패한 세션 로그를 수동 재업로드 (Windows 폴백 포함)              |
 | [handoff](.claude/skills/handoff/SKILL.md)           | 현재 세션 맥락을 `HANDOFF.md`로 정리 (다음 세션 인계용)                         |
-| [wiki](.claude/skills/wiki/SKILL.md)                 | 세션을 넘어 쌓이는 markdown 지식 베이스                                         |
 
 ---
 
