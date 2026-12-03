@@ -22,7 +22,6 @@ paths:
   - 예: `GET /api/fundings/{fundingId}/surprise` → `["fundings", fundingId, "surprise"]`
 - 이유: TanStack Query DevTools에서 키가 엔드포인트와 바로 대응돼 읽기 쉽다. 앞 세그먼트가 같으면 prefix로 묶여 `invalidateQueries`도 도메인 단위로 쓸 수 있다.
 - 키는 도메인별 키 헬퍼로 만들어 `useQuery`와 `invalidateQueries`/`setQueryData`가 같은 헬퍼를 쓴다 (예: `fundingRevealQueryKey`). 문자열 배열을 호출부마다 다시 쓰지 않는다.
-- 기존 코드는 아직 이 규칙과 다르다. 전환 계획은 [todos/query_key_convention_rollout.md](../../docs/todos/query_key_convention_rollout.md).
 
 ## mutation 이후 반영
 
