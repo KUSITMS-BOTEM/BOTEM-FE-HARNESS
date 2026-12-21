@@ -25,3 +25,4 @@ paths:
 - 렌더 중 예외로 앱이 죽지 않도록 라우트 단위 `error.tsx`/`global-error.tsx`(이미 존재)에 맡기되, 예상 가능한 실패(요청 실패)는 위 에러 처리로 먼저 다룬다.
 - 요청 실패 후 재시도·재클릭이 가능해야 한다 — mutation 버튼은 실패 때만 잠금을 푼다([code_style.md](code_style.md) TanStack Query 절).
 - 상태별 UI는 테스트에서 MSW로 에러·빈 응답을 만들어 최소 1건씩 검증한다([testing_guide.md](testing_guide.md)).
+- 핵심 화면의 상태별 처리와 근거, 실서버 회귀 결과는 [async_states_matrix.md](../../docs/async_states_matrix.md)에 있다. 핵심 화면의 상태 처리를 바꾸면 그 표의 칸도 함께 고친다.
