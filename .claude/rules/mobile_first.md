@@ -24,6 +24,7 @@ paths:
 
 - 전체 화면 높이는 `h-screen`(`100vh`) 대신 `h-dvh`를 쓴다. iOS Safari는 주소창 유무로 `100vh`가 실제 보이는 영역보다 커서 하단이 가려진다.
 - `fixed bottom-0` 요소는 `pb-[env(safe-area-inset-bottom)]`로 홈 인디케이터 영역을 피한다.
+- 화면 높이를 채우는 래퍼는 `min-h`가 아니라 `h-[calc(100svh…)]`로 높이를 고정하고, 고정 크기 자식(`shrink-0`)은 줄어들게 한다. `min-h` 래퍼는 자식 합만큼 커져 하단 CTA가 뷰포트 밖으로 밀리고 iOS 하단 툴바와 겹친다(보정 패딩으로 풀지 말 것). 근거: [learnings/bottom_cta_overlaps_mobile_toolbar.md](../../docs/learnings/bottom_cta_overlaps_mobile_toolbar.md)
 
 ## 화면 크기 대응
 

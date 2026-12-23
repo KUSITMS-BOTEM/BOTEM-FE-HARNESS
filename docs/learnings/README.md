@@ -23,6 +23,7 @@
 | 카카오톡·네이버 등 인앱 브라우저에서 녹음(마이크) 버튼을 눌러도 권한 팝업이 안 뜨고 아무 반응이 없음                           | [inapp_browser_mic_permission_popup_missing.md](inapp_browser_mic_permission_popup_missing.md)               |
 | 임시 폴더에서 돌리려던 빌드가 레포 루트에서 실행돼 `.next/`가 덮이고, 떠 있던 `next start`의 JS가 404                          | [dev_environment_pitfalls.md](dev_environment_pitfalls.md)                       |
 | Playwright WebKit에서 `document.fonts.ready`를 기다리는 `page.evaluate`가 끝나지 않음                                          | [webkit_document_fonts_ready_pending.md](webkit_document_fonts_ready_pending.md)                             |
+| 모바일 사파리(iOS 26)에서 화면 맨 아래 CTA가 하단 툴바에 가려지고, 하단 패딩을 늘려도 버튼은 안 올라오고 아래 간격만 벌어짐 | [bottom_cta_overlaps_mobile_toolbar.md](bottom_cta_overlaps_mobile_toolbar.md) |
 | VoiceOver를 켜고 페이지를 이동해도(송금 완료 화면 포함) 아무것도 읽지 않음                                                     | [route_change_not_announced_same_title.md](route_change_not_announced_same_title.md)                         |
 | 날짜 휠·캐러셀처럼 transform으로 움직이는 요소에 Tab으로 포커스하면 내용이 위로 밀려 선택 위치가 어긋남 (jsdom에선 재현 안 됨) | [focus_scrolls_overflow_hidden_container.md](focus_scrolls_overflow_hidden_container.md)                     |
 
