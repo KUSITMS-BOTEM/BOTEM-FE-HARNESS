@@ -25,6 +25,7 @@ CI Lighthouse(MSW 빌드, CPU 1.1배)에서 `/home` 75, `/friends` 81, `/my/prof
 - 3단계: 홈이 쓰는 목 사진(추천 상품 6장, 참여자 프로필 2장)을 `public/mocks/`의 정적 JPEG로 바꿨다(`mockStaticImageUrl`). 비교가 공정하도록 picsum 사진과 비슷한 용량(400px 22~26KB, 48px 약 1.3KB)으로 만들었다.
   - 화면이 사진 주소를 `isValidUrl`(절대 URL만 허용)로 걸러서, 상대 경로가 아니라 `window.location.origin`을 붙인 절대 주소를 준다. 서버(msw/node)는 origin을 몰라 `http://localhost:3000`을 쓴다.
   - 펀딩 화면의 160·72px 사진은 picsum 그대로 둔다.
+  - 이후 변경: `public/mocks/`를 지우고 번들 에셋(`src/assets/images`의 `GIFT-1(lime).webp`·`cat.jpg`)을 가리키는 `MOCK_PRODUCT_IMAGE_URL`·`MOCK_PROFILE_IMAGE_URL`로 바꿨고 `mockStaticImageUrl`은 비공개가 됐다. 상품·프로필이 모두 같은 이미지 한 장이라 같은 URL은 한 번만 받아지므로, 위 측정 수치는 이 변경 이전(사진 8장) 기준이다.
 
 ## 개선 결과
 
