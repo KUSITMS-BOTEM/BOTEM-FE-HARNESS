@@ -16,7 +16,7 @@
 | DYNAMIC     | 60초      | 5분    | 타인·시간 경과로도 바뀌지만 1분 낡아도 판단에 영향 없음               |
 | 실시간      | 0         | 기본   | 달성률·마감·입금 대기처럼 틀리면 안 되는 값. `refetchInterval`로 갱신 |
 
-값은 `src/constants/queryCache.ts`의 `QUERY_CACHE`가 원본이다. 실시간 등급은 상수 없이 `staleTime`을 지정하지 않는다. 등급 수치(5분·60초)는 실서버 갱신 주기를 측정한 값이 아니라 위 두 질문으로 정한 값이다.
+값은 `src/constants/queryCache.ts`의 `QUERY_CACHE`가 원본이다. 실시간 등급은 상수 없이 `staleTime`을 지정하지 않는다. 등급 수치(5분·60초)는 실서버 갱신 주기를 측정한 값이 아니라 위 두 질문으로 정한 값이다. 유지한 이유와 더 짧은 값과의 실측 비교는 [query_cache_policy.md](decisions/query_cache_policy.md) 「근거」에 있다.
 
 ## 쿼리별 분류
 
