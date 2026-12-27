@@ -48,7 +48,7 @@
 | [sentry_deferred_init.md](sentry_deferred_init.md)                                               | 최적화     | Sentry를 페이지 로드 뒤에 받아 `/home` Performance 78 → 80, LCP 5.7 → 5.2s (MSW 빌드). 로드 전 에러도 보고되는 것을 확인했고, 팀 합의 전·운영 미측정                                          |
 | [my_profile_skeleton_cls.md](my_profile_skeleton_cls.md)                                         | 최적화     | 내 프로필 로딩 점을 실제 배치 크기의 스켈레톤으로 바꿔 CLS 0.168 → 0, Performance 76 → 83 (MSW 빌드, MSW 없는 빌드는 83 → 86. LCP는 그대로)                                                   |
 | [ci_test_time_sharding.md](ci_test_time_sharding.md) | 최적화 | CI의 E2E와 전체 단위 테스트를 러너 3대에 샤딩 (CI 워크플로 E2E 333~386 → 217s, 전체 단위 테스트 단계 483 → 최장 168s) |
-| [lighthouse_ci_job_sharding.md](lighthouse_ci_job_sharding.md) | 최적화 | CI Lighthouse의 MSW 회원 job(URL 8개, 7~8분)을 3개 job으로 분할 (분할 후 시간·점수는 미측정) |
+| [lighthouse_ci_job_sharding.md](lighthouse_ci_job_sharding.md) | 최적화 | CI Lighthouse의 MSW 회원 job(URL 8개)을 3개 job으로 분할해 워크플로 7m22s~8m7s → 4m38s, 성능 점수 차이는 2점 이내 (분할 후 1회 측정) |
 
 ## 새 기록 추가
 
