@@ -24,7 +24,7 @@ paths:
 
 ## Lighthouse CI (`lighthouse.yml`)
 
-PR마다 matrix로 세 설정을 재고, 설정별로 PR 코멘트를 남긴다. 점수 기준은 `warn`이라 PR을 막지 않는다.
+PR마다 matrix로 세 설정을 재고, job별로 PR 코멘트를 남긴다. `lighthouserc.mock.json`은 URL이 많아 job 3개가 나눠 잰다(`matrix.shard`). 점수 기준은 `warn`이라 PR을 막지 않는다.
 
 | 설정 | 빌드 | 방문자 | 측정 대상 |
 | --- | --- | --- | --- |
