@@ -145,7 +145,7 @@ flowchart TD
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | [test](.claude/skills/test/SKILL.md)                           | 테스트 케이스를 먼저 제안하고 승인 후 Vitest 단위 테스트를 작성                                                      |
 | [e2e](.claude/skills/e2e/SKILL.md)                             | Playwright E2E 작성 가이드. 작성 중 발견한 실제 앱 문제는 `/issue` 초안으로 모아 사용자가 고른 것만 생성             |
-| [quality-review](.claude/skills/quality-review/SKILL.md)       | `dev` 대비 변경분을 위험도별(높음/중간/낮음)로 보고. **PR 직전 필수**. 루트 레포의 README.md가 틀려지면 수정안 제시·승인 시 반영. 수정은 사용자 확인 후 |
+| [quality-review](.claude/skills/quality-review/SKILL.md)       | `dev` 대비 변경분을 위험도별(높음/중간/낮음)로 보고. **PR 직전 필수**. 루트 레포나 하네스의 README.md가 틀려지면 수정안 제시·승인 시 반영. 수정은 사용자 확인 후 |
 | [security-review](.claude/skills/security-review/SKILL.md)     | OWASP 기준 읽기 전용 보안 감사 리포트                                                                                |
 | [coderabbit-review](.claude/skills/coderabbit-review/SKILL.md) | PR의 미해결 CodeRabbit 코멘트를 현재 코드로 검증하고 반영/보류를 정리                                                |
 | [eval-score](.claude/skills/eval-score/SKILL.md)               | 큐시즘 평가 기준 19개 세부 항목을 레포 근거로 0~5점 채점해 영역별 점수·총점·등급·부족 항목 Top 5 출력 (읽기 전용)    |
