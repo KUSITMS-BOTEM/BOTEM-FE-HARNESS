@@ -33,7 +33,7 @@ Figma의 `Placeholder` 컴포넌트(`filled: true/false` × `size: m/s` variant)
 
 - 사용자 동작에는 즉시 시각 피드백을 준다(pressed 오버레이, 버튼 `isPending` 로딩 표시). 요청 중 화면이 멈춘 것처럼 보이면 안 된다 — 상태별 처리는 [async_states.md](../.claude/rules/async_states.md).
 - 화면 전환은 로딩 중 레이아웃이 튀지 않게 스켈레톤으로 자리를 먼저 잡는다. 연타 방지는 [code_style.md](../.claude/rules/code_style.md) TanStack Query 절을 따른다.
-- 모션은 Figma에 정의된 것만 구현한다(임의 추가 금지). 접근성은 [accessibility.md](../.claude/rules/accessibility.md).
+- 모션은 Figma에 정의된 것만 구현한다(임의 추가 금지). 예외: 디자인팀이 정해주지 않은 부분 중 [motion.md](../.claude/rules/motion.md)에 적힌 항목. 디자인팀 값이 항상 1순위다. 접근성은 [accessibility.md](../.claude/rules/accessibility.md).
 
 ## 확정 필요
 

@@ -201,6 +201,7 @@ Claude Code가 특정 시점에 자동 실행하는 Node 스크립트다. 등록
 | [async_states](.claude/rules/async_states.md)     | `widgets`·`hooks`·`apis`                   | 로딩·에러·빈 상태·성공 4상태 처리, 전역/화면별 에러 처리                                              |
 | [accessibility](.claude/rules/accessibility.md)   | `components`·`widgets`·`app` `.tsx`        | 시맨틱 마크업, `aria-label`·`alt`·label, 키보드·포커스, 자동 검사(jsx-a11y·Storybook axe·E2E axe)    |
 | [mobile_first](.claude/rules/mobile_first.md)     | `components`·`widgets` `.tsx`              | 터치 제스처, hover 전용 UI 금지, `dvh`·safe-area, `max-w-app` 한 열 레이아웃                          |
+| [motion](.claude/rules/motion.md)                 | `components`·`widgets`·`hooks`             | 디자인팀이 정해주지 않은 모션·인터랙션 기준 (디자인팀 값 1순위)                                       |
 | [testing_guide](.claude/rules/testing_guide.md)   | 테스트·`e2e/`·vitest/playwright 설정       | Vitest·MSW·Playwright 작성 규칙, `__tests__/` co-location, 핵심 흐름 우선순위                          |
 | [performance](.claude/rules/performance.md)       | `src/**/*.tsx`·`hooks`·`next.config.*`     | 지연 로딩, 리렌더 최적화 기준, 캐싱, 측정 → 개선 → 기록 절차                                           |
 | [security](.claude/rules/security.md)             | `src/apis/**`·`.env*`                      | `.env` 취급, API 통신·인증 토큰 보안                                                                   |

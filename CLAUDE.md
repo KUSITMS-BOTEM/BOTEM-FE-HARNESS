@@ -59,6 +59,7 @@
 - 기술 선택·구조 결정의 근거가 필요할 때 → [docs/decisions/README.md](docs/decisions/README.md)의 「결정」 표를 훑고, 걸리는 항목의 파일만 읽을 것
 - 페이지 작업 시 → BOTEM-PLAN의 `PL/docs` 해당 페이지 사양 (탐색 규칙은 위 「읽기 규칙」 참고)
 - 새 컴포넌트/UI 작성 시 → [docs/design.md](docs/design.md), [accessibility.md](.claude/rules/accessibility.md)
+- 모션·제스처·누름 피드백 작업 시 → [motion.md](.claude/rules/motion.md) (디자인팀 값이 1순위, 정해지지 않은 부분만 적용)
 - 서버 데이터를 보여주는 화면·API 연동 시 → [async_states.md](.claude/rules/async_states.md) (로딩·에러·빈 상태)
 - 서버 데이터 조회·변경 훅 작성 시 (쿼리 키·mutation 후 반영·중복 클릭) → [tanstack_query.md](.claude/rules/tanstack_query.md)
 - 성능 최적화 작업 시 → [performance.md](.claude/rules/performance.md)
