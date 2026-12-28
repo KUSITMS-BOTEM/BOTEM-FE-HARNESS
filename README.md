@@ -138,6 +138,9 @@ flowchart TD
 | [api-connect](.claude/skills/api-connect/SKILL.md)             | 백엔드 스펙으로 `{domain}Service.ts`·`useQuery/useMutation` 훅·MSW mock·타입을 만들고 컴포넌트에 연결                                  |
 | [skeleton](.claude/skills/skeleton/SKILL.md)                   | 컴포넌트의 shimmer 스켈레톤을 같은 폴더 `skeleton/`에 만들고 `isLoading` 분기를 추가                                                   |
 | [perf](.claude/skills/perf/SKILL.md)                           | 로컬 Lighthouse 3회 측정 → 병목 진단 → 기법 선택(승인 후 적용) → 같은 조건 재측정 → troubleShootings 기록                              |
+| [react-best-practices](.claude/skills/react-best-practices/SKILL.md) | Vercel의 React·Next.js 성능 규칙 모음(워터폴·번들·리렌더 등). 프로젝트의 `performance`·`tanstack_query` 규칙이 우선 |
+| [composition-patterns](.claude/skills/composition-patterns/SKILL.md) | Vercel 컴포지션 패턴. boolean prop이 늘거나 컴포넌트 API를 설계할 때 compound component·명시적 variant 등을 적용 |
+| [write-stories](.claude/skills/write-stories/SKILL.md) | Storybook 스토리 작성 규칙에 보탬 관례(`src/stories/`, autodocs, a11y 검사)를 적용 |
 
 ### 테스트 · 리뷰
 
@@ -145,6 +148,7 @@ flowchart TD
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | [test](.claude/skills/test/SKILL.md)                           | 테스트 케이스를 먼저 제안하고 승인 후 Vitest 단위 테스트를 작성                                                      |
 | [e2e](.claude/skills/e2e/SKILL.md)                             | Playwright E2E 작성 가이드. 작성 중 발견한 실제 앱 문제는 `/issue` 초안으로 모아 사용자가 고른 것만 생성             |
+| [next-dev-loop](.claude/skills/next-dev-loop/SKILL.md) | 실행 중인 `next dev`에서 수정한 코드의 컴파일·런타임 에러·화면을 확인. MSW 목 모드 실행법 포함 |
 | [quality-review](.claude/skills/quality-review/SKILL.md)       | `dev` 대비 변경분을 위험도별(높음/중간/낮음)로 보고. **PR 직전 필수**. 루트 레포나 하네스의 README.md가 틀려지면 수정안 제시·승인 시 반영. 수정은 사용자 확인 후 |
 | [security-review](.claude/skills/security-review/SKILL.md)     | OWASP 기준 읽기 전용 보안 감사 리포트                                                                                |
 | [coderabbit-review](.claude/skills/coderabbit-review/SKILL.md) | PR의 미해결 CodeRabbit 코멘트를 현재 코드로 검증하고 반영/보류를 정리                                                |
