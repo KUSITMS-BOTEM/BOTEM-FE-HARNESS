@@ -65,6 +65,10 @@
 - 성능 최적화 작업 시 → [performance.md](.claude/rules/performance.md)
 - 큐시즘 평가 기준(UI/UX 30·코드 품질 25·API 15·협업 15·성능 15) 확인 시 → [docs/evaluation_criteria.md](docs/evaluation_criteria.md)
 - 새로운/불확실한 라이브러리 API 사용 시 → context7 MCP
+- React·Next.js 성능 점검·리뷰 시 → `/react-best-practices`
+- boolean prop 증가·컴포넌트 API 설계 시 → `/composition-patterns`
+- 스토리 작성·수정 시 → `/write-stories`
+- 수정 후 실제 동작 확인 시 → `/next-dev-loop`
 - 디버깅·이상 증상 발견 시 → [docs/learnings/README.md](docs/learnings/README.md)의 「증상」 표를 먼저 훑고, 걸리는 항목의 파일만 읽을 것
 - 구현 패턴 참고가 필요할 때 → [docs/learnings/README.md](docs/learnings/README.md)의 「패턴」 표
 
