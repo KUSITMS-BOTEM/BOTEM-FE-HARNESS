@@ -89,6 +89,7 @@
 해결로도 남는 것, 후속 과제.
 ```
 
+| [unit_test_jsdom31_image_timeout.md](unit_test_jsdom31_image_timeout.md) | 트러블슈팅 | jsdom 31의 느린 `style.setProperty`로 완료 시트의 이미지 선생성이 테스트 시간 초과를 내던 것을 `html-to-image` 모킹으로 해결 |
 | [unit_test_parallel_flaky.md](unit_test_parallel_flaky.md) | 트러블슈팅 | 병렬 실행 시 간헐 시간 초과를 지연 로딩 시트 선행 import·붙여넣기 대체로 해결하고 임시 타임아웃을 낮춤 |
 | [ssr_shared_query_client.md](ssr_shared_query_client.md) | 트러블슈팅 | 서버가 QueryClient 하나를 공유해 공유 링크 첫 HTML에 앞 요청의 값이 섞일 수 있던 것을 요청마다 새로 만들어 해결 |
 | [home_menu_sheet_open_delay.md](home_menu_sheet_open_delay.md) | 트러블슈팅 | 홈 메뉴 시트가 서버 응답 뒤에야 열리던 것을 `history.replaceState`로 바꿔 2.36s → 0.06~0.09s (서버 2초 지연을 주입한 MSW 빌드, 운영은 미측정) |
