@@ -8,6 +8,7 @@
 
 | 증상                                                                                                                           | 기록                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Vitest 5로 올린 뒤 로컬 테스트는 통과하는데 CI의 타입 체크·리포트 병합이 실패함 | [vitest5_upgrade_gotchas.md](vitest5_upgrade_gotchas.md) |
 | 폴더 하나를 지우려다 그 안의 형제 파일까지 전부 사라짐                                                                         | [dev_environment_pitfalls.md](dev_environment_pitfalls.md)                                       |
 | 파일을 되돌렸는데 HEAD가 아니라 예전에 스테이징한 내용으로 복원됨                                                              | [dev_environment_pitfalls.md](dev_environment_pitfalls.md) — 「2. 복원」 항목        |
 | 메인 페이지에서 뒤로가기 시 스피너가 고착되고 화면이 안 그려짐                                                                 | [backnav_spinner_dev_hydration.md](backnav_spinner_dev_hydration.md) — Next.js 16 dev 모드 전용 회귀         |
