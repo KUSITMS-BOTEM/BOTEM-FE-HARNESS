@@ -19,7 +19,7 @@
   원본 측정 데이터는 [troubleShootings/a11y_gate_baseline_and_fixes.md](../troubleShootings/a11y_gate_baseline_and_fixes.md)에 있다.
 
 - 토큰은 Figma에서 동기화된다([design_token_sync_pipeline.md](design_token_sync_pipeline.md)). 코드에서만 색을 바꾸면 Figma와 어긋나고, 주 버튼 색을 바꾸면 서비스 인상이 바뀐다.
-- 화면 확대 제한을 풀면 13px인 편지지 보낸 사람 이름 입력칸([SenderNameInput](../../src/widgets/letter-paper/SenderNameInput.tsx))에 포커스할 때 iOS가 화면을 자동으로 확대한다. 막으려면 입력칸 글자가 16px 이상이어야 하는데, 그대로 키우면 디자인이 바뀐다.
+- 화면 확대 제한을 풀면 13px인 편지지 보낸 사람 이름 입력칸(`SenderNameInput`)에 포커스할 때 iOS가 화면을 자동으로 확대한다. 막으려면 입력칸 글자가 16px 이상이어야 하는데, 그대로 키우면 디자인이 바뀐다.
 - 팀 결정: 디자인이 바뀌는 수정은 이번 작업에서 하지 않는다.
 
 ## 결정
@@ -41,6 +41,10 @@
   | 1       | `#00a1e2` / `#ecf5fb` (fill-blue / fill-blue-weak)          | 공개 화면 칩                  |
   | 2       | `#808080` / `#f7f7f7` (text-quaternary / fill-neutral-weak) | 값을 고르기 전 SelectBox 안내 |
 
+### 2026-12-29 갱신 — 이름 입력칸 삭제
+
+- 비회원 참여를 없애며(#393) 보낸 사람 이름 입력칸(`SenderNameInput`)을 삭제했다. 위의 iOS 자동 확대와 축소(`scale`) 처리는 더 이상 해당하지 않는다. 색 대비 결정은 그대로다.
+
 ## 근거
 
 - 색 대비를 켠 채로 게이트를 걸면 토큰을 바꾸기 전까지 거의 모든 PR이 실패한다. 그러면 게이트를 끄거나 무시하게 돼 다른 규칙까지 효과가 없어진다.
@@ -58,5 +62,4 @@
 ## 영향
 
 - 토큰이 바뀌어 위 조합이 AA를 넘으면, Storybook의 `color-contrast` 비활성화를 지우고 E2E의 `KNOWN_LOW_CONTRAST`에서 해당 조합을 뺀다.
-- 디자인 논의 결과 이름 입력칸이 16px 이상이 되면 SenderNameInput의 축소(`scale`) 처리를 지운다.
 - [accessibility.md](../../.claude/rules/accessibility.md)의 「접근성 범위를 의도적으로 제외하면 decisions에 기록」 규칙에 따른 기록이다.
