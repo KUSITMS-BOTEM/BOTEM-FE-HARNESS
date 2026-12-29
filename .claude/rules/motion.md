@@ -35,7 +35,6 @@ paths:
 | 시트 안 단계 등장          | 제목 150ms 뒤 450ms, 입력 400ms 뒤 400ms, standard          | `widgets/funding/*Sheet.tsx`, `widgets/letter-paper/LetterWriteSheet.tsx`                | 코드                     |
 | 펀딩 사연·공약 교대        | 5초마다, 진입 400ms standard / 퇴장 300ms, 이동 24px        | `widgets/funding/FundingMessage.tsx`                                                     | Figma                    |
 | 토스트 등장·퇴장           | 200ms `easeOut`, scale 0.5·y 8px                            | `components/ToastMessage.tsx`                                                            | 코드                     |
-| 숫자 입력 칸               | 200ms `easeOut`                                             | `components/NumberFieldGroup.tsx`                                                        | 코드                     |
 | 홈 세그먼트 전환           | 300ms standard                                              | `widgets/home/SegmentControl.tsx`                                                        | 코드                     |
 | 홈 카드 넘기기             | 400ms standard, 가운데·흐린 자리 간 이동                    | `widgets/home/FundingCardCarousel.tsx`                                                   | 코드                     |
 | 음성 자막 줄               | 200ms standard                                              | `widgets/letter-paper/LiveCaption.tsx`                                                   | 코드                     |
