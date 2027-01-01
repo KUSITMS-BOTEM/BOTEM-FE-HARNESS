@@ -61,6 +61,8 @@ BOTEM-PLAN의 기획 문서는 _현재 상태_(도메인 모델·데이터 모�
 | 상품 이미지를 다시 Next 이미지 최적화로 받으면 안 되나 / 왜 원복했나(2026-12-02) / Vercel 무료 한도는 괜찮나                                                                                                       | [product_image_optimization.md](product_image_optimization.md)                               |
 | 서버 컴포넌트 요청 목을 핸들러 두 벌이나 page.route로 하면 안 되나 / E2E에서 공유 페이지 첫 렌더는 어떻게 목으로 받나 / 서버 목은 왜 localStorage·쿠키 기반 목 상태를 못 보나 | [server_component_msw_node.md](server_component_msw_node.md) |
 | 접근성 자동 검사에서 색 대비는 왜 끄나(E2E는 왜 알려진 조합만 허용하나) / 주 버튼 대비가 AA 미달인데 그냥 두나 / 확대 제한을 풀면 이름 입력칸이 iOS에서 확대되는데 왜 16px로 안 키우나                             | [a11y_color_contrast_excluded.md](a11y_color_contrast_excluded.md)                           |
+| ESLint를 걷어내고 oxlint만 쓰면 안 되나 / React Compiler 규칙이 oxlint에서 실험 단계인데 왜 옮겼나 / 안 쓰는 `eslint-disable` 주석은 왜 경고하지 않나 | [oxlint_with_eslint.md](oxlint_with_eslint.md) |
+| 린트 규칙을 경고(warn)로 켜 두면 안 되나 / 이 규칙은 린트에 둘까 `.claude/rules/`에 둘까 / `console.log`가 왜 커밋을 막나 | [lint_and_ai_rule_roles.md](lint_and_ai_rule_roles.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 

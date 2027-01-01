@@ -9,7 +9,7 @@ paths:
 
 ## 타입 선언
 
-- 객체 타입 선언 키워드는 `interface`가 아닌 `type`을 사용한다.
+- 객체 타입 선언 키워드는 `interface`가 아닌 `type`을 사용한다(린트가 막는다). 라이브러리 타입을 확장하는 선언 병합만 예외.
   - 예: `type Props = { ... }`
 - 타입 이름은 역할을 명확히 알 수 있게 짓는다. `enum`은 사용하지 않는다.
 
@@ -62,7 +62,7 @@ paths:
 - **`stories/`**: Storybook 문서화 파일(`*.stories.tsx`). 대상 컴포넌트와 co-location하지 않고 `src/stories/` 바로 아래 모은다 (예: `src/stories/Button.stories.tsx`)
 - **타입 관리**: 도메인 타입은 `src/types/{domain}/`에서 도메인별로 관리한다. 여러 도메인에서 공통으로 사용하는 타입은 `src/types/` 바로 아래에 정의한다. 컴포넌트·hooks·api 등 개별 파일 내부에서만 사용하는 타입은 해당 파일에 직접 정의할 수 있다. API 요청/응답을 그대로 표현하는 타입은 프론트 도메인명이 아니라 백엔드 리소스명을 따른다(`src/types/{백엔드 리소스}/`, 폴더명은 kebab-case로 표기)
 
-의존성 금지: `apis → widgets/components/hooks`, `hooks → widgets/components`, `components → apis`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직. `utils`를 뺀 나머지는 `eslint.config.mjs`의 `no-restricted-imports`가 error로 막는다(`pnpm lint`·CI `lint` job).
+의존성 금지: `apis → widgets/components/hooks`, `hooks → widgets/components`, `components → apis`, `components`·`widgets`에서 ky 직접 호출, `utils`에 React 기반 UI 로직. `utils`를 뺀 나머지는 `.oxlintrc.json`의 `no-restricted-imports`가 error로 막는다(`pnpm lint`·CI `lint` job).
 
 ## TanStack Query
 
@@ -85,11 +85,12 @@ paths:
 ## XSS 방지 (사용자 입력)
 
 - React의 `{value}` 렌더링은 자동 이스케이프되므로 입력값을 그대로 렌더한다. 입력 시점에 문자열을 살균·치환하지 않는다(`&`·`<` 변형과 이중 인코딩 발생).
-- `dangerouslySetInnerHTML`·`innerHTML`은 쓰지 않는다. HTML 렌더링이 꼭 필요하면 DOMPurify(3.4.13 이상)로 살균한 값만 넣고 사전에 사용자와 상의한다.
+- `dangerouslySetInnerHTML`(린트가 막는다)·`innerHTML`은 쓰지 않는다. HTML 렌더링이 꼭 필요하면 DOMPurify(3.4.13 이상)로 살균한 값만 넣고 사전에 사용자와 상의한다.
 - 사용자가 입력했거나 서버에서 받은 URL을 `href`·`src`·`window.open`·`router.push`에 넣을 때는 `utils/isValidUrl`(http/https만 허용)로 먼저 검증한다. `javascript:`·`data:` 스킴은 HTML 살균 라이브러리로 막을 수 없다.
 - 새 입력 컴포넌트를 만들 때 위 항목을 점검한다.
 
 ## 일반
 
-- 들여쓰기·세미콜론·따옴표는 ESLint / Prettier 설정을 따른다 (수동 결정 금지).
+- 들여쓰기·세미콜론·따옴표는 oxlint / ESLint / Prettier 설정을 따른다 (수동 결정 금지).
+- 린트 규칙은 `warn` 없이 error로만 켠다. 예외는 `eslint-disable-next-line 규칙 -- 이유`로 이유를 적는다. 스토리 파일에서는 `storybook/*` 규칙이 아니면 `oxlint-disable-next-line`을 쓴다. 린트와 이 문서의 역할 구분은 [decisions/lint_and_ai_rule_roles.md](../../docs/decisions/lint_and_ai_rule_roles.md)
 - 사용하지 않는 import / 변수는 본인 변경이 만든 것만 제거. 인접 dead code는 손대지 말 것.

@@ -31,7 +31,7 @@
 | Zustand                    | 간결한 전역 상태 관리                                |
 | ky                         | 가볍고 간결한 API 통신 관리                          |
 | Vercel                     | 간편한 배포 및 CI/CD 환경 구성                       |
-| ESLint                     | 코드 품질 및 오류 관리                               |
+| oxlint + ESLint            | 코드 품질 및 오류 관리                               |
 | Prettier                   | 일관된 코드 포맷 유지                                |
 | Husky                      | Git Hook을 통한 코드 품질 자동화                     |
 | MSW                        | API 목킹으로 기다리지 않고 병렬 개발                 |
